@@ -1,4 +1,4 @@
-### List of supported mods:
+### List of supported mods
 
 _(Fo - Forge, Ne - Neoforge, Fa - Fabric)_
 
