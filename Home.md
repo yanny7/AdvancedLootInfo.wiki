@@ -15,6 +15,7 @@ _(Fo - Forge, Ne - Neoforge, Fa - Fabric)_
 | Farmer's Delight      | FoNeFa | \---   | \---   | \---   | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   |
 | Hybrid Aquatic        | FoNeFa | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   |
 | Immersive Engineering | FoNe-  | \---   | \---   | \---   | \-Ne-  | \---   | \---   | \---   | \---   | \---   | \---   |
+| Mantle                | FoNe-  | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   | \---   |
 | Moonlight             | FoNeFa | \---   | \---   | \---   | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   |
 | Repurposed Structures | FoNeFa | \---   | \---   | \---   | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   |
 | Sawmill               | FoNeFa | \---   | \---   | \---   | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   |
