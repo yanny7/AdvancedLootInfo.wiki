@@ -4,8 +4,8 @@ _(Fo - Forge, Ne - Neoforge, Fa - Fabric)_
 
 |                       | 1.20.1 | 1.20.2 | 1.20.4 | 1.20.6 | 1.21.1 | 1.21.3 | 1.21.4 | 1.21.5 | 1.21.6 | 1.21.7 | 1.21.8 | 1.21.10 |
 | --------------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------- |
-| JEI                   | FoNeFa | Fo-Fa  | FoNeFa | FoNeFa | FoNeFa | \---   | \-Ne-  | \-Ne-  | \---   | \-Ne-  | \-Ne-  | \-NeFa   |
-| REI                   | FoNeFa | FoNeFa | FoNeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \---    |
+| JEI                   | FoNeFa | Fo-Fa  | FoNeFa | FoNeFa | FoNeFa | \---   | \-Ne-  | \-Ne-  | \---   | \-Ne-  | \-Ne-  | \-NeFa  |
+| REI                   | FoNeFa | FoNeFa | FoNeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa | \-NeFa  |
 | EMI                   | FoNeFa | Fo-Fa  | \-NeFa | \-NeFa | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   | \---    |
 | LootJS                | FoNeFa | \---   | \---   | \---   | \-Ne-  | \---   | \---   | \---   | \---   | \---   | \---   | \---    |
 | Aether                | FoNeFa | Fo--   | \---   | \---   | \-NeFa | \---   | \---   | \---   | \---   | \---   | \---   | \---    |
