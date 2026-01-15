@@ -14,7 +14,8 @@ JSON Schema is available [here](https://github.com/yanny7/AdvancedLootInfo/blob/
 - `gameplayCategories` - List of loot categories associated with gameplay mechanics (e.g., fishing, chest loot). See more in [Format](#format).
 - `tradeCategories` - List of loot categories associated with trading. See more in [Format](#format).
 - `disabledEntities` - List of entities that will not be used for gathering loot tables. Used for entities that cause crash when used by ALI.
-- `logMoreStatistics` - Print more statistical information in console about loot tables. For debug purposes.
+- `logMoreStatistics` - If true, prints more statistical information in console about loot tables. For debug purposes.
+- `showInGameNames` - If true, item/blocks/effects... are shown translated. If false ResourceLocation/Identifier is used
 
 ### Format
 
