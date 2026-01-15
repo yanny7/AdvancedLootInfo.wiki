@@ -5,7 +5,7 @@ Configuration file is located in standard config directory in `ali` folder and i
 ## Json Schema
 
 You can use JsonSchema in your editor like VScode to validate configuration while editing it.
-JSON Schema is available [here](https://github.com/yanny7/AdvancedLootInfo/blob/master/aliconfig.schema.json)
+JSON Schema is available [here](https://github.com/yanny7/AdvancedLootInfo/blob/master/ali_config.schema.json)
 
 ## Options
 
