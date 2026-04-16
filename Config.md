@@ -35,3 +35,5 @@ All categories have this common properties:
 
 - `pattern` - An array of regular expressions (regex) used to match loot table Resource Locations.
 
+> **_NOTE:_** Please note that the sequence of entries is _**critical**_. Blocks, entities, or loot tables are processed by the first matching category encountered.
+
