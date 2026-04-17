@@ -25,7 +25,7 @@ All categories have this common properties:
 - `type` - The category type (BLOCK, ENTITY, GAMEPLAY or TRADE).
 - `icon` - The ResourceLocation ID of the item used as the display icon
 - `hide` - If true, this category will be hidden from the UI. When set on server, no loot data are sent to client.
-- `catalyst` - Ingredient used as `catalyst` for category (e.g. Fishing Rod → Fishing Loot Category)
+- `catalysts` - List of ingredients used as `catalyst` for category (e.g. Fishing Rod → Fishing Loot Category)
 
 #### Block and Entity Category
 
