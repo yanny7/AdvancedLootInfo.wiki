@@ -1,0 +1,113 @@
+# Configuration
+
+The configuration file lives in the standard config directory, in the `ali` folder:
+
+```
+config/ali/ali_common.json
+```
+
+It is created with defaults on first start. It is a **common** config: on a dedicated server the server's copy
+decides what is scanned and what is sent to clients.
+
+> Changes take effect on **restart** — the file is read once while the mod starts.
+
+## JSON Schema
+
+A JSON Schema is published so editors such as VS Code or IntelliJ can validate and autocomplete the file while you
+type: <https://github.com/yanny7/AdvancedLootInfo/blob/master/ali_config.schema.json>
+
+## Config version and migration
+
+`configVersion` marks the format the file was written in (current: **2**). When ALI finds an older value, it
+renames the file to `ali_common.json.bak` and writes a fresh default file — so **your edits are not migrated**,
+they are preserved only in the backup. After a mod update that bumps the version, re-apply your changes on top of
+the newly generated file.
+
+## Options
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `configVersion` | int | current version | Format marker, see above. Do not hand-edit. |
+| `blockCategories` | list | see [Loot Categories](Loot-Categories) | Categories for block loot. |
+| `entityCategories` | list | see [Loot Categories](Loot-Categories) | Categories for entity (mob) loot. |
+| `gameplayCategories` | list | see [Loot Categories](Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
+| `tradeCategories` | list | see [Loot Categories](Loot-Categories) | Categories for villager trades. |
+| `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
+| `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
+| `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects; `false` shows raw IDs (`minecraft:diamond`). |
+| `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. |
+| `defaultBlockLootConditions` | list of IDs | `minecraft:survives_explosion` | Loot **conditions** that still count as "default drop" for `hideDefaultBlockLoot`. |
+| `defaultBlockLootFunctions` | list of IDs | `minecraft:explosion_decay` | Loot **functions** that still count as "default drop" for `hideDefaultBlockLoot`. |
+| `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
+| `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
+
+> On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
+> instead of `minecraft:random_chance_with_enchanted_bonus`, because that is the vanilla condition on that version.
+
+### Example: only IDs, extra logging, one entity skipped
+
+```json
+{
+  "configVersion": 2,
+  "disabledEntities": [
+    "somemod:crashing_entity"
+  ],
+  "logMoreStatistics": true,
+  "showInGameNames": false
+}
+```
+
+Every field is optional — anything you leave out falls back to its default, so a small file like the one above is
+valid. Note that omitting the category lists means "use the built-in defaults", **not** "no categories".
+
+### Example: stop hiding self-dropping blocks
+
+```json
+{
+  "configVersion": 2,
+  "hideDefaultBlockLoot": false
+}
+```
+
+With `hideDefaultBlockLoot` enabled (the default), a block like Cobblestone — which simply drops itself, guarded by
+`survives_explosion` and `explosion_decay` — gets no loot entry in the viewer, because it carries no information.
+As soon as anything else touches its table (an extra drop, another condition, a global loot modifier, a fake loot
+table), it shows up again.
+
+## `entityLootTables` — attributing a loot table to an entity
+
+ALI works out which entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path one
+segment below it (that is how the per-color sheep tables work). A table whose ID matches neither still gets
+resolved, but only through a much slower search, which the server log reports:
+
+```
+Loot table <id> belongs to no entity by its id, had to create N entities of <namespace> to find out (Xms).
+Declare it in the entityLootTables configuration to skip this.
+```
+
+`entityLootTables` is that declaration. It maps an entity type ID to the loot tables it drops:
+
+```json
+{
+  "configVersion": 2,
+  "entityLootTables": {
+    "examplemod:golem": [
+      "examplemod:loot/golem_core",
+      "examplemod:loot/golem_scrap"
+    ]
+  }
+}
+```
+
+Notes:
+
+- Entries here are applied **first** and win over anything derived, so this is also the fix for a table attributed
+  to the wrong entity.
+- The table ID does not have to live under `entities/` — any loot table ID works.
+- An unknown entity ID is skipped with a warning in the log.
+- You only need this for entities whose loot table follows no convention. Vanilla never needs it.
+
+## Categories
+
+Category definitions are the largest part of the file and have their own page:
+**[Loot Categories](Loot-Categories)**.

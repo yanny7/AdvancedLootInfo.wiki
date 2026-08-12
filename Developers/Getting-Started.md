@@ -1,0 +1,111 @@
+# Developers — Getting Started
+
+If your mod adds loot entry types, loot conditions, loot functions, custom ingredients, number providers, villager
+trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their
+JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
+
+ALI ships no compatibility shims for individual mods. The supported way to get your content displayed properly is
+to ship a plugin with your mod.
+
+## Depending on ALI
+
+ALI is published on [Modrinth](https://modrinth.com/mod/advanced-loot-info) and
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info). There is no dedicated Maven
+repository for it, so use one of the usual mirrors (CurseMaven or the Modrinth Maven) and depend on the jar built
+for your Minecraft version and loader. Keep the dependency **optional** at runtime — your mod must still load when ALI is absent, which means the
+plugin class is the only place allowed to touch ALI's API.
+
+The API you compile against is `com.yanny.ali.api` (plus `com.yanny.aci.api` and `com.yanny.aci.tooltip` for the
+shared parts).
+
+> On Minecraft 26.1.2 and newer, Mojang's `ResourceLocation` is called `Identifier`. API signatures on this wiki
+> use the current name; substitute `ResourceLocation` on 1.21.11 and older.
+
+## Writing the plugin class
+
+A plugin implements `com.yanny.ali.api.IPlugin`:
+
+```java
+package com.example.mymod.ali;
+
+import com.yanny.ali.api.AliEntrypoint;
+import com.yanny.ali.api.IClientRegistry;
+import com.yanny.ali.api.ICommonRegistry;
+import com.yanny.ali.api.IPlugin;
+import com.yanny.ali.api.IServerRegistry;
+
+@AliEntrypoint
+public class MyModAliPlugin implements IPlugin {
+    @Override
+    public String getModId() {
+        return "mymod";
+    }
+
+    @Override
+    public void registerCommon(ICommonRegistry registry) {
+    }
+
+    @Override
+    public void registerClient(IClientRegistry registry) {
+    }
+
+    @Override
+    public void registerServer(IServerRegistry registry) {
+        // the interesting part, see the Registration Reference
+    }
+}
+```
+
+`getModId()` is the mod ID that owns the plugin — ALI uses it to skip plugins whose mod is not loaded.
+
+What each of the three methods is for, and when it runs, is described in
+[Plugin Lifecycle](Plugin-Lifecycle).
+
+## Making ALI find the plugin
+
+Discovery differs per loader:
+
+### Fabric — entrypoint in `fabric.mod.json`
+
+```json
+{
+  "entrypoints": {
+    "ali": [
+      "com.example.mymod.ali.MyModAliPlugin"
+    ]
+  }
+}
+```
+
+### Forge / NeoForge — the `@AliEntrypoint` annotation
+
+Annotate the class with `@AliEntrypoint` (as in the example above). ALI scans the mod list for it; nothing else is
+needed.
+
+Annotating the class on Fabric too is harmless, so a multi-loader plugin can carry both.
+
+> Plugins are discovered in **unspecified order**. Never rely on running before or after another plugin — in
+> particular, do not re-register a type that ALI itself registers and expect your registration to win.
+
+## Configuration file format
+
+Worth knowing if you ship a config file with your pack or mod, or generate one: the file is parsed differently
+depending on the Minecraft version. On **1.20.1** it is read with Gson through a hand-written adapter, and the
+category's `type` field is what selects the category class — it is mandatory there. From **1.21.1** on the config
+is read through codecs, the category kind follows from the list it sits in, and `type` is neither written nor
+read (unknown fields are ignored). The user-facing description of the format is in
+[Configuration](../Users/Loot-Info/Configuration) and [Loot Categories](../Users/Loot-Info/Loot-Categories).
+
+## Getting help
+
+Questions about the API, or a type you cannot get to render: [Discord](https://discord.gg/HauMDpbkNN), or an
+[issue](https://github.com/yanny7/AdvancedLootInfo/issues) if it looks like a bug on ALI's side.
+
+## Where to go next
+
+- [Plugin Lifecycle](Plugin-Lifecycle) — the three registration phases and which side they run on.
+- [Tooltips](Tooltips) — how to build the tooltip content itself (`TooltipBuilder`), and how lookup/dispatch works.
+- [Registration Reference](Loot-Info/Registration-Reference) — every ALI-specific registration method with an
+  example.
+- [Nodes and Widgets](Loot-Info/Nodes-And-Widgets) — when your content needs a custom node in the tree.
+- [Global Loot Modifiers](Loot-Info/Global-Loot-Modifiers) — Forge/NeoForge GLM support.

@@ -1,0 +1,54 @@
+# Interface
+
+Loot is shown as a **tree**. The root is the loot table (or the trade), below it are pools, and below those the
+individual entries. Branch lines connect a parent to its children, so a nested structure stays readable.
+
+## Reading the tree
+
+- **Item slot** — one concrete result. Hovering it shows the full tooltip for that entry.
+- **Chance** — entries are ordered by descending chance, so the most likely drops come first.
+- **Count** — a single number or a range. A range appears when the loot table rolls a number provider (uniform,
+  binomial, …), or when a conditional count modifier can widen it.
+- **Composite entries** — alternatives (first match wins), groups and sequences keep their own sub-branch, because
+  which of their children actually drops depends on the conditions inside them.
+
+## Tooltips
+
+The tooltip of an entry lists, in this order:
+
+1. what the entry produces,
+2. its **functions** (count, enchantments, NBT/data components, smelting, …),
+3. its **conditions** (random chance, block state, killer entity, tool used, …),
+4. modifiers coming from outside the table — see [Global Loot Modifiers](Loot-Info/Global-Loot-Modifiers).
+
+### Advanced tooltip
+
+Some rows are only relevant when you want the exact math. They are hidden until Minecraft's own **advanced
+tooltips** option is enabled (`F3 + H`).
+
+In EMI and REI the change takes effect immediately, without reopening or reloading anything.
+
+### "Auto-detected" rows
+
+If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI
+does not give up on it. It shows the raw data of that thing under an **Auto-detected** heading. The information is
+correct, just unformatted. A properly worded description has to come from the mod that added it
+([developer docs](../Developers/Getting-Started)).
+
+## Item slot highlight
+
+Items that only drop under some condition get a **colored slot background**, so you can tell "always drops" from
+"drops only if …" at a glance. Plain chance (and a couple of conditions that are almost always true, like
+surviving an explosion) do not color the slot, because nearly everything would be colored then. Which conditions
+are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Loot-Info/Configuration).
+
+## Villager trades
+
+Trades are grouped by profession and by level. Each level shows the trades a villager of that level can offer.
+
+Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group.
+
+## Hidden items
+
+If your viewer hides an item (EMI/JEI/REI item hiding), ALI reacts to it: hiding an item removes only that item
+from the displayed loot, the rest of the loot table stays visible.

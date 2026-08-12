@@ -1,0 +1,47 @@
+# Getting Started
+
+## Installation
+
+1. Install a loader (Fabric, Forge or NeoForge) and, on Fabric, the Fabric API.
+2. Install one recipe viewer: **JEI**, **REI** or **EMI**.
+3. Download Advanced Loot Info for *your* Minecraft version, loader and viewer from
+   [Modrinth](https://modrinth.com/mod/advanced-loot-info) or
+   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info), and drop the jar into `mods/`.
+
+The mod is needed on **both sides** in multiplayer:
+
+- the **server** scans loot tables and villager trades and holds the result in memory,
+- the **client** asks the server for that data while the recipe viewer loads (at game/world start, not when you
+  open a category), and renders it.
+
+In single player both sides live in the same process, so nothing extra is needed.
+
+## First look
+
+Open your recipe viewer and look up any block, mob, or a category icon (a chest, a fishing rod, …). Each loot
+category is a viewer category of its own, so you can also browse them from the viewer's category list.
+
+Typical entry points:
+
+| You look up | You get |
+|---|---|
+| a block | what it drops when broken |
+| a mob (or its spawn egg) | what it drops when killed |
+| a chest / fishing rod / brush / gold ingot … | the corresponding gameplay loot table |
+| an emerald | villager trades |
+
+How to read the resulting tree — chances, counts, conditions, colored slots — is described in
+[Interface](Interface).
+
+## Configuration in short
+
+Everything the mod scans and shows is driven by one JSON file, `config/ali/ali_common.json`. You do not need to
+touch it to use the mod; edit it when you want to add categories, hide loot, or work around a broken entity. See
+[Configuration](Loot-Info/Configuration).
+
+## Adding your own information
+
+- To display drops that are hardcoded in game code and therefore have no loot table (e.g. the Nether Star from the
+  Wither), use a datapack: [Fake Loot](Loot-Info/Fake-Loot).
+- To make a *mod's* loot entries, conditions or functions display properly, the mod itself should ship a plugin:
+  [Developers](../Developers/Getting-Started).

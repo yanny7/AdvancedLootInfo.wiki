@@ -1,0 +1,82 @@
+# Plugin Lifecycle
+
+A plugin has three registration methods. Each runs on a different side, at a different time, against a different
+registry.
+
+| Method | Side | When | Registry |
+|---|---|---|---|
+| `registerCommon` | both | once, while the mod starts | `ICommonRegistry` |
+| `registerClient` | client only | once, on client start | `IClientRegistry` |
+| `registerServer` | server (also the integrated one) | per server level, and again on every reload | `IServerRegistry` |
+
+## `registerCommon`
+
+Runs on both sides, so whatever you register here must exist on both. Used for data that has to match between
+client and server:
+
+- `registry.registerTranslationKey(String key)` — declares a tooltip translation key. Keys registered here are
+  sent over the network as a compact index instead of the full string.
+- `registry.registerEntityVariants(EntityType<T>, Function<Level, List<Entity>>)` — supplies the entity instances
+  used to *render* a variant (as vanilla sheep are rendered per color). Attributing a variant's loot table to its
+  entity type does not need this; an unregistered variant simply falls back to any instance of its type.
+
+```java
+@Override
+public void registerCommon(ICommonRegistry registry) {
+    for (MyLang lang : MyLang.values()) {
+        registry.registerTranslationKey(lang.getKey());
+    }
+}
+```
+
+> Every translation key you use in a tooltip must be registered here on **both** sides. A key that is only known
+> to the server is shown untranslated on the client.
+
+## `registerClient`
+
+Client-only. Used to register the rendering half of any custom node type:
+
+```java
+@Override
+public void registerClient(IClientRegistry registry) {
+    registry.registerWidget(MyNode.ID, MyWidget::new);
+    registry.registerDataNode(MyNode.ID, MyNode::new);
+}
+```
+
+Both are keyed by the same ID as the node itself — see [Nodes and Widgets](Loot-Info/Nodes-And-Widgets). If you do
+not add a custom node type, this method stays empty.
+
+## `registerServer`
+
+Where nearly all of ALI's plugin work happens: it maps your classes to the code that describes them. It runs once
+per server level and again after every reload, on a registry whose previous data was cleared first — so it must be
+**idempotent**: register the same things every time, and do not accumulate state between calls.
+
+```java
+@Override
+public void registerServer(IServerRegistry registry) {
+    registry.registerConditionTooltip(MyCondition.class, MyTooltips::getMyConditionTooltip);
+    registry.registerFunctionTooltip(MyFunction.class, MyTooltips::getMyFunctionTooltip);
+}
+```
+
+The full list of registration methods is in the
+[Registration Reference](Loot-Info/Registration-Reference).
+
+## Failure handling
+
+Each plugin's registration call is wrapped: a thrown exception is logged with your mod ID and the rest of the
+plugins still register. A broken plugin degrades to "your types render as auto-detected JSON" rather than breaking
+the game — but check the log, because nothing else will tell you.
+
+## Useful log output
+
+At startup and after data collection, ALI logs:
+
+- **registration info** — how many types of each category are registered against the corresponding vanilla
+  registry (`registered/total`), so you can see what is still uncovered;
+- **runtime info** — every class that was looked up and had no registration, i.e. everything that ended up as
+  *Auto-detected*.
+
+That second list is the quickest way to find out what your own mod still needs to register.

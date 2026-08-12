@@ -1,0 +1,71 @@
+# Troubleshooting
+
+## Nothing shows up in the viewer
+
+1. Check that the mod is installed on **both** the client and the server.
+2. The client asks the server for the data while the recipe viewer loads, at game/world start — not when a
+   category is opened. On a large pack that transfer takes a moment.
+3. Check the server log at startup — the scan happens there, and failures are logged there.
+4. Check the client log for `Starting data registration...`. If the transfer fails, the client retries up to three
+   times (30 s each) and then logs that the viewer integration will be empty or incomplete.
+
+## A category is missing
+
+- It may be `hide`d in `config/ali/ali_common.json`. On a server, a hidden category is never sent to clients.
+- It may be swallowed by an earlier category: assignment stops at the **first** matching category. See
+  [Loot Categories](Loot-Info/Loot-Categories).
+
+## A block shows no loot
+
+Blocks that only drop themselves are hidden on purpose (`hideDefaultBlockLoot`, *upcoming release*). Set it to
+`false` in the [configuration](Loot-Info/Configuration) if you want them listed anyway.
+
+## A mob's loot is missing or shown on the wrong mob
+
+ALI derives the owning entity from the loot table's ID. A table whose ID follows no convention can end up
+unattributed or attributed to a different entity — declare it explicitly with `entityLootTables` in the
+[configuration](Loot-Info/Configuration). The server log points this out too, together with how much time the
+fallback resolution cost.
+
+## A drop is missing entirely
+
+- If the game hardcodes the drop, it has no loot table to scan. Add it with [Fake Loot](Loot-Info/Fake-Loot).
+- If another mod injects it in a way ALI cannot see, that mod needs a
+  [plugin](../Developers/Getting-Started).
+
+## A tooltip shows unformatted data under "Auto-detected"
+
+ALI does not recognise that condition or effect, so it shows its raw data instead of dropping it. Nothing is
+broken — a readable description has to come from the mod that added it
+([developer docs](../Developers/Getting-Started)).
+
+## The game crashes while ALI scans an entity
+
+Add the entity's ID to `disabledEntities` in the configuration; it is then skipped during the scan. Please also
+report it, with the crash log — see "Reporting a bug" below.
+
+## Server startup is slow / a lot of memory is used
+
+The whole loot tree is built once at server start and kept in memory. On very large packs this is noticeable. Ways
+to reduce it:
+
+- `hide` categories you do not need — hidden categories are neither built nor transferred,
+- keep `logMoreStatistics` off (it is a debugging aid only).
+
+## I changed the config and nothing happened
+
+The config file is read while the mod starts. Restart the game or the server. Datapack content (including
+[fake loot](Loot-Info/Fake-Loot)) is picked up by `/reload`.
+
+## My config file was reset
+
+That happens when the config format version changes with a mod update. The old file is kept next to it as
+`ali_common.json.bak`; re-apply your changes onto the newly generated file. See
+[Configuration](Loot-Info/Configuration).
+
+## Reporting a bug
+
+Include the Minecraft version, loader, recipe viewer, ALI version, the log, and — if it concerns a specific
+drop — which block/entity/table it is about: <https://github.com/yanny7/AdvancedLootInfo/issues>
+
+For questions that are not bug reports, there is also a [Discord](https://discord.gg/HauMDpbkNN).
