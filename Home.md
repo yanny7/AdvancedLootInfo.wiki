@@ -28,9 +28,6 @@ If you run an older build of the mod and something described here is missing, up
 |---|---|---|---|
 | 1.20.1 | Fabric, Forge | JEI, REI, EMI | yes |
 | 1.21.1 | Fabric, Forge, NeoForge | JEI, REI, EMI | yes |
-| 1.21.5 | Fabric, NeoForge | JEI, REI | no |
-| 1.21.8 | Fabric, NeoForge | JEI, REI | no |
-| 1.21.10 | Fabric, NeoForge | JEI, REI | no |
 | 1.21.11 | Fabric, NeoForge | JEI, REI | no |
 | 26.1.2 | Fabric, NeoForge | JEI, REI | no |
 | 26.2 | Fabric, NeoForge | JEI, REI | no |
@@ -42,6 +39,9 @@ maintained. Forge is being phased out on newer versions; NeoForge does not exist
 
 Only one recipe viewer is required. ALI itself is installed on both client and server; on a dedicated server it is
 the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users/Troubleshooting)).
+
+ALI also requires **Advanced Core Info (ACI)**, the shared library it is built on. It is a separate, mandatory jar
+for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI.
 
 ## Where to start
 

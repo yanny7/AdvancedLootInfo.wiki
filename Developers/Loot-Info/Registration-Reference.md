@@ -146,8 +146,8 @@ registry.registerValueTooltip(MyCustomIngredient.class, MyTooltips::getMyCustomI
 |---|---|---|
 | `registerEntitySubPredicateTooltip` | 1.21.1+ | describe a custom `EntitySubPredicate` |
 | `registerDataComponentTypeTooltip` | 1.21.1+ | describe the value of a custom `DataComponentType` |
-| `registerDataComponentPredicateTooltip` | 1.21.5+ | describe a custom `DataComponentPredicate` |
-| `registerConsumeEffectTooltip` | 1.21.5+ | describe a custom `ConsumeEffect` |
+| `registerDataComponentPredicateTooltip` | 1.21.11+ | describe a custom `DataComponentPredicate` |
+| `registerConsumeEffectTooltip` | 1.21.11+ | describe a custom `ConsumeEffect` |
 | `registerSlotSourceTooltip` | 1.21.11+ | describe a custom `SlotSource` |
 
 All follow the same shape:
@@ -169,16 +169,15 @@ registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
                 Either.left(ItemStack.EMPTY), new RangeValue(0),
                 Either.left(listing.result()), new RangeValue(listing.result().getCount()),
                 listing.maxUses(), listing.villagerXp(), listing.priceMultiplier(), condition));
-
-registry.registerItemListingCollector(MyItemListing.class, (utils, listing) ->
-        new Pair<>(List.of(listing.cost().getItem()), List.of(listing.result().getItem())));
 ```
 
 The node takes the two cost slots and the result, each as an item (or tag) plus a count range. The exact
 constructor overloads differ slightly per Minecraft version — `TradeUtils` in ALI's own source is the reference.
 
-The collector returns the pair *(accepted items, offered items)*, which is what makes the trade findable when a
-player looks up either side.
+That is all that is needed to make the trade findable from either side: `ItemsToItemsNode` implements
+`ITradeNode`, and the recipe viewer reads the accepted and offered items back out of the node itself. A trade node
+of your own has to implement `ITradeNode` for that to work — see
+[Nodes and Widgets](Nodes-And-Widgets#nodes-that-stand-for-items).
 
 ## Loot modifiers
 

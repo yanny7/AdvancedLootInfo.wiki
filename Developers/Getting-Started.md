@@ -15,8 +15,14 @@ repository for it, so use one of the usual mirrors (CurseMaven or the Modrinth M
 for your Minecraft version and loader. Keep the dependency **optional** at runtime — your mod must still load when ALI is absent, which means the
 plugin class is the only place allowed to touch ALI's API.
 
-The API you compile against is `com.yanny.ali.api` (plus `com.yanny.aci.api` and `com.yanny.aci.tooltip` for the
-shared parts).
+The API you compile against spans two jars:
+
+- `com.yanny.ali.api` — the loot-specific part, from the ALI jar.
+- `com.yanny.aci.api` and `com.yanny.aci.tooltip` — the shared part, from **Advanced Core Info (ACI)**, a separate
+  library mod that ALI requires. Add it as a second compile-time dependency, from the same mirrors.
+
+At runtime you do not need to handle ACI separately: ACI is mandatory for ALI, so whenever ALI is present ACI is
+too, and when ALI is absent your plugin class is never touched.
 
 > On Minecraft 26.1.2 and newer, Mojang's `ResourceLocation` is called `Identifier`. API signatures on this wiki
 > use the current name; substitute `ResourceLocation` on 1.21.11 and older.

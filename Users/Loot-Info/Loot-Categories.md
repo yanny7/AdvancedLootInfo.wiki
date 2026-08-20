@@ -29,7 +29,7 @@ Every category, regardless of kind, has:
 | `catalysts` | no (empty) | Items that "lead to" this category — looking up a catalyst item in the viewer shows the category. E.g. a Fishing Rod for fishing loot. |
 
 The syntax of `catalysts` is vanilla's ingredient format for your Minecraft version: on 1.20.1 and 1.21.1 the
-object form (`{"item": "minecraft:fishing_rod"}` / `{"tag": "minecraft:tools"}`), from 1.21.5 on the plain item ID
+object form (`{"item": "minecraft:fishing_rod"}` / `{"tag": "minecraft:tools"}`), from 1.21.11 on the plain item ID
 or `#tag` string. The generated default file already contains catalysts for several categories — copy the form you
 see there.
 
@@ -130,7 +130,7 @@ again: specific first, `.*` last.
 
 ## Built-in categories
 
-The defaults ship with the mod and are regenerated whenever the config file is (re)created. On 1.21.5 and newer
+The defaults ship with the mod and are regenerated whenever the config file is (re)created. On 1.21.11 and newer
 they are, in order:
 
 - **blocks** — `ali:plant_loot` (`#minecraft:crops`), `ali:block_loot` (everything else)

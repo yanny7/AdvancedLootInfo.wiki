@@ -73,6 +73,31 @@ For a node that contains other nodes (alternatives, groups, sequences, …), ext
 the child part of the encoding; you add your own payload in `encodeNode`, and read it back in the client
 constructor after calling `super`.
 
+## Nodes that stand for items
+
+A recipe viewer needs flat item lists next to the rendered tree: the recipe's outputs, the two sides of a trade,
+and the reverse index that answers *which loot table drops this item*. ALI does not receive those lists from the
+server — it reads them out of the tree — so a node holding an item has to say so.
+
+A leaf holding one item (or one tag) implements `com.yanny.ali.api.IItemNode`:
+
+| Member | Purpose |
+|---|---|
+| `Either<ItemStack, TagKey<? extends ItemLike>> getItem()` | what the slot stands for: one stack, or the tag it picks from |
+| `List<ItemStack> getItems()` | the stacks it resolves to — a tag's members, expanded against the client's registry |
+| `void retainItems(Predicate<ItemStack> isVisible)` (default: nothing) | drop the members the viewer hides |
+
+Resolve the tag in the constructor, into a mutable list, and keep `getItems()` returning that same list — this is
+what lets `retainItems` narrow it and what makes a tag follow datapack reloads. `NodeUtils.resolveItems` does it
+for you. An empty stack stands for nothing and must not be reported.
+
+Reusing `ItemNode` gives you all of this. Only a node that holds an item in some shape of its own needs to
+implement the interface.
+
+A **trade** additionally implements `com.yanny.ali.api.ITradeNode` (`getInputItems`, `getOutputItems`). A leaf
+cannot answer this — an item node is one stack and does not know whether it was a cost or a result — so the node
+that holds the whole trade splits its own children. Built-in `ItemsToItemsNode` already does.
+
 ## The widget
 
 The client side of the pair renders the node. Both halves are registered in `registerClient` under the **same ID**:

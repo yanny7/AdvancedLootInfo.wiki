@@ -74,6 +74,17 @@ With `hideDefaultBlockLoot` enabled (the default), a block like Cobblestone — 
 As soon as anything else touches its table (an extra drop, another condition, a global loot modifier, a fake loot
 table), it shows up again.
 
+Loot pools that contain no drops at all do not count against this. Some mods add such empty pools to every block
+table; since they can never produce an item, they are ignored when deciding whether a block only drops itself.
+
+### Which side reads which option
+
+The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
+exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, and which
+categories are scanned. Your own file still controls how the received data is presented — which category an entry
+is filed under, whether a category is hidden, `showInGameNames`, and `ignoredPredicateConditions`. In single
+player both roles are served by the same file.
+
 ## `entityLootTables` — attributing a loot table to an entity
 
 ALI works out which entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path one

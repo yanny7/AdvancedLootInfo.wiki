@@ -9,6 +9,12 @@
 4. Check the client log for `Starting data registration...`. If the transfer fails, the client retries up to three
    times (30 s each) and then logs that the viewer integration will be empty or incomplete.
 
+## The game will not start, or tooltips show keys like `aci.util.tag`
+
+Advanced Core Info (ACI) is missing or is the wrong version for your Minecraft version and loader. It is a
+required library — see [Getting Started](Getting-Started). A refusal to launch names `aci` in the loader's error
+screen; a partially loaded setup shows untranslated `aci.util.*` keys in the loot tree instead of readable text.
+
 ## A category is missing
 
 - It may be `hide`d in `config/ali/ali_common.json`. On a server, a hidden category is never sent to clients.
