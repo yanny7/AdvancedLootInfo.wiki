@@ -41,7 +41,8 @@ Only one recipe viewer is required. ALI itself is installed on both client and s
 the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users/Troubleshooting)).
 
 ALI also requires **Advanced Core Info (ACI)**, the shared library it is built on. It is a separate, mandatory jar
-for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI.
+for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI. Download it from
+[Modrinth](https://modrinth.com/mod/advanced-core-info) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info).
 
 ## Where to start
 
@@ -57,6 +58,8 @@ for every Minecraft version and loader in the table above, and one copy covers b
 
 - Download: [Modrinth](https://modrinth.com/mod/advanced-loot-info) ·
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info)
+- Download ACI (required library): [Modrinth](https://modrinth.com/mod/advanced-core-info) ·
+  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info)
 - Source: <https://github.com/yanny7/AdvancedLootInfo>
 - Bugs and requests: <https://github.com/yanny7/AdvancedLootInfo/issues>
 - Chat and support: [Discord](https://discord.gg/HauMDpbkNN)

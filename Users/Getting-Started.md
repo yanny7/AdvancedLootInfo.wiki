@@ -7,9 +7,11 @@
 3. Download Advanced Loot Info for *your* Minecraft version, loader and viewer from
    [Modrinth](https://modrinth.com/mod/advanced-loot-info) or
    [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info), and drop the jar into `mods/`.
-4. Install **Advanced Core Info (ACI)** for the same Minecraft version and loader. It is a required library, listed
-   as a dependency on both download pages — the Modrinth app, CurseForge app and most launchers fetch it for you.
-   Without it the loader refuses to start Advanced Loot Info.
+4. Install **Advanced Core Info (ACI)** for the same Minecraft version and loader, from
+   [Modrinth](https://modrinth.com/mod/advanced-core-info) or
+   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info). It is a required library, listed as a
+   dependency on both Advanced Loot Info download pages — the Modrinth app, CurseForge app and most launchers fetch
+   it for you. Without it the loader refuses to start Advanced Loot Info.
 
 ACI is a shared library, so one copy serves both Advanced Loot Info and Advanced Worldgen Info; installing both
 mods does not mean installing ACI twice.

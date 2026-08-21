@@ -19,7 +19,9 @@ The API you compile against spans two jars:
 
 - `com.yanny.ali.api` — the loot-specific part, from the ALI jar.
 - `com.yanny.aci.api` and `com.yanny.aci.tooltip` — the shared part, from **Advanced Core Info (ACI)**, a separate
-  library mod that ALI requires. Add it as a second compile-time dependency, from the same mirrors.
+  library mod that ALI requires, published on [Modrinth](https://modrinth.com/mod/advanced-core-info) and
+  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info). Add it as a second compile-time
+  dependency, from the same mirrors.
 
 At runtime you do not need to handle ACI separately: ACI is mandatory for ALI, so whenever ALI is present ACI is
 too, and when ALI is absent your plugin class is never touched.
