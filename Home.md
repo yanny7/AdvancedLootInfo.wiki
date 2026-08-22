@@ -56,10 +56,12 @@ for every Minecraft version and loader in the table above, and one copy covers b
 
 ## Links
 
-- Download: [Modrinth](https://modrinth.com/mod/advanced-loot-info) ·
-  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info)
 - Download ACI (required library): [Modrinth](https://modrinth.com/mod/advanced-core-info) ·
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info)
+- Download ALI (Advanced Loot Info): [Modrinth](https://modrinth.com/mod/advanced-loot-info) ·
+  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info)
+- Download AWI (Advanced Worldgen Info): [Modrinth](https://modrinth.com/mod/advanced-worldgen-info) ·
+  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-worldgen-info)
 - Source: <https://github.com/yanny7/AdvancedLootInfo>
 - Bugs and requests: <https://github.com/yanny7/AdvancedLootInfo/issues>
 - Chat and support: [Discord](https://discord.gg/HauMDpbkNN)
