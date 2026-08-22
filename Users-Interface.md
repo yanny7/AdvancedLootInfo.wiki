@@ -1,7 +1,7 @@
 # Interface
 
 > This page is about loot. The worldgen tree is described in
-> [Worldgen Info → Interface](Worldgen-Info/Interface).
+> [Worldgen Info → Interface](Users-Worldgen-Info-Interface).
 
 Loot is shown as a **tree**. The root is the loot table (or the trade), below it are pools, and below those the
 individual entries. Branch lines connect a parent to its children, so a nested structure stays readable.
@@ -22,7 +22,7 @@ The tooltip of an entry lists, in this order:
 1. what the entry produces,
 2. its **functions** (count, enchantments, NBT/data components, smelting, …),
 3. its **conditions** (random chance, block state, killer entity, tool used, …),
-4. modifiers coming from outside the table — see [Global Loot Modifiers](Loot-Info/Global-Loot-Modifiers).
+4. modifiers coming from outside the table — see [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers).
 
 ### Advanced tooltip
 
@@ -36,14 +36,14 @@ In EMI and REI the change takes effect immediately, without reopening or reloadi
 If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI
 does not give up on it. It shows the raw data of that thing under an **Auto-detected** heading. The information is
 correct, just unformatted. A properly worded description has to come from the mod that added it
-([developer docs](../Developers/Getting-Started)).
+([developer docs](Developers-Getting-Started)).
 
 ## Item slot highlight
 
 Items that only drop under some condition get a **colored slot background**, so you can tell "always drops" from
 "drops only if …" at a glance. Plain chance (and a couple of conditions that are almost always true, like
 surviving an explosion) do not color the slot, because nearly everything would be colored then. Which conditions
-are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Loot-Info/Configuration).
+are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Users-Loot-Info-Configuration).
 
 ## Villager trades
 

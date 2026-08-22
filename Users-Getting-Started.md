@@ -1,7 +1,7 @@
 # Getting Started
 
 > This page is about **Advanced Loot Info**. For **Advanced Worldgen Info**, see
-> [Worldgen Info → Getting Started](Worldgen-Info/Getting-Started).
+> [Worldgen Info → Getting Started](Users-Worldgen-Info-Getting-Started).
 
 ## Installation
 
@@ -42,17 +42,17 @@ Typical entry points:
 | an emerald | villager trades |
 
 How to read the resulting tree — chances, counts, conditions, colored slots — is described in
-[Interface](Interface).
+[Interface](Users-Interface).
 
 ## Configuration in short
 
 Everything the mod scans and shows is driven by one JSON file, `config/ali/ali_common.json`. You do not need to
 touch it to use the mod; edit it when you want to add categories, hide loot, or work around a broken entity. See
-[Configuration](Loot-Info/Configuration).
+[Configuration](Users-Loot-Info-Configuration).
 
 ## Adding your own information
 
 - To display drops that are hardcoded in game code and therefore have no loot table (e.g. the Nether Star from the
-  Wither), use a datapack: [Fake Loot](Loot-Info/Fake-Loot).
+  Wither), use a datapack: [Fake Loot](Users-Loot-Info-Fake-Loot).
 - To make a *mod's* loot entries, conditions or functions display properly, the mod itself should ship a plugin:
-  [Developers](../Developers/Getting-Started).
+  [Developers](Developers-Getting-Started).

@@ -33,10 +33,10 @@ The information is per world, so it only exists once a world is loaded.
 - Inside a category there is one entry per **biome** of that dimension.
 - Looking up a **block** shows every biome that generates it, whether as part of the terrain or through a feature.
 
-How to read the entry — the tree, the counts, the heights — is described in [Interface](Interface).
+How to read the entry — the tree, the counts, the heights — is described in [Interface](Users-Worldgen-Info-Interface).
 
 ## Configuration in short
 
 Everything lives in one small JSON file, `config/awi/awi_common.json`. You do not need to touch it; the options
 are limited to logging, name display and one display switch for the block analysis. See
-[Configuration](Configuration).
+[Configuration](Users-Worldgen-Info-Configuration).

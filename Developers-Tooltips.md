@@ -1,8 +1,8 @@
 # Tooltips
 
 > Applies to both mods: `TooltipBuilder` and the two dispatch tiers live in the shared library. Only the category
-> registrations differ — ALI's are in [Registration Reference](Loot-Info/Registration-Reference), AWI's in
-> [Worldgen Info → Registration Reference](Worldgen-Info/Registration-Reference).
+> registrations differ — ALI's are in [Registration Reference](Developers-Loot-Info-Registration-Reference), AWI's in
+> [Worldgen Info → Registration Reference](Developers-Worldgen-Info-Registration-Reference).
 
 Everything ALI displays is a tree of tooltip nodes, built **on the server** and rendered into text on the client.
 You never build `Component`s yourself — you build a `TooltipBuilder`, and the mod takes care of translation,
@@ -27,7 +27,7 @@ indentation, deduplication and transfer.
 
 Keys are `IMultiKey`/`ITooltipKey` constants (singular + plural form). Vanilla and ALI keys live in the mod's
 `Lang` enums; your own keys must be registered in
-[`registerCommon`](Plugin-Lifecycle) and translated in your language file.
+[`registerCommon`](Developers-Plugin-Lifecycle) and translated in your language file.
 
 Returning `TooltipBuilder.empty()` is a deliberate choice, not a failure: use it for types that genuinely carry
 nothing for the player. Leaving a type unregistered instead makes it fall through to the JSON dump, which is noise.
@@ -66,9 +66,9 @@ records and data holders used inside your conditions and functions.
 
 **2. Category tooltips** — `registerFunctionTooltip`, `registerConditionTooltip`, `registerIngredientTooltip`,
 `registerEntitySubPredicateTooltip`, and the rest (see the
-[Registration Reference](Loot-Info/Registration-Reference)); in AWI, `registerFeatureTooltip`,
+[Registration Reference](Developers-Loot-Info-Registration-Reference)); in AWI, `registerFeatureTooltip`,
 `registerPlacementModifierTooltip`, `registerBlockPredicateTooltip` and the rest (see its
-[Registration Reference](Worldgen-Info/Registration-Reference)).
+[Registration Reference](Developers-Worldgen-Info-Registration-Reference)).
 
 Lookup is by **exact class**, with no superclass walking, because every implementation in those categories maps
 one-to-one to an entry in a vanilla registry. Register each concrete class you ship; registering a shared abstract

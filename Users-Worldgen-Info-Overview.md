@@ -16,7 +16,7 @@ both are built on the same library, **Advanced Core Info (ACI)**, and one copy o
 | **Placed features** per generation step | ore veins, trees, vegetation, lakes, springs, geodes, … with the blocks they place |
 
 There is nothing to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
-config file is small and does not filter anything — see [Configuration](Configuration).
+config file is small and does not filter anything — see [Configuration](Users-Worldgen-Info-Configuration).
 
 ## When the data is collected
 
@@ -81,7 +81,7 @@ actually places them, or be missing from one that does:
 
 ## Where to go next
 
-- [Getting Started](Getting-Started) — installing it and finding the information.
-- [Interface](Interface) — reading the tree and its tooltips.
-- [Configuration](Configuration) — the four options in `awi_common.json`.
-- [Troubleshooting](Troubleshooting) — when something is missing or looks wrong.
+- [Getting Started](Users-Worldgen-Info-Getting-Started) — installing it and finding the information.
+- [Interface](Users-Worldgen-Info-Interface) — reading the tree and its tooltips.
+- [Configuration](Users-Worldgen-Info-Configuration) — the four options in `awi_common.json`.
+- [Troubleshooting](Users-Worldgen-Info-Troubleshooting) — when something is missing or looks wrong.

@@ -2,7 +2,7 @@
 
 > Applies to both mods. The examples name ALI's types; Advanced Worldgen Info's `IPlugin`, `ICommonRegistry`,
 > `IClientRegistry` and `IServerRegistry` live in `com.yanny.awi.api` and follow the same three phases — see
-> [Worldgen Info → Overview](Worldgen-Info/Overview). AWI's `ICommonRegistry` has only `registerTranslationKey`;
+> [Worldgen Info → Overview](Developers-Worldgen-Info-Overview). AWI's `ICommonRegistry` has only `registerTranslationKey`;
 > `registerEntityVariants` is ALI-only.
 
 A plugin has three registration methods. Each runs on a different side, at a different time, against a different
@@ -49,7 +49,7 @@ public void registerClient(IClientRegistry registry) {
 }
 ```
 
-Both are keyed by the same ID as the node itself — see [Nodes and Widgets](Loot-Info/Nodes-And-Widgets). If you do
+Both are keyed by the same ID as the node itself — see [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets). If you do
 not add a custom node type, this method stays empty.
 
 ## `registerServer`
@@ -67,8 +67,8 @@ public void registerServer(IServerRegistry registry) {
 ```
 
 The full list of registration methods is in the
-[Registration Reference](Loot-Info/Registration-Reference), or, for AWI, in its own
-[Registration Reference](Worldgen-Info/Registration-Reference).
+[Registration Reference](Developers-Loot-Info-Registration-Reference), or, for AWI, in its own
+[Registration Reference](Developers-Worldgen-Info-Registration-Reference).
 
 ## Failure handling
 

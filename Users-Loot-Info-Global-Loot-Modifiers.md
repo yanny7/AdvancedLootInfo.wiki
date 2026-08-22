@@ -12,12 +12,12 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 - The modifier's own conditions (which loot tables it applies to, what state the block is in, which tool was
   used, …) are shown like ordinary conditions, so you can tell when the extra drop actually happens.
 - If ALI does not recognise the modifier, it is still shown — as its raw data under an **Auto-detected** heading
-  (see [Interface](../Interface)).
+  (see [Interface](Users-Interface)).
 
 ## Limits
 
 - Fabric has no equivalent datapack mechanism, so there is nothing to read there. Mods that add loot on Fabric in
   their own way have to tell ALI about it themselves — that is up to the mod author
-  ([developer docs](../../Developers/Loot-Info/Global-Loot-Modifiers)).
+  ([developer docs](Developers-Loot-Info-Global-Loot-Modifiers)).
 - A properly worded description of a modded modifier — instead of the raw data — requires that mod to add support
-  for ALI. See [Developers → Global Loot Modifiers](../../Developers/Loot-Info/Global-Loot-Modifiers).
+  for ALI. See [Developers → Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).

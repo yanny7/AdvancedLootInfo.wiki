@@ -82,4 +82,4 @@ exactly like the real thing.
 - Fake loot is display-only. It changes nothing in the game — if the entries do not match what the game really
   does, the viewer will simply be wrong.
 - A block that only drops itself is normally hidden (`hideDefaultBlockLoot`, see
-  [Configuration](Configuration)); adding fake loot to it makes it show up again.
+  [Configuration](Users-Loot-Info-Configuration)); adding fake loot to it makes it show up again.

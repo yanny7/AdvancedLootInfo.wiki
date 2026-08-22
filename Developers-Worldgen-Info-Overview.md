@@ -11,9 +11,9 @@ to ship a plugin with your mod.
 This section covers the AWI-specific half only. The parts that are shared with Advanced Loot Info — the three
 registration phases and the tooltip builder — are documented once:
 
-- [Plugin Lifecycle](../Plugin-Lifecycle) — `registerCommon` / `registerClient` / `registerServer`, which side
+- [Plugin Lifecycle](Developers-Plugin-Lifecycle) — `registerCommon` / `registerClient` / `registerServer`, which side
   each runs on, and when.
-- [Tooltips](../Tooltips) — `TooltipBuilder`, translation keys, and the two dispatch tiers.
+- [Tooltips](Developers-Tooltips) — `TooltipBuilder`, translation keys, and the two dispatch tiers.
 
 Read both; the pages are written with ALI's names, but the mechanism is identical and lives in the same shared
 library.
@@ -113,5 +113,5 @@ Questions about the API, or a type you cannot get to render: [Discord](https://d
 
 ## Where to go next
 
-- [Registration Reference](Registration-Reference) — every AWI-specific registration method with an example.
-- [Nodes and Widgets](Nodes-And-Widgets) — when your content needs a custom node in the tree.
+- [Registration Reference](Developers-Worldgen-Info-Registration-Reference) — every AWI-specific registration method with an example.
+- [Nodes and Widgets](Developers-Worldgen-Info-Nodes-And-Widgets) — when your content needs a custom node in the tree.

@@ -3,7 +3,7 @@
 A **loot category** is one category in your recipe viewer. Every block, entity, gameplay loot table and trade that
 ALI scans is put into exactly one of them.
 
-Categories are declared in [`config/ali/ali_common.json`](Configuration) in four lists:
+Categories are declared in [`config/ali/ali_common.json`](Users-Loot-Info-Configuration) in four lists:
 
 | List | Matches | Matched by |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Troubleshooting
 
 > This page is about loot. Worldgen problems have their own page:
-> [Worldgen Info → Troubleshooting](Worldgen-Info/Troubleshooting).
+> [Worldgen Info → Troubleshooting](Users-Worldgen-Info-Troubleshooting).
 
 ## Nothing shows up in the viewer
 
@@ -15,38 +15,38 @@
 ## The game will not start, or tooltips show keys like `aci.util.tag`
 
 Advanced Core Info (ACI) is missing or is the wrong version for your Minecraft version and loader. It is a
-required library — see [Getting Started](Getting-Started). A refusal to launch names `aci` in the loader's error
+required library — see [Getting Started](Users-Getting-Started). A refusal to launch names `aci` in the loader's error
 screen; a partially loaded setup shows untranslated `aci.util.*` keys in the loot tree instead of readable text.
 
 ## A category is missing
 
 - It may be `hide`d in `config/ali/ali_common.json`. On a server, a hidden category is never sent to clients.
 - It may be swallowed by an earlier category: assignment stops at the **first** matching category. See
-  [Loot Categories](Loot-Info/Loot-Categories).
+  [Loot Categories](Users-Loot-Info-Loot-Categories).
 
 ## A block shows no loot
 
 Blocks that only drop themselves are hidden on purpose (`hideDefaultBlockLoot`, *upcoming release*). Set it to
-`false` in the [configuration](Loot-Info/Configuration) if you want them listed anyway.
+`false` in the [configuration](Users-Loot-Info-Configuration) if you want them listed anyway.
 
 ## A mob's loot is missing or shown on the wrong mob
 
 ALI derives the owning entity from the loot table's ID. A table whose ID follows no convention can end up
 unattributed or attributed to a different entity — declare it explicitly with `entityLootTables` in the
-[configuration](Loot-Info/Configuration). The server log points this out too, together with how much time the
+[configuration](Users-Loot-Info-Configuration). The server log points this out too, together with how much time the
 fallback resolution cost.
 
 ## A drop is missing entirely
 
-- If the game hardcodes the drop, it has no loot table to scan. Add it with [Fake Loot](Loot-Info/Fake-Loot).
+- If the game hardcodes the drop, it has no loot table to scan. Add it with [Fake Loot](Users-Loot-Info-Fake-Loot).
 - If another mod injects it in a way ALI cannot see, that mod needs a
-  [plugin](../Developers/Getting-Started).
+  [plugin](Developers-Getting-Started).
 
 ## A tooltip shows unformatted data under "Auto-detected"
 
 ALI does not recognise that condition or effect, so it shows its raw data instead of dropping it. Nothing is
 broken — a readable description has to come from the mod that added it
-([developer docs](../Developers/Getting-Started)).
+([developer docs](Developers-Getting-Started)).
 
 ## The game crashes while ALI scans an entity
 
@@ -64,13 +64,13 @@ to reduce it:
 ## I changed the config and nothing happened
 
 The config file is read while the mod starts. Restart the game or the server. Datapack content (including
-[fake loot](Loot-Info/Fake-Loot)) is picked up by `/reload`.
+[fake loot](Users-Loot-Info-Fake-Loot)) is picked up by `/reload`.
 
 ## My config file was reset
 
 That happens when the config format version changes with a mod update. The old file is kept next to it as
 `ali_common.json.bak`; re-apply your changes onto the newly generated file. See
-[Configuration](Loot-Info/Configuration).
+[Configuration](Users-Loot-Info-Configuration).
 
 ## Reporting a bug
 

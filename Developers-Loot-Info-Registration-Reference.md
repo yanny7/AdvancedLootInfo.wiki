@@ -1,7 +1,7 @@
 # Registration Reference
 
 Everything below is registered from `registerServer(IServerRegistry registry)` unless stated otherwise. Read
-[Tooltips](../Tooltips) first — it explains `TooltipBuilder` and the difference between exact-class category
+[Tooltips](Developers-Tooltips) first — it explains `TooltipBuilder` and the difference between exact-class category
 lookup and superclass-walking value lookup.
 
 > **Availability differs by Minecraft version.** The API follows vanilla: a registration method only exists where
@@ -31,7 +31,7 @@ public static IDataNode getMyEntryNode(IServerUtils utils, MyEntry entry, float 
 The factory receives the raw chance and the pool's total weight (the entry's weight has to be applied against it),
 plus the functions and conditions inherited from the pool. If your entry produces plain items, build an `ItemNode`;
 if it is a composite entry with children, extend `ListNode` — see
-[Nodes and Widgets](Nodes-And-Widgets).
+[Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).
 
 ### `registerItemCollector`
 
@@ -177,7 +177,7 @@ constructor overloads differ slightly per Minecraft version — `TradeUtils` in 
 That is all that is needed to make the trade findable from either side: `ItemsToItemsNode` implements
 `ITradeNode`, and the recipe viewer reads the accepted and offered items back out of the node itself. A trade node
 of your own has to implement `ITradeNode` for that to work — see
-[Nodes and Widgets](Nodes-And-Widgets#nodes-that-stand-for-items).
+[Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets#nodes-that-stand-for-items).
 
 ## Loot modifiers
 
@@ -193,7 +193,7 @@ registry.registerLootModifiers((utils) -> MyLootRegistry.all().stream()
 ```
 
 For the Forge/NeoForge datapack GLM system, use the dedicated plugin interface instead:
-[Global Loot Modifiers](Global-Loot-Modifiers).
+[Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).
 
 ## Value types
 
@@ -207,4 +207,4 @@ registry.registerValueTooltip(MyPayload.class, (utils, value) -> TooltipBuilder.
 ```
 
 Use it for your own records and data holders that appear *inside* another tooltip. Enums, collections, optionals,
-numbers, `Holder`s, tags and the like are already handled — do not register those. See [Tooltips](../Tooltips).
+numbers, `Holder`s, tags and the like are already handled — do not register those. See [Tooltips](Developers-Tooltips).

@@ -10,7 +10,7 @@ Advanced Loot Info collects four kinds of information and exposes each of them a
 | **Villager trades** | offers per profession and level | `tradeCategories` |
 
 Which category a given block/entity/loot table ends up in is decided by
-[Loot Categories](Loot-Categories); the file that holds them is described in [Configuration](Configuration).
+[Loot Categories](Users-Loot-Info-Loot-Categories); the file that holds them is described in [Configuration](Users-Loot-Info-Configuration).
 
 ## When the data is collected
 
@@ -29,12 +29,12 @@ Practical consequences:
 
 Some drops are not driven by loot tables at all — they are written directly in the game's code (the Wither's Nether
 Star, mob equipment drops, …). Those cannot be discovered by scanning, so they are shipped as data instead. All
-vanilla cases are already included; you can add your own with [Fake Loot](Fake-Loot).
+vanilla cases are already included; you can add your own with [Fake Loot](Users-Loot-Info-Fake-Loot).
 
 Loot injected at runtime by other mods is covered where the mechanism is generic:
 
-- Forge/NeoForge datapack **global loot modifiers** — see [Global Loot Modifiers](Global-Loot-Modifiers),
-- **LootJS** scripts — see [LootJS](LootJS).
+- Forge/NeoForge datapack **global loot modifiers** — see [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers),
+- **LootJS** scripts — see [LootJS](Users-Loot-Info-LootJS).
 
 ALI carries no built-in support for individual mods (LootJS aside). If a mod adds its own kind of loot, the
-support has to come from that mod ([developer docs](../../Developers/Getting-Started)).
+support has to come from that mod ([developer docs](Developers-Getting-Started)).

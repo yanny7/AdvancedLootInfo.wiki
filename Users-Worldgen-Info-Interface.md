@@ -19,7 +19,7 @@ Biome
 
 The first node of every biome. It lists the blocks the dimension's surface rules place for that biome, plus the
 generator's default block and fluid (stone and water in the overworld) — see
-[Overview](Overview#how-the-base-terrain-is-worked-out) for how they are found.
+[Overview](Users-Worldgen-Info-Overview#how-the-base-terrain-is-worked-out) for how they are found.
 
 Each block's tooltip says *where* it sits:
 
@@ -65,7 +65,7 @@ takes effect immediately, without reopening or reloading anything.
 If a mod adds a placement modifier, height provider, block predicate, state provider (and so on) that AWI does not
 recognise, AWI does not drop it: it shows the raw data of that thing under an **Auto-detected** heading. The
 information is correct, just unformatted. A properly worded description has to come from the mod that added it
-([developer docs](../../Developers/Worldgen-Info/Overview)).
+([developer docs](Developers-Worldgen-Info-Overview)).
 
 A feature configuration AWI does not know shows as *Not implemented* instead; its blocks are still collected and
 displayed.

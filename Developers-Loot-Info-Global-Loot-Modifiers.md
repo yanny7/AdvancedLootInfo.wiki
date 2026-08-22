@@ -66,4 +66,4 @@ registry.registerLootModifiers((utils) -> MyLootRegistry.all().stream()
         .toList());
 ```
 
-See the [Registration Reference](Registration-Reference).
+See the [Registration Reference](Developers-Loot-Info-Registration-Reference).

@@ -1,8 +1,8 @@
 # Developers — Getting Started
 
 > This page is about **Advanced Loot Info**. For **Advanced Worldgen Info**, start at
-> [Worldgen Info → Overview](Worldgen-Info/Overview); the two pages below —
-> [Plugin Lifecycle](Plugin-Lifecycle) and [Tooltips](Tooltips) — apply to both mods.
+> [Worldgen Info → Overview](Developers-Worldgen-Info-Overview); the two pages below —
+> [Plugin Lifecycle](Developers-Plugin-Lifecycle) and [Tooltips](Developers-Tooltips) — apply to both mods.
 
 If your mod adds loot entry types, loot conditions, loot functions, custom ingredients, number providers, villager
 trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their
@@ -71,7 +71,7 @@ public class MyModAliPlugin implements IPlugin {
 `getModId()` is the mod ID that owns the plugin — ALI uses it to skip plugins whose mod is not loaded.
 
 What each of the three methods is for, and when it runs, is described in
-[Plugin Lifecycle](Plugin-Lifecycle).
+[Plugin Lifecycle](Developers-Plugin-Lifecycle).
 
 ## Making ALI find the plugin
 
@@ -106,7 +106,7 @@ depending on the Minecraft version. On **1.20.1** it is read with Gson through a
 category's `type` field is what selects the category class — it is mandatory there. From **1.21.1** on the config
 is read through codecs, the category kind follows from the list it sits in, and `type` is neither written nor
 read (unknown fields are ignored). The user-facing description of the format is in
-[Configuration](../Users/Loot-Info/Configuration) and [Loot Categories](../Users/Loot-Info/Loot-Categories).
+[Configuration](Users-Loot-Info-Configuration) and [Loot Categories](Users-Loot-Info-Loot-Categories).
 
 ## Getting help
 
@@ -115,10 +115,10 @@ Questions about the API, or a type you cannot get to render: [Discord](https://d
 
 ## Where to go next
 
-- [Plugin Lifecycle](Plugin-Lifecycle) — the three registration phases and which side they run on.
-- [Tooltips](Tooltips) — how to build the tooltip content itself (`TooltipBuilder`), and how lookup/dispatch works.
-- [Registration Reference](Loot-Info/Registration-Reference) — every ALI-specific registration method with an
+- [Plugin Lifecycle](Developers-Plugin-Lifecycle) — the three registration phases and which side they run on.
+- [Tooltips](Developers-Tooltips) — how to build the tooltip content itself (`TooltipBuilder`), and how lookup/dispatch works.
+- [Registration Reference](Developers-Loot-Info-Registration-Reference) — every ALI-specific registration method with an
   example.
-- [Nodes and Widgets](Loot-Info/Nodes-And-Widgets) — when your content needs a custom node in the tree.
-- [Global Loot Modifiers](Loot-Info/Global-Loot-Modifiers) — Forge/NeoForge GLM support.
-- [Worldgen Info](Worldgen-Info/Overview) — the same, for Advanced Worldgen Info.
+- [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets) — when your content needs a custom node in the tree.
+- [Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers) — Forge/NeoForge GLM support.
+- [Worldgen Info](Developers-Worldgen-Info-Overview) — the same, for Advanced Worldgen Info.

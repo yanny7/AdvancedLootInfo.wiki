@@ -12,7 +12,7 @@
 ## The game will not start, or tooltips show keys like `aci.util.tag`
 
 Advanced Core Info (ACI) is missing or is the wrong version for your Minecraft version and loader. It is a
-required library — see [Getting Started](Getting-Started). A refusal to launch names `aci` in the loader's error
+required library — see [Getting Started](Users-Worldgen-Info-Getting-Started). A refusal to launch names `aci` in the loader's error
 screen; a partially loaded setup shows untranslated `aci.util.*` keys in the tree instead of readable text.
 
 ## A dimension is missing
@@ -24,7 +24,7 @@ noise-based have no base terrain to report; if their biomes also place no featur
 ## A biome's base terrain looks incomplete
 
 The base blocks are found by running the biome's surface rule over synthetic columns, not by reading a list — see
-[Overview](Overview#how-the-base-terrain-is-worked-out). A block a rule only places in a very rare situation can be
+[Overview](Users-Worldgen-Info-Overview#how-the-base-terrain-is-worked-out). A block a rule only places in a very rare situation can be
 missed, and the result legitimately differs between seeds. The generator's default block and fluid are always
 listed even though no rule places them.
 
@@ -33,7 +33,7 @@ listed even though no rule places them.
 Part of a feature's blocks is recovered by analysing its placement code, which is a static approximation:
 
 - Blocks that depend on which configuration the feature was given are hidden by default; if you turned
-  `showConfigConditionalBlocks` on, that is what you are seeing. See [Configuration](Configuration).
+  `showConfigConditionalBlocks` on, that is what you are seeing. See [Configuration](Users-Worldgen-Info-Configuration).
 - A guard the analysis cannot recognise leaves the block listed unconditionally — warped fungus lists weeping
   vines, which only crimson fungus grows.
 
@@ -50,7 +50,7 @@ Part of a feature's blocks is recovered by analysing its placement code, which i
 AWI does not recognise that placement modifier / provider / predicate, so it shows its raw data instead of dropping
 it, and a feature configuration it does not know is labelled *Not implemented* (its blocks are still shown).
 Nothing is broken — a readable description has to come from the mod that added it
-([developer docs](../../Developers/Worldgen-Info/Overview)).
+([developer docs](Developers-Worldgen-Info-Overview)).
 
 ## Server startup is slow / a lot of memory is used
 
@@ -68,7 +68,7 @@ The config file is read while the mod starts. Restart the game or the server. Da
 
 That happens when the config format version changes with a mod update. The old file is kept next to it as
 `awi_common.json.bak`; re-apply your changes onto the newly generated file. See
-[Configuration](Configuration).
+[Configuration](Users-Worldgen-Info-Configuration).
 
 ## Reporting a bug
 

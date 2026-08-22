@@ -6,13 +6,13 @@ villager trades: what drops, how much, with what chance, and under which conditi
 **Advanced Worldgen Info (AWI)** is its companion: the same idea applied to world generation — which blocks a
 biome's terrain is made of, which features are placed in it, how often, at which heights. It is a separate,
 independent mod; install either one alone, or both. It has its own section on this wiki:
-[Users](Users/Worldgen-Info/Overview) · [Developers](Developers/Worldgen-Info/Overview).
+[Users](Users-Worldgen-Info-Overview) · [Developers](Developers-Worldgen-Info-Overview).
 
 This wiki is split into two parts, each covering both mods:
 
-- **[Users](Users/Getting-Started)** — installing the mods, reading the UI, configuring categories, adding your
+- **[Users](Users-Getting-Started)** — installing the mods, reading the UI, configuring categories, adding your
   own loot information from a datapack.
-- **[Developers](Developers/Getting-Started)** — the plugin API for mod authors who want their own loot entries,
+- **[Developers](Developers-Getting-Started)** — the plugin API for mod authors who want their own loot entries,
   conditions, functions, loot modifiers or worldgen types displayed correctly.
 
 ## What this wiki covers
@@ -45,7 +45,7 @@ or ask on [Discord](https://discord.gg/HauMDpbkNN), and it can be added. Version
 maintained. Forge is being phased out on newer versions; NeoForge does not exist before 1.21.1.
 
 Only one recipe viewer is required. ALI itself is installed on both client and server; on a dedicated server it is
-the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users/Troubleshooting)).
+the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users-Troubleshooting)).
 
 Both mods also require **Advanced Core Info (ACI)**, the shared library they are built on. It is a separate, mandatory jar
 for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI. Download it from
@@ -55,13 +55,13 @@ for every Minecraft version and loader in the table above, and one copy covers b
 
 | I want to… | Page |
 |---|---|
-| install the mod and see loot in my viewer | [Getting Started](Users/Getting-Started) |
-| understand the loot tree and tooltips | [Interface](Users/Interface) |
-| change categories, hide loot, tune the scan | [Configuration](Users/Loot-Info/Configuration) |
-| show drops the game hardcodes (e.g. Wither → Nether Star) | [Fake Loot](Users/Loot-Info/Fake-Loot) |
-| make my own mod's loot display properly | [Developers → Getting Started](Developers/Getting-Started) |
-| see what generates in a biome, and where | [Worldgen Info → Overview](Users/Worldgen-Info/Overview) |
-| make my own mod's worldgen display properly | [Developers → Worldgen Info](Developers/Worldgen-Info/Overview) |
+| install the mod and see loot in my viewer | [Getting Started](Users-Getting-Started) |
+| understand the loot tree and tooltips | [Interface](Users-Interface) |
+| change categories, hide loot, tune the scan | [Configuration](Users-Loot-Info-Configuration) |
+| show drops the game hardcodes (e.g. Wither → Nether Star) | [Fake Loot](Users-Loot-Info-Fake-Loot) |
+| make my own mod's loot display properly | [Developers → Getting Started](Developers-Getting-Started) |
+| see what generates in a biome, and where | [Worldgen Info → Overview](Users-Worldgen-Info-Overview) |
+| make my own mod's worldgen display properly | [Developers → Worldgen Info](Developers-Worldgen-Info-Overview) |
 
 ## Links
 

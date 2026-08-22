@@ -1,7 +1,7 @@
 # Registration Reference
 
 Everything below is registered from `registerServer(IServerRegistry registry)` unless stated otherwise. Read
-[Tooltips](../Tooltips) first — it explains `TooltipBuilder` and the difference between exact-class category
+[Tooltips](Developers-Tooltips) first — it explains `TooltipBuilder` and the difference between exact-class category
 lookup and superclass-walking value lookup. The AWI-specific registrations on this page are all **exact-class**:
 each of them maps one-to-one to an entry in a vanilla worldgen registry, so register every concrete class you
 ship; registering a shared abstract base does nothing.
@@ -140,4 +140,4 @@ registry.registerValueTooltip(MyPayload.class, (utils, value) -> TooltipBuilder.
 
 Use it for your own records and data holders that appear *inside* another tooltip. Enums, collections, optionals,
 numbers, `Holder`s, tags, block states and the like are already handled — do not register those. See
-[Tooltips](../Tooltips).
+[Tooltips](Developers-Tooltips).

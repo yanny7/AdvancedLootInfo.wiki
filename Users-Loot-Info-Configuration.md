@@ -28,10 +28,10 @@ the newly generated file.
 | Option | Type | Default | Meaning |
 |---|---|---|---|
 | `configVersion` | int | current version | Format marker, see above. Do not hand-edit. |
-| `blockCategories` | list | see [Loot Categories](Loot-Categories) | Categories for block loot. |
-| `entityCategories` | list | see [Loot Categories](Loot-Categories) | Categories for entity (mob) loot. |
-| `gameplayCategories` | list | see [Loot Categories](Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
-| `tradeCategories` | list | see [Loot Categories](Loot-Categories) | Categories for villager trades. |
+| `blockCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for block loot. |
+| `entityCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for entity (mob) loot. |
+| `gameplayCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
+| `tradeCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for villager trades. |
 | `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects; `false` shows raw IDs (`minecraft:diamond`). |
@@ -121,4 +121,4 @@ Notes:
 ## Categories
 
 Category definitions are the largest part of the file and have their own page:
-**[Loot Categories](Loot-Categories)**.
+**[Loot Categories](Users-Loot-Info-Loot-Categories)**.
