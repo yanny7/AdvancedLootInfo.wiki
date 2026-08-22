@@ -1,5 +1,9 @@
 # Developers — Getting Started
 
+> This page is about **Advanced Loot Info**. For **Advanced Worldgen Info**, start at
+> [Worldgen Info → Overview](Worldgen-Info/Overview); the two pages below —
+> [Plugin Lifecycle](Plugin-Lifecycle) and [Tooltips](Tooltips) — apply to both mods.
+
 If your mod adds loot entry types, loot conditions, loot functions, custom ingredients, number providers, villager
 trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their
 JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
@@ -117,3 +121,4 @@ Questions about the API, or a type you cannot get to render: [Discord](https://d
   example.
 - [Nodes and Widgets](Loot-Info/Nodes-And-Widgets) — when your content needs a custom node in the tree.
 - [Global Loot Modifiers](Loot-Info/Global-Loot-Modifiers) — Forge/NeoForge GLM support.
+- [Worldgen Info](Worldgen-Info/Overview) — the same, for Advanced Worldgen Info.

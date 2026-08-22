@@ -1,5 +1,8 @@
 # Getting Started
 
+> This page is about **Advanced Loot Info**. For **Advanced Worldgen Info**, see
+> [Worldgen Info → Getting Started](Worldgen-Info/Getting-Started).
+
 ## Installation
 
 1. Install a loader (Fabric, Forge or NeoForge) and, on Fabric, the Fabric API.

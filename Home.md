@@ -3,16 +3,21 @@
 **Advanced Loot Info (ALI)** is an EMI/JEI/REI plugin that shows detailed information about loot tables and
 villager trades: what drops, how much, with what chance, and under which conditions.
 
-This wiki is split into two parts:
+**Advanced Worldgen Info (AWI)** is its companion: the same idea applied to world generation — which blocks a
+biome's terrain is made of, which features are placed in it, how often, at which heights. It is a separate,
+independent mod; install either one alone, or both. It has its own section on this wiki:
+[Users](Users/Worldgen-Info/Overview) · [Developers](Developers/Worldgen-Info/Overview).
 
-- **[Users](Users/Getting-Started)** — installing the mod, reading the UI, configuring categories, adding your own
-  loot information from a datapack.
+This wiki is split into two parts, each covering both mods:
+
+- **[Users](Users/Getting-Started)** — installing the mods, reading the UI, configuring categories, adding your
+  own loot information from a datapack.
 - **[Developers](Developers/Getting-Started)** — the plugin API for mod authors who want their own loot entries,
-  conditions, functions or loot modifiers displayed correctly.
+  conditions, functions, loot modifiers or worldgen types displayed correctly.
 
 ## What this wiki covers
 
-The wiki describes the **current** version of the mod, across **all supported Minecraft versions at once**.
+The wiki describes the **current** version of each mod, across **all supported Minecraft versions at once**.
 Anything that differs between Minecraft versions — because vanilla itself differs there — is marked inline, for
 example:
 
@@ -32,6 +37,8 @@ If you run an older build of the mod and something described here is missing, up
 | 26.1.2 | Fabric, NeoForge | JEI, REI | no |
 | 26.2 | Fabric, NeoForge | JEI, REI | no |
 
+The same table applies to Advanced Worldgen Info: it is built for exactly the same versions, loaders and viewers.
+
 Every loader/viewer combination listed in a row is built for that Minecraft version. If one you need is missing —
 including a viewer or loader not listed at all — [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues)
 or ask on [Discord](https://discord.gg/HauMDpbkNN), and it can be added. Versions not listed here are no longer
@@ -40,7 +47,7 @@ maintained. Forge is being phased out on newer versions; NeoForge does not exist
 Only one recipe viewer is required. ALI itself is installed on both client and server; on a dedicated server it is
 the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users/Troubleshooting)).
 
-ALI also requires **Advanced Core Info (ACI)**, the shared library it is built on. It is a separate, mandatory jar
+Both mods also require **Advanced Core Info (ACI)**, the shared library they are built on. It is a separate, mandatory jar
 for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI. Download it from
 [Modrinth](https://modrinth.com/mod/advanced-core-info) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info).
 
@@ -53,6 +60,8 @@ for every Minecraft version and loader in the table above, and one copy covers b
 | change categories, hide loot, tune the scan | [Configuration](Users/Loot-Info/Configuration) |
 | show drops the game hardcodes (e.g. Wither → Nether Star) | [Fake Loot](Users/Loot-Info/Fake-Loot) |
 | make my own mod's loot display properly | [Developers → Getting Started](Developers/Getting-Started) |
+| see what generates in a biome, and where | [Worldgen Info → Overview](Users/Worldgen-Info/Overview) |
+| make my own mod's worldgen display properly | [Developers → Worldgen Info](Developers/Worldgen-Info/Overview) |
 
 ## Links
 

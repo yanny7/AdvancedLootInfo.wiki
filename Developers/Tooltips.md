@@ -1,5 +1,9 @@
 # Tooltips
 
+> Applies to both mods: `TooltipBuilder` and the two dispatch tiers live in the shared library. Only the category
+> registrations differ — ALI's are in [Registration Reference](Loot-Info/Registration-Reference), AWI's in
+> [Worldgen Info → Registration Reference](Worldgen-Info/Registration-Reference).
+
 Everything ALI displays is a tree of tooltip nodes, built **on the server** and rendered into text on the client.
 You never build `Component`s yourself — you build a `TooltipBuilder`, and the mod takes care of translation,
 indentation, deduplication and transfer.
@@ -62,7 +66,9 @@ records and data holders used inside your conditions and functions.
 
 **2. Category tooltips** — `registerFunctionTooltip`, `registerConditionTooltip`, `registerIngredientTooltip`,
 `registerEntitySubPredicateTooltip`, and the rest (see the
-[Registration Reference](Loot-Info/Registration-Reference)).
+[Registration Reference](Loot-Info/Registration-Reference)); in AWI, `registerFeatureTooltip`,
+`registerPlacementModifierTooltip`, `registerBlockPredicateTooltip` and the rest (see its
+[Registration Reference](Worldgen-Info/Registration-Reference)).
 
 Lookup is by **exact class**, with no superclass walking, because every implementation in those categories maps
 one-to-one to an entry in a vanilla registry. Register each concrete class you ship; registering a shared abstract

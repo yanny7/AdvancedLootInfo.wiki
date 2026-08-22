@@ -1,5 +1,8 @@
 # Interface
 
+> This page is about loot. The worldgen tree is described in
+> [Worldgen Info → Interface](Worldgen-Info/Interface).
+
 Loot is shown as a **tree**. The root is the loot table (or the trade), below it are pools, and below those the
 individual entries. Branch lines connect a parent to its children, so a nested structure stays readable.
 

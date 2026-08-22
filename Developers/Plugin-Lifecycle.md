@@ -1,5 +1,10 @@
 # Plugin Lifecycle
 
+> Applies to both mods. The examples name ALI's types; Advanced Worldgen Info's `IPlugin`, `ICommonRegistry`,
+> `IClientRegistry` and `IServerRegistry` live in `com.yanny.awi.api` and follow the same three phases — see
+> [Worldgen Info → Overview](Worldgen-Info/Overview). AWI's `ICommonRegistry` has only `registerTranslationKey`;
+> `registerEntityVariants` is ALI-only.
+
 A plugin has three registration methods. Each runs on a different side, at a different time, against a different
 registry.
 
@@ -62,7 +67,8 @@ public void registerServer(IServerRegistry registry) {
 ```
 
 The full list of registration methods is in the
-[Registration Reference](Loot-Info/Registration-Reference).
+[Registration Reference](Loot-Info/Registration-Reference), or, for AWI, in its own
+[Registration Reference](Worldgen-Info/Registration-Reference).
 
 ## Failure handling
 

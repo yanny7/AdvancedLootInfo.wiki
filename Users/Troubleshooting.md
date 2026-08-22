@@ -1,5 +1,8 @@
 # Troubleshooting
 
+> This page is about loot. Worldgen problems have their own page:
+> [Worldgen Info → Troubleshooting](Worldgen-Info/Troubleshooting).
+
 ## Nothing shows up in the viewer
 
 1. Check that the mod is installed on **both** the client and the server.

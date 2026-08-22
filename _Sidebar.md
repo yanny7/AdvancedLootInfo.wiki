@@ -17,7 +17,11 @@
 
 *Worldgen Info*
 
-- [[Overview (WIP)|Users/Worldgen-Info/Overview]]
+- [[Overview|Users/Worldgen-Info/Overview]]
+- [[Getting Started|Users/Worldgen-Info/Getting-Started]]
+- [[Interface|Users/Worldgen-Info/Interface]]
+- [[Configuration|Users/Worldgen-Info/Configuration]]
+- [[Troubleshooting|Users/Worldgen-Info/Troubleshooting]]
 
 **Developers**
 
@@ -33,4 +37,6 @@
 
 *Worldgen Info*
 
-- [[Overview (WIP)|Developers/Worldgen-Info/Overview]]
+- [[Overview|Developers/Worldgen-Info/Overview]]
+- [[Registration Reference|Developers/Worldgen-Info/Registration-Reference]]
+- [[Nodes and Widgets|Developers/Worldgen-Info/Nodes-And-Widgets]]
