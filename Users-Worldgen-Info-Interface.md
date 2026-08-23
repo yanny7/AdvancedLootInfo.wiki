@@ -60,6 +60,12 @@ The full detail — the configured feature and its whole configuration, and ever
 — is hidden until Minecraft's own **advanced tooltips** option is enabled (`F3 + H`). In EMI and REI the change
 takes effect immediately, without reopening or reloading anything.
 
+### Tooltip colors
+
+The colors of the tooltip lines — names, values, errors and the `->` tree arrows — can be changed with
+`tooltipColors` in the [configuration](Users-Worldgen-Info-Configuration). It is a client-side setting, so it changes only your own
+screen.
+
 ### "Auto-detected" rows
 
 If a mod adds a placement modifier, height provider, block predicate, state provider (and so on) that AWI does not

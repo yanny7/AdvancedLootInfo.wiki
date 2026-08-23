@@ -31,6 +31,12 @@ tooltips** option is enabled (`F3 + H`).
 
 In EMI and REI the change takes effect immediately, without reopening or reloading anything.
 
+### Tooltip colors
+
+The colors of the tooltip lines — names, values, errors and the `->` tree arrows — can be changed with
+`tooltipColors` in the [configuration](Users-Loot-Info-Configuration). It is a client-side setting, so it changes only your own
+screen.
+
 ### "Auto-detected" rows
 
 If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI

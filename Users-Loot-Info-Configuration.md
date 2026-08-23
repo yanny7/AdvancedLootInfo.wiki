@@ -33,6 +33,7 @@ the newly generated file.
 | `gameplayCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
 | `tradeCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for villager trades. |
 | `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
+| `tooltipColors` | object | see below | Colors of the tooltip text, values, errors and tree arrows. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects; `false` shows raw IDs (`minecraft:diamond`). |
 | `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. |
@@ -82,8 +83,38 @@ table; since they can never produce an item, they are ignored when deciding whet
 The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
-is filed under, whether a category is hidden, `showInGameNames`, and `ignoredPredicateConditions`. In single
-player both roles are served by the same file.
+is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, and
+`tooltipColors`. In single player both roles are served by the same file.
+
+## `tooltipColors` — tooltip colors
+
+Tooltip lines are drawn in four colors, all of which can be changed:
+
+| Key | Default | What it colors |
+|---|---|---|
+| `text` | `gold` | Names of the rows — the key, the label, the trailing colon. |
+| `value` | `aqua` | The values themselves — numbers, ranges, item and block names. |
+| `error` | `red` | Values of a row that could not be read properly. |
+| `branch` | `dark_gray` | The `->` arrows that draw the tree. |
+
+Each value is either a vanilla color name (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`,
+`dark_purple`, `gold`, `gray`, `dark_gray`, `blue`, `green`, `aqua`, `red`, `light_purple`, `yellow`, `white`) or a
+hex color code such as `#FFAA00`. A value that is neither is ignored — that one color falls back to its default and
+the log says so.
+
+```json
+{
+  "tooltipColors": {
+    "text": "yellow",
+    "value": "white",
+    "error": "dark_red",
+    "branch": "#404040"
+  }
+}
+```
+
+Keys you leave out keep their default. This is a **client-side** setting: it changes only how the tooltips are
+drawn on your own screen, never what a server sends.
 
 ## `entityLootTables` — attributing a loot table to an entity
 
