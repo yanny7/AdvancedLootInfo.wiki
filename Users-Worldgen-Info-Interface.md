@@ -66,6 +66,27 @@ The colors of the tooltip lines — names, values, errors and the `->` tree arro
 `tooltipColors` in the [configuration](Users-Worldgen-Info-Configuration). It is a client-side setting, so it changes only your own
 screen.
 
+### Enum values
+
+Values that come from a fixed set of choices — a direction, a cave surface, a heightmap — are shown as readable
+English rather than as the internal constant. Heightmaps in particular are named after **what counts as the
+surface**, because the vanilla names say little and `OCEAN_FLOOR` is plain solid ground on land:
+
+| Shown as | Counts as surface |
+|---|---|
+| Highest Block, Plants Included | anything that is not air — grass, flowers, snow layers, water, leaves |
+| Ground or Water Surface | solid blocks and water; plants and other pass-through blocks are skipped |
+| Ground or Water Surface, Below Leaves | the same, but a tree canopy is ignored |
+| Solid Ground, Ignores Water | solid blocks only — in an ocean this is the sea floor |
+
+They go through ordinary translation keys, so a resource pack can translate them. The key is
+`awi.enum.<group>.<value>`, all lowercase — `awi.enum.direction.up`,
+`awi.enum.heightmap_type.motion_blocking`. A value with no translation falls back to the internal constant, so
+nothing ever goes missing.
+
+Values added by another mod use the same scheme, but the `<group>` part is derived from that mod's own class name
+unless the mod chose one itself.
+
 ### "Auto-detected" rows
 
 If a mod adds a placement modifier, height provider, block predicate, state provider (and so on) that AWI does not

@@ -37,6 +37,20 @@ The colors of the tooltip lines — names, values, errors and the `->` tree arro
 `tooltipColors` in the [configuration](Users-Loot-Info-Configuration). It is a client-side setting, so it changes only your own
 screen.
 
+### Enum values
+
+Values that come from a fixed set of choices — an equipment slot, a dye color, an attribute operation — are shown
+as readable English (`Main Hand`, `Multiply Total`) rather than as the internal constant (`MAINHAND`,
+`MULTIPLY_TOTAL`).
+
+They go through ordinary translation keys, so a resource pack can translate them. The key is
+`ali.enum.<group>.<value>`, all lowercase — `ali.enum.equipment_slot.mainhand`,
+`ali.enum.attribute_operation.multiply_total`. A value with no translation falls back to the internal constant, so
+nothing ever goes missing.
+
+Values added by another mod use the same scheme, but the `<group>` part is derived from that mod's own class name
+unless the mod chose one itself.
+
 ### "Auto-detected" rows
 
 If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI

@@ -60,9 +60,43 @@ Minecraft types are pre-registered — numbers, `String`, `Boolean`, `Collection
 `Component`, `Identifier`/`ResourceLocation`, ranges, and `Enum` — which is why the example above just works for
 lists and optionals.
 
-`Enum` being on that list matters in practice: **your own enums need no registration at all**, they are displayed
-by the shared enum renderer. Register value tooltips only for types that renderer cannot describe — your own
-records and data holders used inside your conditions and functions.
+`Enum` being on that list matters in practice: **your own enums need no registration at all** — see
+[Enum values](#enum-values) below. Register value tooltips only for types the enum renderer cannot describe — your
+own records and data holders used inside your conditions and functions.
+
+## Enum values
+
+An enum handed to `getValueTooltip` is rendered through a translation key rather than as its raw constant name,
+so a language file or a resource pack can translate it. The key is
+
+```
+<modid>.enum.<owner>.<constant>
+```
+
+`<modid>` is the mod that rendered the value (`ali` or `awi`), `<constant>` is the enum constant lowercased, and
+`<owner>` identifies the enum. A missing translation falls back to the raw constant name, so an untranslated enum
+still displays.
+
+**You do not have to register anything.** For an unregistered enum `<owner>` is derived from the class: the chain
+of enclosing class names plus the enum's own name, each converted from camelCase to snake\_case and joined with
+`.`. `com.example.SomeMod.Foo.Mode.FAST` becomes `ali.enum.foo.mode.fast`. Your class names are not remapped, so
+that key is stable and you can ship a translation for it.
+
+Registering only buys you a shorter, hand-picked key:
+
+```java
+registry.registerEnumTranslation(MyMode.class, "my_mode");   // ali.enum.my_mode.fast
+```
+
+Do this from `registerServer`, once per enum, and add the matching entries to your own language file. Two enums
+given the same owner share one key space — their constants collide — so keep owners unique.
+
+To build the same tooltip yourself, `utils.getEnumTranslation(utils, value)` returns the ready `TooltipBuilder`.
+
+> Vanilla enums are a different matter. A Minecraft class is named `EquipmentSlot` on Forge but `class_1304`
+> under Fabric's production mappings, so the *derived* key of an unregistered vanilla enum differs per loader and
+> no single translation matches both. The mods register the vanilla enums they display; a vanilla enum worth
+> translating has to be registered, not translated through its derived key.
 
 **2. Category tooltips** — `registerFunctionTooltip`, `registerConditionTooltip`, `registerIngredientTooltip`,
 `registerEntitySubPredicateTooltip`, and the rest (see the

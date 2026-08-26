@@ -141,3 +141,14 @@ registry.registerValueTooltip(MyPayload.class, (utils, value) -> TooltipBuilder.
 Use it for your own records and data holders that appear *inside* another tooltip. Enums, collections, optionals,
 numbers, `Holder`s, tags, block states and the like are already handled — do not register those. See
 [Tooltips](Developers-Tooltips).
+
+### `registerEnumTranslation`
+
+Optional. An enum is already displayed through a translation key derived from its class name; this only replaces
+the derived part with one you choose:
+
+```java
+registry.registerEnumTranslation(MyMode.class, "my_mode");   // awi.enum.my_mode.fast
+```
+
+See [Tooltips → Enum values](Developers-Tooltips#enum-values) for the key shape and the fallback behaviour.
