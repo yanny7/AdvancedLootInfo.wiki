@@ -33,6 +33,39 @@ plus the functions and conditions inherited from the pool. If your entry produce
 if it is a composite entry with children, extend `ListNode` — see
 [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).
 
+### `registerEntryTooltip`
+
+Describes the entry itself as tooltip text. `registerEntry` decides how an entry becomes a node of the tree;
+`registerEntryTooltip` decides how it reads when it is written *into* a tooltip instead — an entry nested in
+another entry's `Entries:` list, or one carried by a function that fills a container.
+
+```java
+registry.registerEntryTooltip(MyEntry.class, MyTooltips::getMyEntryTooltip);
+```
+
+```java
+public static TooltipBuilder getMyEntryTooltip(IServerUtils utils, MyEntry entry) {
+    return TooltipBuilder.array((b) -> {
+        b.add(utils.getValueTooltip(utils, entry.item).build(MyLang.Value.ITEM));
+        b.add(utils.getValueTooltip(utils, entry.conditions).build(MyLang.Branch.CONDITIONS));
+    }, MyLang.Entry.MY_ENTRY);
+}
+```
+
+A composite entry describes its children by asking the utils for each one, so the nesting keeps working for entry
+types it has never heard of:
+
+```java
+b.add(TooltipBuilder.array((c) -> {
+    for (LootPoolEntryContainer child : entry.children) {
+        c.add(utils.getEntryTooltip(utils, child));
+    }
+}, MyLang.Branch.ENTRIES));
+```
+
+Lookup is by exact class, like the other category registrations. An unregistered entry type falls back to a JSON
+dump of the entry, which is readable but noisy — register the types your mod adds.
+
 ### `registerItemCollector`
 
 Tells ALI which concrete items an entry (or a function) can produce. This feeds the viewer's item index — without
