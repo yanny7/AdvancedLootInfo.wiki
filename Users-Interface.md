@@ -20,9 +20,11 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 The tooltip of an entry lists, in this order:
 
 1. what the entry produces,
-2. its **functions** (count, enchantments, NBT/data components, smelting, …),
-3. its **conditions** (random chance, block state, killer entity, tool used, …),
-4. modifiers coming from outside the table — see [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers).
+2. its **modifiers** (count, enchantments, NBT/data components, smelting, …) — loot functions, shown under
+   `Modifiers:`,
+3. its **predicates** (random chance, block state, killer entity, tool used, …) — loot conditions, shown under
+   `Predicates:`,
+4. extra drops coming from outside the table — see [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers).
 
 ### Advanced tooltip
 
