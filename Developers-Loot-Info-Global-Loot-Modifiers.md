@@ -16,7 +16,7 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
     }
 
     @Override
-    public void registerGlobalLootModifier(IRegistry registry) {
+    public void registerGlobalLootModifier(IRegistry registry, ILootTableIdConditionPredicate predicate) {
         registry.registerGlobalLootModifier(MyAddItemModifier.class, MyGlm::getAddItemModifier);
     }
 
@@ -26,6 +26,12 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
 
 The getter has the shape `BiFunction<IServerUtils, T, Optional<ILootModifier<?>>>`. Returning
 `Optional.empty()` means "this instance adds nothing displayable" and is a valid answer.
+
+`ILootTableIdConditionPredicate` is handed to you by ALI: it recognises the loader's *loot table id* condition
+and reads the loot table ID out of it, so a modifier conditioned on one table is shown on that table only. You
+never implement it — pass it on to `GlobalLootModifierUtils.getLootModifier(conditions, operationSupplier,
+predicate)` when you build the `ILootModifier` from the modifier's own condition list, or ignore it if your
+modifier does not use that condition.
 
 If your modifier's node is a `ModifiedNode`, register its widget in `registerClient`:
 

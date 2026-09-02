@@ -245,10 +245,10 @@ numbers, `Holder`s, tags and the like are already handled — do not register th
 ### `registerEnumTranslation`
 
 Optional. An enum is already displayed through a translation key derived from its class name; this only replaces
-the derived part with one you choose:
+the namespace and the derived part with ones you choose:
 
 ```java
-registry.registerEnumTranslation(MyMode.class, "my_mode");   // ali.enum.my_mode.fast
+registry.registerEnumTranslation(MyMode.class, "mymod", "my_mode");   // mymod.enum.my_mode.fast
 ```
 
 See [Tooltips → Enum values](Developers-Tooltips#enum-values) for the key shape and the fallback behaviour.

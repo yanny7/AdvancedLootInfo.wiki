@@ -73,8 +73,8 @@ so a language file or a resource pack can translate it. The key is
 <modid>.enum.<owner>.<constant>
 ```
 
-`<modid>` is the mod that rendered the value (`ali` or `awi`), `<constant>` is the enum constant lowercased, and
-`<owner>` identifies the enum. A missing translation falls back to the raw constant name, so an untranslated enum
+`<modid>` is the mod that owns the enum — `ali` or `awi` unless the enum was registered under another namespace,
+see below — `<constant>` is the enum constant lowercased, and `<owner>` identifies the enum. A missing translation falls back to the raw constant name, so an untranslated enum
 still displays.
 
 **You do not have to register anything.** For an unregistered enum `<owner>` is derived from the class: the chain
@@ -82,14 +82,15 @@ of enclosing class names plus the enum's own name, each converted from camelCase
 `.`. `com.example.SomeMod.Foo.Mode.FAST` becomes `ali.enum.foo.mode.fast`. Your class names are not remapped, so
 that key is stable and you can ship a translation for it.
 
-Registering only buys you a shorter, hand-picked key:
+Registering buys you a shorter, hand-picked key under your own mod id:
 
 ```java
-registry.registerEnumTranslation(MyMode.class, "my_mode");   // ali.enum.my_mode.fast
+registry.registerEnumTranslation(MyMode.class, "mymod", "my_mode");   // mymod.enum.my_mode.fast
 ```
 
 Do this from `registerServer`, once per enum, and add the matching entries to your own language file. Two enums
-given the same owner share one key space — their constants collide — so keep owners unique.
+registered with the same namespace and owner share one key space — their constants collide — so keep the pair
+unique.
 
 To build the same tooltip yourself, `utils.getEnumTranslation(utils, value)` returns the ready `TooltipBuilder`.
 
