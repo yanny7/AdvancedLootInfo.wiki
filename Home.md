@@ -34,7 +34,7 @@ If you run an older build of the mod and something described here is missing, up
 | 1.20.1 | Fabric, Forge | JEI, REI, EMI | yes |
 | 1.21.1 | Fabric, Forge, NeoForge | JEI, REI, EMI | yes |
 | 1.21.11 | Fabric, NeoForge | JEI, REI | no |
-| 26.1.2 | Fabric, NeoForge | JEI, REI | no |
+| 26.1.2 | Fabric, NeoForge | JEI, REI | yes |
 | 26.2 | Fabric, NeoForge | JEI, REI | no |
 
 The same table applies to Advanced Worldgen Info: it is built for exactly the same versions, loaders and viewers.

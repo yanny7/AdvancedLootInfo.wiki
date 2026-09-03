@@ -6,7 +6,7 @@ drop added, replaced or removed by a script is visible in the viewer instead of 
 
 ## Availability
 
-The LootJS module is built for **1.20.1 and 1.21.1** (see the table on [Home](Home)). Nothing needs to be
+The LootJS module is built for **1.20.1, 1.21.1 and 26.1.2** (see the table on [Home](Home)). Nothing needs to be
 configured: install LootJS and ALI, and the script changes appear on their own. If you need it on another version,
 [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues).
 
