@@ -74,7 +74,9 @@ Trades are grouped by trader and by level. Each level shows the trades a trader 
 A trader is a villager profession, the wandering trader, or any trading entity a mod registers — modded traders
 appear next to the vanilla ones, under the entity's own name.
 
-Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group.
+Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group. From
+26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of
+trades in the group, because a trader offers all of them once the group is that small.
 
 ## Hidden items
 

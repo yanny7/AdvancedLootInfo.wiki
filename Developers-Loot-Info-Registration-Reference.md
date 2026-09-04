@@ -189,10 +189,12 @@ All follow the same shape:
 registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::getMySubPredicateTooltip);
 ```
 
-## Villager trades
+## Trades
 
-> **Up to 1.21.11.** From 26.1.2 on, villager trades are data-driven and no longer registered through code, so
-> these methods do not exist there.
+### `registerItemListing`
+
+> **Up to 1.21.11.** From 26.1.2 on, a trade is data-driven (`minecraft:villager_trade`), so there is no
+> `ItemListing` class to describe and this method does not exist.
 
 ```java
 registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
@@ -214,8 +216,10 @@ of your own has to implement `ITradeNode` for that to work — see
 
 ### `registerTrades`
 
-`registerItemListing` only teaches ALI how to *describe* one offer. A trader of your own — a custom entity, or a
-second kind of wandering merchant — additionally has to be registered, otherwise its offers are never scanned:
+A trader of your own — a custom entity, or a second kind of wandering merchant — has to be registered, otherwise
+its offers are never scanned.
+
+Up to 1.21.11, where a level is a set of `ItemListing`s:
 
 ```java
 registry.registerTrades(
@@ -224,14 +228,30 @@ registry.registerTrades(
         (level) -> 2);                                // how many offers the trader picks from that level
 ```
 
+From 26.1.2 on, where a level is one `TradeSet` of the `minecraft:trade_set` registry:
+
+```java
+registry.registerTrades(
+        Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
+        () -> {                                                  // Int2ObjectMap<ResourceKey<TradeSet>>, per level
+            Int2ObjectMap<ResourceKey<TradeSet>> tradeSets = new Int2ObjectOpenHashMap<>();
+
+            tradeSets.put(1, ResourceKey.create(Registries.TRADE_SET,
+                    Identifier.fromNamespaceAndPath("mymod", "my_trader/level_1")));
+            return tradeSets;
+        });
+```
+
 - The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
   displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
   `entity.<namespace>.<path>`.
-- The **listings supplier** is called during the scan, not at registration time, so it may read a map that is
-  filled later during startup.
-- The **offers-per-level** operator returns, for a given level, how many of that level's listings the trader
-  actually offers — this is the number shown in the level badge's tooltip. Vanilla villagers use `2` for every
-  level; the wandering trader uses `5` for its first pool and `1` for its second.
+- The **supplier** is called during the scan, not at registration time, so it may read data that is filled later
+  during startup. From 26.1.2 on it may name trade sets a datapack provides — they are looked up in the registry
+  when the scan runs, and a level whose set does not resolve is skipped.
+- **How many offers a level contributes** is not passed in from 26.1.2 on: it is the trade set's own `amount`,
+  which is what the level badge's tooltip shows — a range, when that `amount` is not a fixed number. Up to 1.21.11 the
+  offers-per-level operator supplies that number instead — vanilla villagers use `2` for every level, the
+  wandering trader `5` for its first pool and `1` for its second.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
