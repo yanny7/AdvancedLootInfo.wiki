@@ -10,7 +10,7 @@ Categories are declared in [`config/ali/ali_common.json`](Users-Loot-Info-Config
 | `blockCategories` | blocks | `blocks` — block IDs and block tags |
 | `entityCategories` | entity types | `entityTypes` — entity IDs and entity tags |
 | `gameplayCategories` | gameplay loot tables | `pattern` — regular expressions over the loot table ID |
-| `tradeCategories` | villager trades | `pattern` — regular expressions over the trade/profession ID |
+| `tradeCategories` | trades | `pattern` — regular expressions over the trader ID (`minecraft:farmer`, `minecraft:wandering_trader`, a modded trader's entity ID) |
 
 > **The order matters.** A block, entity or loot table is assigned to the **first** category that matches it.
 > Put specific categories above general ones — the built-in `block_loot`, `gameplay_loot` and `trade_loot`
@@ -103,8 +103,11 @@ Entity categories are identical, with `entityTypes` instead of `blocks`:
 
 ## Gameplay and trade categories
 
-Matched by regular expressions against the loot table ID (`namespace:path`). The first matching pattern wins, so
-again: specific first, `.*` last.
+Matched by regular expressions against the loot table ID (`namespace:path`), and for trades against the trader ID.
+The first matching pattern wins, so again: specific first, `.*` last.
+
+Every trader goes through `tradeCategories`, the wandering trader (`minecraft:wandering_trader`) included, so it
+can be given a category of its own or hidden like any other.
 
 ```json
 {

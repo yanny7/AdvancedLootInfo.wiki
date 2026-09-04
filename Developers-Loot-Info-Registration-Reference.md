@@ -212,6 +212,31 @@ That is all that is needed to make the trade findable from either side: `ItemsTo
 of your own has to implement `ITradeNode` for that to work — see
 [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets#nodes-that-stand-for-items).
 
+### `registerTrades`
+
+`registerItemListing` only teaches ALI how to *describe* one offer. A trader of your own — a custom entity, or a
+second kind of wandering merchant — additionally has to be registered, otherwise its offers are never scanned:
+
+```java
+registry.registerTrades(
+        new ResourceLocation("mymod", "my_trader"),   // the trader's ID
+        () -> MyTrades.TRADES,                        // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
+        (level) -> 2);                                // how many offers the trader picks from that level
+```
+
+- The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
+  displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
+  `entity.<namespace>.<path>`.
+- The **listings supplier** is called during the scan, not at registration time, so it may read a map that is
+  filled later during startup.
+- The **offers-per-level** operator returns, for a given level, how many of that level's listings the trader
+  actually offers — this is the number shown in the level badge's tooltip. Vanilla villagers use `2` for every
+  level; the wandering trader uses `5` for its first pool and `1` for its second.
+
+Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
+profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
+villager profession does.
+
 ## Loot modifiers
 
 ### `registerLootModifiers`

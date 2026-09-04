@@ -36,6 +36,9 @@ unattributed or attributed to a different entity — declare it explicitly with 
 [configuration](Users-Loot-Info-Configuration). The server log points this out too, together with how much time the
 fallback resolution cost.
 
+A table that another loot table pulls in by reference is not treated as a mob's own table, so it is shown as part
+of the referencing table instead of being attributed to some entity.
+
 ## A drop is missing entirely
 
 - If the game hardcodes the drop, it has no loot table to scan. Add it with [Fake Loot](Users-Loot-Info-Fake-Loot).

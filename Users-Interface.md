@@ -67,9 +67,12 @@ Items that only drop under some condition get a **colored slot background**, so 
 surviving an explosion) do not color the slot, because nearly everything would be colored then. Which conditions
 are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Users-Loot-Info-Configuration).
 
-## Villager trades
+## Trades
 
-Trades are grouped by profession and by level. Each level shows the trades a villager of that level can offer.
+Trades are grouped by trader and by level. Each level shows the trades a trader of that level can offer.
+
+A trader is a villager profession, the wandering trader, or any trading entity a mod registers — modded traders
+appear next to the vanilla ones, under the entity's own name.
 
 Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group.
 

@@ -7,7 +7,7 @@ Advanced Loot Info collects four kinds of information and exposes each of them a
 | **Block loot** | what a crop or ore drops | `blockCategories` |
 | **Entity loot** | what a mob drops on death | `entityCategories` |
 | **Gameplay loot** | chests, fishing, bartering, archaeology, hero of the village, … | `gameplayCategories` |
-| **Villager trades** | offers per profession and level | `tradeCategories` |
+| **Trades** | offers per trader (villager profession, wandering trader, modded traders) and level | `tradeCategories` |
 
 Which category a given block/entity/loot table ends up in is decided by
 [Loot Categories](Users-Loot-Info-Loot-Categories); the file that holds them is described in [Configuration](Users-Loot-Info-Configuration).

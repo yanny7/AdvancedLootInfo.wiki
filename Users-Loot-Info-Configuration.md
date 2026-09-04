@@ -31,7 +31,7 @@ the newly generated file.
 | `blockCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for block loot. |
 | `entityCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for entity (mob) loot. |
 | `gameplayCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
-| `tradeCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for villager trades. |
+| `tradeCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for trades, matched against the trader ID — villager professions, `minecraft:wandering_trader` and modded traders alike. |
 | `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
 | `tooltipColors` | object | see below | Colors of the tooltip text, values, errors and tree arrows. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
