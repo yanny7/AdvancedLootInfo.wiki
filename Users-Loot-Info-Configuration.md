@@ -40,6 +40,7 @@ the newly generated file.
 | `defaultBlockLootConditions` | list of IDs | `minecraft:survives_explosion` | Loot **conditions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `defaultBlockLootFunctions` | list of IDs | `minecraft:explosion_decay` | Loot **functions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
+| `showUnboundedGlobalLootModifiers` | boolean | `false` | Shows global loot modifiers whose conditions name no block, entity or loot table. See [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
 > On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`

@@ -66,20 +66,6 @@ b.add(TooltipBuilder.array((c) -> {
 Lookup is by exact class, like the other category registrations. An unregistered entry type falls back to a JSON
 dump of the entry, which is readable but noisy — register the types your mod adds.
 
-### `registerItemCollector`
-
-Tells ALI which concrete items an entry (or a function) can produce. This feeds the viewer's item index — without
-it your entry is displayed but not *found* when the player looks up the resulting item.
-
-```java
-// for an entry type
-registry.registerItemCollector(MyEntry.class, (utils, entry) -> List.of(entry.getItem()));
-
-// for a function that changes the resulting item (like smelting does)
-registry.registerItemCollector(MyTransformFunction.class, (utils, items, fun) ->
-        items.stream().map(fun::transform).toList());
-```
-
 ## Conditions and functions
 
 ### `registerConditionTooltip` / `registerFunctionTooltip`
@@ -99,6 +85,30 @@ public static TooltipBuilder getMyFunctionTooltip(IServerUtils utils, MyFunction
     }, MyLang.Functions.MY_FUNCTION);
 }
 ```
+
+### `registerDestination`
+
+Only relevant on Forge / NeoForge, for global loot modifiers. A *destination* is what a loot condition says the
+modifier applies to — a block, an entity type or one named loot table. ALI reads the destination out of a
+modifier's conditions to decide which pages the modifier belongs on; register a resolver for a condition of your
+own so it is understood the same way:
+
+```java
+registry.registerDestination(MyBlockCondition.class, (utils, condition) ->
+        new Destination.Blocks(condition.blocks(), true));
+```
+
+The three kinds are `Destination.Blocks(Collection<Block>, fullyExplained)`,
+`Destination.Entities(EntityTypePredicate, fullyExplained)` and
+`Destination.Table(ResourceLocation, fullyExplained)`. Return `null` when the condition names no destination —
+that is the normal answer for a condition that only restricts *when* the drop happens.
+
+`fullyExplained` says whether the condition means nothing beyond naming the destination. Pass `true` and the
+condition is left out of the tooltip, because the page it selected already tells the whole story; pass `false`
+when the condition also constrains something else (a block state, an entity's NBT, …) and should stay visible.
+
+A condition ALI has no resolver for is descended into when it is an `AllOf` / `AnyOf` group, so a destination
+nested inside one is still found.
 
 ## Numbers, chances and counts
 

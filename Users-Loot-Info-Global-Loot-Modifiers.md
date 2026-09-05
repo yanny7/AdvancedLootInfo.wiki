@@ -9,10 +9,23 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 ## What you see
 
 - The extra entries appear in the loot tree of every table the modifier matches.
-- The modifier's own conditions (which loot tables it applies to, what state the block is in, which tool was
-  used, …) are shown like ordinary conditions, so you can tell when the extra drop actually happens.
+- The modifier's own conditions (what state the block is in, which tool was used, …) are shown like ordinary
+  conditions, so you can tell when the extra drop actually happens. The condition that merely picks the block, mob
+  or loot table is not repeated — the page you are looking at already says it.
 - If ALI does not recognise the modifier, it is still shown — as its raw data under an **Auto-detected** heading
   (see [Interface](Users-Interface)).
+
+## Which pages a modifier lands on
+
+ALI reads the modifier's conditions to find what it applies to: a block, a mob, or a single loot table. It is then
+shown on the pages of those, but only where it can actually do something — a modifier that replaces Iron Ore is not
+listed on a table that never produces Iron Ore. A page that produces no items at all keeps the modifier, since
+there is nothing to rule it out.
+
+Some modifiers name nothing at all: they apply everywhere and decide at runtime, by looking at the dropped item.
+Those are hidden by default, because a single one of them would otherwise appear on hundreds of pages. Set
+`showUnboundedGlobalLootModifiers` to `true` in the [config](Users-Loot-Info-Configuration) to see them; they then
+appear on every page whose items one of their operations matches.
 
 ## Limits
 
@@ -21,3 +34,6 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
   ([developer docs](Developers-Loot-Info-Global-Loot-Modifiers)).
 - A properly worded description of a modded modifier — instead of the raw data — requires that mod to add support
   for ALI. See [Developers → Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).
+- A modifier conditioned on a mod's own loot condition can look unbound to ALI, since only the mod knows what that
+  condition selects. It then shows up only with `showUnboundedGlobalLootModifiers` enabled — again, something the
+  mod can fix by adding ALI support.

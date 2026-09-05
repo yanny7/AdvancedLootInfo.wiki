@@ -16,7 +16,7 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
     }
 
     @Override
-    public void registerGlobalLootModifier(IRegistry registry, ILootTableIdConditionPredicate predicate) {
+    public void registerGlobalLootModifier(IRegistry registry) {
         registry.registerGlobalLootModifier(MyAddItemModifier.class, MyGlm::getAddItemModifier);
     }
 
@@ -27,11 +27,26 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
 The getter has the shape `BiFunction<IServerUtils, T, Optional<ILootModifier<?>>>`. Returning
 `Optional.empty()` means "this instance adds nothing displayable" and is a valid answer.
 
-`ILootTableIdConditionPredicate` is handed to you by ALI: it recognises the loader's *loot table id* condition
-and reads the loot table ID out of it, so a modifier conditioned on one table is shown on that table only. You
-never implement it — pass it on to `GlobalLootModifierUtils.getLootModifier(conditions, operationSupplier,
-predicate)` when you build the `ILootModifier` from the modifier's own condition list, or ignore it if your
-modifier does not use that condition.
+Building the `ILootModifier` by hand is rarely necessary. Hand the modifier's own conditions to
+`GlobalLootModifierUtils.getLootModifier(utils, conditions, operationSupplier)` instead and ALI works out from
+them what the modifier applies to — the block, the entity type or the single loot table — and gives you back a
+modifier already bound to it:
+
+```java
+public static Optional<ILootModifier<?>> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
+    return GlobalLootModifierUtils.getLootModifier(utils, modifier.getConditions(), (conditions) ->
+            List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier))));
+}
+```
+
+The operation supplier is called with the conditions that are still worth showing: a condition that only named the
+destination is left out, because the page the modifier ended up on already says it.
+
+If your mod's modifiers are conditioned on a loot condition of your own — your equivalent of the loader's *loot
+table id* condition — teach ALI to read the destination out of it with
+[`registerDestination`](Developers-Loot-Info-Registration-Reference#registerdestination). ALI ships resolvers for
+the vanilla block-state and entity-property conditions and for the loader's loot table id condition; anything else
+is yours to declare.
 
 If your modifier's node is a `ModifiedNode`, register its widget in `registerClient`:
 
@@ -46,7 +61,7 @@ An `ILootModifier<T>` answers three questions:
 
 | Member | Meaning |
 |---|---|
-| `IType<T> getType()` | what it applies to — `IType.BLOCK`, `IType.ENTITY` or `IType.LOOT_TABLE` |
+| `IType<T> getType()` | what it applies to — `IType.BLOCK`, `IType.ENTITY`, `IType.LOOT_TABLE` or `IType.UNBOUNDED` |
 | `boolean predicate(T value)` | whether it applies to this concrete block / entity / loot table ID |
 | `List<IOperation> getOperations()` | what it does |
 
@@ -59,6 +74,15 @@ on:
 
 This is the same mechanism ALI's own GLM support and the LootJS module use, so a modifier registered this way is
 displayed exactly like a built-in one.
+
+`IType.UNBOUNDED` is the answer for a modifier whose conditions point at nothing in particular — it matches every
+page, and lands only on the ones where an operation's predicate actually matches an item the page produces. Users
+see those modifiers only with `showUnboundedGlobalLootModifiers` enabled in the config, since one such modifier can
+otherwise appear on hundreds of pages.
+
+A bound modifier is also checked against the items of the page before it is attached: it is kept when one of its
+operations matches an item that page can produce, or when the page produces no items at all. A modifier that
+matches nothing anywhere is dropped, and the count of those is logged at startup.
 
 ## Non-GLM loot injection
 
