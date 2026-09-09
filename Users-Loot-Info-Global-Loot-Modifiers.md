@@ -17,8 +17,8 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 
 ## Which pages a modifier lands on
 
-ALI reads the modifier's conditions to find what it applies to: a block, a mob, or a single loot table. It is then
-shown on the pages of those, but only where it can actually do something — a modifier that replaces Iron Ore is not
+ALI works out what a modifier applies to — a block, a mob, or a loot table — from its conditions, and from the
+modifier itself where the mod has told ALI how to read it. It is then shown on the pages of those, but only where it can actually do something — a modifier that replaces Iron Ore is not
 listed on a table that never produces Iron Ore. A page that produces no items at all keeps the modifier, since
 there is nothing to rule it out.
 
@@ -34,6 +34,6 @@ appear on every page whose items one of their operations matches.
   ([developer docs](Developers-Loot-Info-Global-Loot-Modifiers)).
 - A properly worded description of a modded modifier — instead of the raw data — requires that mod to add support
   for ALI. See [Developers → Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).
-- A modifier conditioned on a mod's own loot condition can look unbound to ALI, since only the mod knows what that
-  condition selects. It then shows up only with `showUnboundedGlobalLootModifiers` enabled — again, something the
-  mod can fix by adding ALI support.
+- A modifier that picks its targets in a way only its own mod understands — a custom loot condition, or a target
+  written into the modifier itself — can look unbound to ALI. It then shows up only with
+  `showUnboundedGlobalLootModifiers` enabled — again, something the mod can fix by adding ALI support.

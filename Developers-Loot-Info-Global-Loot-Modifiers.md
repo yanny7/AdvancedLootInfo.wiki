@@ -27,14 +27,14 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
 The getter has the shape `BiFunction<IServerUtils, T, Optional<ILootModifier<?>>>`. Returning
 `Optional.empty()` means "this instance adds nothing displayable" and is a valid answer.
 
-Building the `ILootModifier` by hand is rarely necessary. Hand the modifier's own conditions to
-`GlobalLootModifierUtils.getLootModifier(utils, conditions, operationSupplier)` instead and ALI works out from
-them what the modifier applies to — the block, the entity type or the single loot table — and gives you back a
-modifier already bound to it:
+Building the `ILootModifier` by hand is rarely necessary. Hand the modifier itself and its own conditions to
+`GlobalLootModifierUtils.getLootModifier(utils, modifier, conditions, operationSupplier)` instead and ALI works out
+what the modifier applies to — the block, the entity type or the single loot table — and gives you back a modifier
+already bound to it:
 
 ```java
 public static Optional<ILootModifier<?>> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
-    return GlobalLootModifierUtils.getLootModifier(utils, modifier.getConditions(), (conditions) ->
+    return GlobalLootModifierUtils.getLootModifier(utils, modifier, modifier.getConditions(), (conditions) ->
             List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier))));
 }
 ```
@@ -42,11 +42,21 @@ public static Optional<ILootModifier<?>> getAddItemModifier(IServerUtils utils, 
 The operation supplier is called with the conditions that are still worth showing: a condition that only named the
 destination is left out, because the page the modifier ended up on already says it.
 
-If your mod's modifiers are conditioned on a loot condition of your own — your equivalent of the loader's *loot
-table id* condition — teach ALI to read the destination out of it with
-[`registerDestination`](Developers-Loot-Info-Registration-Reference#registerdestination). ALI ships resolvers for
-the vanilla block-state and entity-property conditions and for the loader's loot table id condition; anything else
-is yours to declare.
+ALI looks for the destination in two places, and
+[`registerDestination`](Developers-Loot-Info-Registration-Reference#registerdestination) is how you teach it both:
+
+- **In the conditions.** If your modifiers are conditioned on a loot condition of your own — your equivalent of the
+  loader's *loot table id* condition — register a resolver for that condition class. ALI ships resolvers for the
+  vanilla block-state and entity-property conditions and for the loader's loot table id condition; anything else is
+  yours to declare.
+- **On the modifier itself.** A modifier that keeps its target in its own fields — a table id, a path fragment, a
+  list of blocks — names no destination in any condition. Register a resolver for the *modifier class* and return
+  the destination from those fields; that is what the `modifier` argument above is passed for. It is also read for
+  modifiers ALI renders as *Auto-detected*, so a resolver alone is enough to place an otherwise unadapted modifier
+  on the right pages.
+
+`null` from either resolver simply means "this names no destination", and both sources are combined, so a modifier
+may be pinned by its fields and constrained by its conditions at the same time.
 
 If your modifier's node is a `ModifiedNode`, register its widget in `registerClient`:
 

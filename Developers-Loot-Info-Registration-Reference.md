@@ -88,24 +88,35 @@ public static TooltipBuilder getMyFunctionTooltip(IServerUtils utils, MyFunction
 
 ### `registerDestination`
 
-Only relevant on Forge / NeoForge, for global loot modifiers. A *destination* is what a loot condition says the
-modifier applies to — a block, an entity type or one named loot table. ALI reads the destination out of a
-modifier's conditions to decide which pages the modifier belongs on; register a resolver for a condition of your
-own so it is understood the same way:
+Only relevant on Forge / NeoForge, for global loot modifiers. A *destination* is what a global loot modifier
+applies to — a block, an entity type or a loot table. ALI reads destinations to decide which pages a modifier
+belongs on; register a resolver so a class of yours is understood the same way:
 
 ```java
 registry.registerDestination(MyBlockCondition.class, (utils, condition) ->
-        new Destination.Blocks(condition.blocks(), true));
+        new Destination.Blocks(condition.blocks()::contains, true));
 ```
 
-The three kinds are `Destination.Blocks(Collection<Block>, fullyExplained)`,
+The registered class is any class. Register a **condition** class when the
+condition is what names the target, and the **modifier** class itself when the target lives in the modifier's own
+fields:
+
+```java
+registry.registerDestination(MyAddItemModifier.class, (utils, modifier) ->
+        new Destination.Table((id) -> id.getPath().contains(modifier.path()), false));
+```
+
+The three kinds are `Destination.Blocks(Predicate<Block>, fullyExplained)`,
 `Destination.Entities(EntityTypePredicate, fullyExplained)` and
-`Destination.Table(ResourceLocation, fullyExplained)`. Return `null` when the condition names no destination —
-that is the normal answer for a condition that only restricts *when* the drop happens.
+`Destination.Table(Predicate<ResourceLocation>, fullyExplained)`. Blocks and tables are matched by predicate, so
+`block::equals` / `id::equals` covers a single target, a collection's `::contains` covers a fixed group, and a
+predicate over a tag, a path fragment or a regex covers an open-ended family. Return `null` when the value names no
+destination — that is the normal answer for a condition that only restricts *when* the drop happens.
 
 `fullyExplained` says whether the condition means nothing beyond naming the destination. Pass `true` and the
 condition is left out of the tooltip, because the page it selected already tells the whole story; pass `false`
-when the condition also constrains something else (a block state, an entity's NBT, …) and should stay visible.
+when the condition also constrains something else (a block state, an entity's NBT, …) and should stay visible. It
+has no effect on a resolver registered for a modifier class: only conditions are ever hidden from the tooltip.
 
 A condition ALI has no resolver for is descended into when it is an `AllOf` / `AnyOf` group, so a destination
 nested inside one is still found.
