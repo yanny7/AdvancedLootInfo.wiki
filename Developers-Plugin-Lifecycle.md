@@ -70,6 +70,25 @@ The full list of registration methods is in the
 [Registration Reference](Developers-Loot-Info-Registration-Reference), or, for AWI, in its own
 [Registration Reference](Developers-Worldgen-Info-Registration-Reference).
 
+### Caches for data collection
+
+Data collection runs on the server right after `registerServer`, and a plugin may cache whatever it computes
+repeatedly during it — a lookup per page, a parsed pattern, a reflective copy. Such a cache is needed only while the
+data is being collected, so register how to empty it:
+
+```java
+private static final Map<ResourceLocation, MyResult> CACHE = new HashMap<>();
+
+@Override
+public void registerServer(IServerRegistry registry) {
+    registry.registerCacheCleaner(CACHE::clear);
+}
+```
+
+Every registered cleaner runs once data collection has finished, also when it failed. Cleaners are dropped with the
+rest of the registrations, so register them again in each `registerServer` call, like everything else. The method is
+the same for ALI and AWI.
+
 ## Failure handling
 
 Each plugin's registration call is wrapped: a thrown exception is logged with your mod ID and the rest of the

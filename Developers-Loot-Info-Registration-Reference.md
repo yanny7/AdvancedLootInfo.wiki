@@ -86,40 +86,73 @@ public static TooltipBuilder getMyFunctionTooltip(IServerUtils utils, MyFunction
 }
 ```
 
-### `registerDestination`
+### `registerPageResolver`
 
-Only relevant on Forge / NeoForge, for global loot modifiers. A *destination* is what a global loot modifier
-applies to — a block, an entity type or a loot table. ALI reads destinations to decide which pages a modifier
-belongs on; register a resolver so a class of yours is understood the same way:
-
-```java
-registry.registerDestination(MyBlockCondition.class, (utils, condition) ->
-        new Destination.Blocks(condition.blocks()::contains, true));
-```
-
-The registered class is any class. Register a **condition** class when the
-condition is what names the target, and the **modifier** class itself when the target lives in the modifier's own
-fields:
+Only relevant on Forge / NeoForge, for global loot modifiers. ALI judges every modifier against every page it
+displays — a block page, a mob page, a loot table page — and a *page resolver* answers that question for one class
+of yours:
 
 ```java
-registry.registerDestination(MyAddItemModifier.class, (utils, modifier) ->
-        new Destination.Table((id) -> id.getPath().contains(modifier.path()), false));
+registry.registerPageResolver(MyBlockCondition.class, (utils, condition, page) ->
+        GlobalLootModifierUtils.testBlocks(page, condition.blocks()::contains, true));
 ```
 
-The three kinds are `Destination.Blocks(Predicate<Block>, fullyExplained)`,
-`Destination.Entities(EntityTypePredicate, fullyExplained)` and
-`Destination.Table(Predicate<ResourceLocation>, fullyExplained)`. Blocks and tables are matched by predicate, so
-`block::equals` / `id::equals` covers a single target, a collection's `::contains` covers a fixed group, and a
-predicate over a tag, a path fragment or a regex covers an open-ended family. Return `null` when the value names no
-destination — that is the normal answer for a condition that only restricts *when* the drop happens.
+The registered class is any class. Register a **condition** class when the condition is what names the target, and
+the **modifier** class itself when the target lives in the modifier's own fields:
 
-`fullyExplained` says whether the condition means nothing beyond naming the destination. Pass `true` and the
-condition is left out of the tooltip, because the page it selected already tells the whole story; pass `false`
-when the condition also constrains something else (a block state, an entity's NBT, …) and should stay visible. It
-has no effect on a resolver registered for a modifier class: only conditions are ever hidden from the tooltip.
+```java
+registry.registerPageResolver(MyAddItemModifier.class, (utils, modifier, page) ->
+        GlobalLootModifierUtils.testTable(page, (id) -> id.getPath().contains(modifier.path()), false));
+```
 
-A condition ALI has no resolver for is descended into when it is an `AllOf` / `AnyOf` group, so a destination
-nested inside one is still found.
+A resolver answers a `Verdict`: `Match.NO` when the modifier can never apply on that page, `Match.YES` when the
+page selects it, `Match.UNKNOWN` when nothing there settles it. `null` means "no opinion" and hands the term back
+to ALI — the right answer for the pages your class says nothing about.
+
+A `LootPage` carries what the page is made of: `tableId()`, the `paramSet()` vanilla rolls it with, `blocks()`,
+`entityTypes()` and the lazily built `samples()`. `GlobalLootModifierUtils.testBlocks` / `testEntityTypes` /
+`testTable` cover the usual answers — matching by predicate, so `block::equals` / `id::equals` covers a single
+target, a collection's `::contains` a fixed group, and a predicate over a tag, a path fragment or a regex an
+open-ended family — so a hand-built `Verdict` is rarely needed.
+
+The boolean those helpers take is *explained*. Pass `true` when the condition means nothing beyond selecting the
+page and it is left out of the tooltip, because the page already tells the whole story; pass `false` when it also
+constrains something else (a block state, an entity's NBT, …) and should stay visible. It has no effect for a
+resolver registered on a modifier class: only conditions are ever hidden from the tooltip.
+
+**A condition with no resolver is still decided.** ALI runs it against a context built for the page, which answers
+what the page knows and refuses every read it cannot — a condition that needs a loot parameter the page never has
+is ruled out that way, with no registration at all, and `AllOf` / `AnyOf` / `inverted` groups are descended into.
+Register a resolver only where running the condition cannot answer it: when it reads your mod's own runtime state,
+or when the answer lives in the modifier's fields.
+
+### `registerLootContextPreparer`
+
+A condition that reads the queried loot table id out of a carrier of its own — the loaders' *loot table id*
+conditions do exactly this — needs that carrier filled before it is run:
+
+```java
+registry.registerLootContextPreparer((utils, context, page) -> MyLootHooks.setTableId(context, page.tableId()));
+```
+
+Every preparer runs, in registration order, on every context ALI builds for a page. With the id in place the
+condition decides itself and needs no resolver of its own.
+
+### `registerEntitySubPredicateResolver`
+
+An `entity_properties` condition carrying a `type_specific` sub-predicate can only be judged when that
+sub-predicate is a function of the entity **class**: ALI's sample entities are bare instances carrying no
+spawn-time state — no variant, no age, nothing a mob decides when it spawns. Declare that for a sub-predicate of
+your own:
+
+```java
+registry.registerEntitySubPredicateResolver(MyKindPredicate.class, (utils, predicate, page) ->
+        page.samples().get().stream().allMatch((entity) -> entity instanceof MyMob) ? Verdict.yes(true) : Verdict.NO);
+```
+
+Keyed by the sub-predicate class, and from 1.21.1 on by its `MapCodec`, like `registerEntitySubPredicateTooltip`.
+An unregistered sub-predicate leaves the condition undecided, which is the safe answer — a resolver that reads
+state off a sample produces wrong verdicts instead.
 
 ## Numbers, chances and counts
 
@@ -293,6 +326,11 @@ registry.registerLootModifiers((utils) -> MyLootRegistry.all().stream()
 
 For the Forge/NeoForge datapack GLM system, use the dedicated plugin interface instead:
 [Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).
+
+### `registerGlobalLootModifiers`
+
+The same idea for modifiers judged per page (`IPageLootModifier`) instead of by a fixed type. This is how the
+loader glue feeds the datapack GLMs in; a mod shipping its own GLMs goes through the plugin interface above.
 
 ## Value types
 

@@ -17,15 +17,19 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 
 ## Which pages a modifier lands on
 
-ALI works out what a modifier applies to — a block, a mob, or a loot table — from its conditions, and from the
-modifier itself where the mod has told ALI how to read it. It is then shown on the pages of those, but only where it can actually do something — a modifier that replaces Iron Ore is not
-listed on a table that never produces Iron Ore. A page that produces no items at all keeps the modifier, since
-there is nothing to rule it out.
+ALI takes each page — a block, a mob or a loot table — and asks the modifier's conditions what they say there.
+A condition that can never hold on that page rules the modifier out entirely: a drop that needs a player kill never
+appears on a chest, and a condition naming one block keeps the modifier off every other block. A condition that
+cannot be settled in advance, such as a random chance, the tool used or the weather, leaves the page open instead.
 
-Some modifiers name nothing at all: they apply everywhere and decide at runtime, by looking at the dropped item.
-Those are hidden by default, because a single one of them would otherwise appear on hundreds of pages. Set
-`showUnboundedGlobalLootModifiers` to `true` in the [config](Users-Loot-Info-Configuration) to see them; they then
-appear on every page whose items one of their operations matches.
+A modifier is shown on the pages its conditions select, but only where it can actually do something — a modifier
+that replaces Iron Ore is not listed on a table that never produces Iron Ore. A page that produces no items at all
+keeps the modifier, since there is nothing to rule it out.
+
+Some modifiers are selected by no page at all: they apply everywhere and decide at runtime, by looking at the
+dropped item. Those are hidden by default, because a single one of them would otherwise appear on hundreds of
+pages. Set `showUnboundedGlobalLootModifiers` to `true` in the [config](Users-Loot-Info-Configuration) to see them;
+they then appear wherever nothing rules them out and one of their operations matches an item of the page.
 
 ## Limits
 
@@ -34,6 +38,6 @@ appear on every page whose items one of their operations matches.
   ([developer docs](Developers-Loot-Info-Global-Loot-Modifiers)).
 - A properly worded description of a modded modifier — instead of the raw data — requires that mod to add support
   for ALI. See [Developers → Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers).
-- A modifier that picks its targets in a way only its own mod understands — a custom loot condition, or a target
-  written into the modifier itself — can look unbound to ALI. It then shows up only with
+- A modifier that picks its targets in a way only its own mod understands — a condition reading that mod's own
+  state, or a target written into the modifier itself — is selected by no page. It then shows up only with
   `showUnboundedGlobalLootModifiers` enabled — again, something the mod can fix by adding ALI support.

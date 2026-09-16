@@ -24,38 +24,43 @@ public class MyModAliPlugin implements IGlobalLootModifierPlugin {
 }
 ```
 
-The getter has the shape `BiFunction<IServerUtils, T, Optional<ILootModifier<?>>>`. Returning
+The getter has the shape `BiFunction<IServerUtils, T, Optional<IPageLootModifier>>`. Returning
 `Optional.empty()` means "this instance adds nothing displayable" and is a valid answer.
 
-Building the `ILootModifier` by hand is rarely necessary. Hand the modifier itself and its own conditions to
-`GlobalLootModifierUtils.getLootModifier(utils, modifier, conditions, operationSupplier)` instead and ALI works out
-what the modifier applies to — the block, the entity type or the single loot table — and gives you back a modifier
-already bound to it:
+Building the `IPageLootModifier` by hand is rarely necessary. Hand the modifier itself and its own conditions to
+`GlobalLootModifierUtils.getLootModifier(utils, modifier, conditions, operationSupplier)` instead and ALI judges it
+against every page for you, reading the conditions to decide where it can and cannot apply:
 
 ```java
-public static Optional<ILootModifier<?>> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
-    return GlobalLootModifierUtils.getLootModifier(utils, modifier, modifier.getConditions(), (conditions) ->
-            List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier))));
+public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
+    return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, modifier.getConditions(),
+            (conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
 }
 ```
 
-The operation supplier is called with the conditions that are still worth showing: a condition that only named the
-destination is left out, because the page the modifier ended up on already says it.
+The operation supplier is called per page, with the conditions still worth showing there: a condition the page
+fully accounts for is left out, because the page already says it.
 
-ALI looks for the destination in two places, and
-[`registerDestination`](Developers-Loot-Info-Registration-Reference#registerdestination) is how you teach it both:
+Most conditions need nothing from you. ALI decides a condition it has no resolver for by running it against a
+context built for that page, which answers what the page knows — the loot parameters it is rolled with, its table
+id — and refuses every read it cannot. A condition needing a parameter the page never has rules the modifier out by
+itself, and `AllOf` / `AnyOf` / `inverted` groups are descended into.
 
-- **In the conditions.** If your modifiers are conditioned on a loot condition of your own — your equivalent of the
-  loader's *loot table id* condition — register a resolver for that condition class. ALI ships resolvers for the
-  vanilla block-state and entity-property conditions and for the loader's loot table id condition; anything else is
-  yours to declare.
-- **On the modifier itself.** A modifier that keeps its target in its own fields — a table id, a path fragment, a
-  list of blocks — names no destination in any condition. Register a resolver for the *modifier class* and return
-  the destination from those fields; that is what the `modifier` argument above is passed for. It is also read for
-  modifiers ALI renders as *Auto-detected*, so a resolver alone is enough to place an otherwise unadapted modifier
-  on the right pages.
+Two cases do need telling, and
+[`registerPageResolver`](Developers-Loot-Info-Registration-Reference#registerpageresolver) covers both:
 
-`null` from either resolver simply means "this names no destination", and both sources are combined, so a modifier
+- **A condition only your mod understands.** One that reads your own runtime state, rather than the loot context,
+  cannot be decided by running it. Register a resolver for that condition class.
+- **A modifier that keeps its target in its own fields** — a table id, a path fragment, a list of blocks — says
+  nothing in any condition. Register a resolver for the *modifier class*; that is what the `modifier` argument
+  above is passed for. It is read for modifiers ALI renders as *Auto-detected* too, so a resolver alone is enough
+  to place an otherwise unadapted modifier on the right pages.
+
+A condition of yours that reads the queried loot table id from its own carrier is the third case, and it wants
+[`registerLootContextPreparer`](Developers-Loot-Info-Registration-Reference#registerlootcontextpreparer) rather
+than a resolver: fill the carrier and the condition decides itself.
+
+`null` from a resolver means "no opinion", and every condition plus the modifier itself is consulted, so a modifier
 may be pinned by its fields and constrained by its conditions at the same time.
 
 If your modifier's node is a `ModifiedNode`, register its widget in `registerClient`:
@@ -65,15 +70,18 @@ registry.registerWidget(ModifiedNode.ID, ModifiedWidget::new);
 registry.registerDataNode(ModifiedNode.ID, ModifiedNode::new);
 ```
 
-## `ILootModifier`
+## `IPageLootModifier`
 
-An `ILootModifier<T>` answers three questions:
+An `IPageLootModifier` answers two questions, both about one page:
 
 | Member | Meaning |
 |---|---|
-| `IType<T> getType()` | what it applies to — `IType.BLOCK`, `IType.ENTITY`, `IType.LOOT_TABLE` or `IType.UNBOUNDED` |
-| `boolean predicate(T value)` | whether it applies to this concrete block / entity / loot table ID |
-| `List<IOperation> getOperations()` | what it does |
+| `PageMatch test(LootPage page)` | whether it applies here — `Match.YES`, `Match.NO`, or `Match.UNKNOWN` when nothing settles it — together with the conditions this page does not already account for |
+| `List<IOperation> getOperations(LootPage page, PageMatch match)` | what it does there, given the result of `test` for the same page |
+
+`PageMatch.NO` is the ready-made answer for a page the modifier never applies to. A hand-built modifier that has no
+conditions to hide passes all of its conditions as the unexplained ones, and the operations then show them in the
+tooltip.
 
 `IOperation` is a sealed set of three records, each carrying a `Predicate<ItemStack>` selecting the stacks it acts
 on:
@@ -82,13 +90,13 @@ on:
 - `RemoveOperation(predicate, factory)` — replaces a matched node with a "removed" rendering,
 - `ReplaceOperation(predicate, factory)` — replaces a matched node with one or more other nodes.
 
-This is the same mechanism ALI's own GLM support and the LootJS module use, so a modifier registered this way is
-displayed exactly like a built-in one.
+These are the same operations ALI's own GLM support and the LootJS module build, so a modifier registered this way
+is displayed exactly like a built-in one.
 
-`IType.UNBOUNDED` is the answer for a modifier whose conditions point at nothing in particular — it matches every
-page, and lands only on the ones where an operation's predicate actually matches an item the page produces. Users
-see those modifiers only with `showUnboundedGlobalLootModifiers` enabled in the config, since one such modifier can
-otherwise appear on hundreds of pages.
+A modifier is **bound** on a page when nothing answers `Match.NO` there and at least one condition — or the
+modifier itself — answers `Match.YES`. A modifier that comes out `Match.UNKNOWN` everywhere, pointing at nothing in
+particular and deciding at runtime, is shown only with `showUnboundedGlobalLootModifiers` enabled in the config,
+since one such modifier can otherwise appear on hundreds of pages; it then lands wherever nothing rules it out.
 
 A bound modifier is also checked against the items of the page before it is attached: it is kept when one of its
 operations matches an item that page can produce, or when the page produces no items at all. A modifier that
@@ -97,8 +105,9 @@ matches nothing anywhere is dropped, and the count of those is logged at startup
 ## Non-GLM loot injection
 
 If your mod injects loot without the datapack GLM system (including anything on Fabric), do not use this
-interface. Use `registerLootModifiers` on `IServerRegistry` instead — same `ILootModifier` type, registered
-directly:
+interface. Use `registerLootModifiers` on `IServerRegistry` instead. Those are `ILootModifier`s — the same
+`IOperation`s, but bound to a block, an entity type or one loot table by hand instead of being judged per page —
+and they are registered directly:
 
 ```java
 registry.registerLootModifiers((utils) -> MyLootRegistry.all().stream()
