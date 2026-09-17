@@ -16,6 +16,10 @@
    dependency on both Advanced Loot Info download pages — the Modrinth app, CurseForge app and most launchers fetch
    it for you. Without it the loader refuses to start Advanced Loot Info.
 
+Optionally, install **ALI Compat** as well: it teaches Advanced Loot Info to read loot from other mods that ship
+no support of their own. It is not needed to use the mod — install it if you play with one of the mods it covers.
+See [ALI Compat](Users-Loot-Info-ALI-Compat).
+
 ACI is a shared library, so one copy serves both Advanced Loot Info and Advanced Worldgen Info; installing both
 mods does not mean installing ACI twice.
 
@@ -55,4 +59,4 @@ touch it to use the mod; edit it when you want to add categories, hide loot, or 
 - To display drops that are hardcoded in game code and therefore have no loot table (e.g. the Nether Star from the
   Wither), use a datapack: [Fake Loot](Users-Loot-Info-Fake-Loot).
 - To make a *mod's* loot entries, conditions or functions display properly, the mod itself should ship a plugin:
-  [Developers](Developers-Getting-Started).
+  [Developers](Developers-Getting-Started). For mods that do not, see [ALI Compat](Users-Loot-Info-ALI-Compat).

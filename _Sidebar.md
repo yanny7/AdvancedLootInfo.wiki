@@ -14,6 +14,7 @@
 - [[Fake Loot|Users-Loot-Info-Fake-Loot]]
 - [[Global Loot Modifiers|Users-Loot-Info-Global-Loot-Modifiers]]
 - [[LootJS|Users-Loot-Info-LootJS]]
+- [[ALI Compat|Users-Loot-Info-ALI-Compat]]
 
 *Worldgen Info*
 

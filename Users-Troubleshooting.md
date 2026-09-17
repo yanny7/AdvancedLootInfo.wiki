@@ -51,6 +51,9 @@ ALI does not recognise that condition or effect, so it shows its raw data instea
 broken — a readable description has to come from the mod that added it
 ([developer docs](Developers-Getting-Started)).
 
+If the mod ships no such support, [ALI Compat](Users-Loot-Info-ALI-Compat) may already cover it — check whether
+the mod is on its list for your Minecraft version.
+
 ## The game crashes while ALI scans an entity
 
 Add the entity's ID to `disabledEntities` in the configuration; it is then skipped during the scan. Please also

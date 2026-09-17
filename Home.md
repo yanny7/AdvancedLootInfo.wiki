@@ -47,6 +47,10 @@ maintained. Forge is being phased out on newer versions; NeoForge does not exist
 Only one recipe viewer is required. ALI itself is installed on both client and server; on a dedicated server it is
 the server that scans the loot tables and sends the result to the client (see [Troubleshooting](Users-Troubleshooting)).
 
+**ALI Compat** is an optional add-on for Advanced Loot Info: it adds support for other mods that ship none of
+their own, so their trades, drops and loot modifiers display properly. Install it only if you play with one of the
+mods it covers — the list, per Minecraft version, is on [ALI Compat](Users-Loot-Info-ALI-Compat).
+
 Both mods also require **Advanced Core Info (ACI)**, the shared library they are built on. It is a separate, mandatory jar
 for every Minecraft version and loader in the table above, and one copy covers both ALI and AWI. Download it from
 [Modrinth](https://modrinth.com/mod/advanced-core-info) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info).
@@ -59,6 +63,7 @@ for every Minecraft version and loader in the table above, and one copy covers b
 | understand the loot tree and tooltips | [Interface](Users-Interface) |
 | change categories, hide loot, tune the scan | [Configuration](Users-Loot-Info-Configuration) |
 | show drops the game hardcodes (e.g. Wither → Nether Star) | [Fake Loot](Users-Loot-Info-Fake-Loot) |
+| use a mod whose loot shows up incomplete | [ALI Compat](Users-Loot-Info-ALI-Compat) |
 | make my own mod's loot display properly | [Developers → Getting Started](Developers-Getting-Started) |
 | see what generates in a biome, and where | [Worldgen Info → Overview](Users-Worldgen-Info-Overview) |
 | make my own mod's worldgen display properly | [Developers → Worldgen Info](Developers-Worldgen-Info-Overview) |
@@ -69,6 +74,8 @@ for every Minecraft version and loader in the table above, and one copy covers b
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info)
 - Download ALI (Advanced Loot Info): [Modrinth](https://modrinth.com/mod/advanced-loot-info) ·
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info)
+- Download ALI Compat (optional, third-party mod support): [Modrinth](https://modrinth.com/mod/ali-compat) ·
+  [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ali-compat)
 - Download AWI (Advanced Worldgen Info): [Modrinth](https://modrinth.com/mod/advanced-worldgen-info) ·
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-worldgen-info)
 - Source: <https://github.com/yanny7/AdvancedLootInfo>
