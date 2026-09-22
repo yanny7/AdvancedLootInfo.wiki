@@ -203,6 +203,23 @@ stack is what the viewer shows in the slot.
 registry.registerItemStackModifier(MyEnchantFunction.class, (utils, fun, stack) -> fun.apply(stack));
 ```
 
+### `registerFunctionUnwrapper` / `registerConditionUnwrapper`
+
+For a function or condition that only wraps others. ALI applies count, chance and item modifiers per class, so a
+`set_count` inside your wrapper would otherwise be ignored. An unwrapper returns the functions or conditions the
+wrapper applies, and ALI treats them as if they stood in the wrapper's place. It unwraps recursively, so a returned
+wrapper is unwrapped again. The tooltip still shows the wrapper itself.
+
+```java
+registry.registerConditionUnwrapper(MyAllOfCondition.class, (utils, condition) -> condition.terms());
+registry.registerFunctionUnwrapper(MySequenceFunction.class, (utils, function) -> function.functions());
+```
+
+Only unwrap what is exactly equivalent to the list you return: conditions that must *all* pass, or functions that
+*always* run in order. Return `null` otherwise — for "any of", for an inverted condition, or for a wrapper with
+conditions of its own — and the wrapper is kept as a whole. ALI already unwraps vanilla `all_of`, predicate
+references and item modifier references.
+
 ## Ingredients
 
 ### `registerIngredientTooltip`
@@ -215,17 +232,27 @@ registry.registerIngredientTooltip(MyIngredient.class, MyTooltips::getMyIngredie
 
 ### `registerIngredientUnwrapper`
 
-> **1.21.1 and newer.**
+On some loaders a custom ingredient is not an `Ingredient` subclass of its own. On Fabric every custom ingredient
+arrives in the same Fabric API wrapper class; on NeoForge it is a plain `Ingredient` holding an `ICustomIngredient`.
+Exact-class dispatch through `registerIngredientTooltip` cannot tell such ingredients apart. An unwrapper returns the
+object an ingredient wraps, or `null` for an ingredient it does not handle. The returned object is rendered through
+the ordinary **value** tooltip tier; when no value tooltip matches it, ALI shows the generic tooltip built from the
+ingredient's serialized form.
 
-On NeoForge a custom ingredient is not an `Ingredient` subclass — it is a plain `Ingredient` wrapping an
-`ICustomIngredient`. Exact-class dispatch therefore cannot reach it. An unwrapper returns the wrapped object (or
-`null` if it does not handle that ingredient), and the returned object is then rendered through the ordinary
-**value** tooltip tier:
+ALI registers the unwrapper for Fabric's `CustomIngredient` and NeoForge's `ICustomIngredient` itself, so on those
+loaders a value tooltip for your custom ingredient's class is all you need:
 
 ```java
-registry.registerIngredientUnwrapper((ingredient) -> ingredient.getCustomIngredient().orElse(null));
 registry.registerValueTooltip(MyCustomIngredient.class, MyTooltips::getMyCustomIngredientTooltip);
 ```
+
+Register an unwrapper of your own only for a wrapping scheme ALI does not know about:
+
+```java
+registry.registerIngredientUnwrapper((ingredient) -> ingredient instanceof MyWrapper wrapper ? wrapper.getInner() : null);
+```
+
+On Forge custom ingredients are `Ingredient` subclasses, so `registerIngredientTooltip` covers them.
 
 ## Predicates and components
 
