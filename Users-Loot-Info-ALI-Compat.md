@@ -174,6 +174,17 @@ on only some of them.
 
 </details>
 
+<details>
+<summary><b>Minecraft 26.3</b> — 3 mods</summary>
+
+| Mod | Loaders |
+|---|---|
+| Farmer's Delight | Fabric |
+| Occultism | NeoForge |
+| Repurposed Structures | all |
+
+</details>
+
 ## My mod is not in the list
 
 Ask for it — [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues) or say so on

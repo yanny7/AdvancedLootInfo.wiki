@@ -338,6 +338,38 @@ Every vanilla villager profession and the wandering trader are registered this w
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
 villager profession does.
 
+### `registerTradeLevels`
+
+> **From 26.3 on.**
+
+`registerTrades` can only *name* trade sets, so it reaches a trader whose levels live in the
+`minecraft:trade_set` registry. A trader that assembles its offers in Java has no such names; this method takes
+the sets themselves instead.
+
+```java
+registry.registerTradeLevels(
+        Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
+        (utils) -> {                                             // Int2ObjectMap<TradeLevel>, per level
+            Int2ObjectMap<TradeLevel> levels = new Int2ObjectOpenHashMap<>();
+            TradeSet tradeSet = new TradeSet(
+                    HolderSet.direct(Holder.direct(myVillagerTrade)),
+                    Holder.direct(new ConstantValue(1)),         // how many offers the level contributes
+                    false, Optional.empty());
+
+            levels.put(1, new TradeLevel(tradeSet, 0.5F, TooltipBuilder.keyOnly(MyLang.ONLY_AT_NIGHT).build()));
+            return levels;
+        });
+```
+
+- A **`TradeLevel`** is a trade set plus two extras the set itself cannot express: the **chance** the trader offers
+  that level at all, and a **details** tooltip node appended to the level badge — for a condition such as "only
+  while the player carries a certain item". A chance of `1` shows nothing, and so does an empty details node;
+  `new TradeLevel(tradeSet)` fills both with those defaults.
+- The getter takes `IServerUtils`, so it may resolve registry-held sets through `utils.lookupProvider()` and mix
+  them with sets it builds itself — that is how a trader that adds some vanilla pools alongside its own is described.
+- Everything above about the ID, about the getter running during the scan and about the offers-per-level count
+  coming from the set's own `amount` applies here unchanged.
+
 ## Loot modifiers
 
 ### `registerLootModifiers`

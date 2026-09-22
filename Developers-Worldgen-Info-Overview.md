@@ -1,9 +1,12 @@
 # Worldgen Info — Overview (developers)
 
-If your mod adds feature configurations, placement modifiers, height/int providers, block predicates, state
-providers, tree placers, rule tests or structure processors, AWI cannot know how to describe them. Without a
-plugin it falls back to dumping their JSON under an *Auto-detected* heading (a feature configuration it does not
-know shows as *Not implemented*); with a plugin they render like vanilla ones.
+If your mod adds features, placement modifiers, height/int providers, block predicates, state providers, tree
+placers, rule tests or structure processors, AWI cannot know how to describe them. Without a plugin it falls back
+to dumping their JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
+
+> Up to 26.2 a *feature configuration* is the thing you describe, and one AWI does not know shows as
+> *Not implemented* rather than being auto-detected. From 26.3 a feature and its configuration are one object and
+> it is auto-detected like everything else.
 
 AWI ships no compatibility shims for individual mods. The supported way to get your content displayed properly is
 to ship a plugin with your mod.

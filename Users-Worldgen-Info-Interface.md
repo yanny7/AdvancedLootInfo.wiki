@@ -21,6 +21,9 @@ The first node of every biome. It lists the blocks the dimension's surface rules
 generator's default block and fluid (stone and water in the overworld) — see
 [Overview](Users-Worldgen-Info-Overview#how-the-base-terrain-is-worked-out) for how they are found.
 
+> **From 26.3** ore veins are part of those rules rather than a separate generator setting, so a biome's base
+> terrain also lists the blocks its veins are made of (copper, iron, tuff, granite, raw metal blocks).
+
 Each block's tooltip says *where* it sits:
 
 | Line | Meaning |
@@ -56,8 +59,8 @@ Below the feature are the blocks it can place, one slot each.
 
 ## Tooltips
 
-The full detail — the configured feature and its whole configuration, and every placement modifier of the feature
-— is hidden until Minecraft's own **advanced tooltips** option is enabled (`F3 + H`). In EMI and REI the change
+The full detail — the feature with everything it is configured with, and every placement modifier of the feature —
+is hidden until Minecraft's own **advanced tooltips** option is enabled (`F3 + H`). In EMI and REI the change
 takes effect immediately, without reopening or reloading anything.
 
 ### Tooltip colors
@@ -94,8 +97,9 @@ recognise, AWI does not drop it: it shows the raw data of that thing under an **
 information is correct, just unformatted. A properly worded description has to come from the mod that added it
 ([developer docs](Developers-Worldgen-Info-Overview)).
 
-A feature configuration AWI does not know shows as *Not implemented* instead; its blocks are still collected and
-displayed.
+Up to 26.2 a *feature configuration* AWI does not know shows as *Not implemented* instead of being
+auto-detected; its blocks are still collected and displayed either way. From 26.3 features are auto-detected like
+everything else.
 
 ## Block slots
 

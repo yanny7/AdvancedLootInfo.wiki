@@ -15,7 +15,7 @@ inside your own tooltip (`utils.getPlacementModifierTooltip(utils, modifier)`,
 
 ## Tooltips
 
-All of them share one shape — `Class<T>` plus a `BiFunction<IServerUtils, T, TooltipBuilder>`:
+They share one shape — the key of the type plus a `BiFunction<IServerUtils, T, TooltipBuilder>`:
 
 ```java
 registry.registerPlacementModifierTooltip(MyPlacement.class, MyTooltips::getMyPlacementTooltip);
@@ -30,9 +30,11 @@ public static TooltipBuilder getMyPlacementTooltip(IServerUtils utils, MyPlaceme
 }
 ```
 
+The key is the `Class` for every category except features — see [Features](#features) below.
+
 | Method | Describes |
 |---|---|
-| `registerFeatureTooltip` | a `FeatureConfiguration` |
+| `registerFeatureTooltip` | a `Feature` (up to 26.2 a `FeatureConfiguration`) — see [Features](#features) |
 | `registerPlacementModifierTooltip` | a `PlacementModifier` |
 | `registerIntProviderTooltip` | an `IntProvider` |
 | `registerFloatProviderTooltip` | a `FloatProvider` |
@@ -50,6 +52,35 @@ public static TooltipBuilder getMyPlacementTooltip(IServerUtils utils, MyPlaceme
 Returning `TooltipBuilder.empty()` is a valid answer for a type that carries nothing worth showing — vanilla's
 `BiomeFilter` does exactly that. Leaving a type unregistered instead makes it fall through to the JSON dump.
 
+## Features
+
+> **From 26.3.** Vanilla merged a feature and its configuration into one object: `FeatureConfiguration` and
+> `ConfiguredFeature` are gone, each feature type is its own record holding what used to be its config, and the
+> `worldgen/configured_feature` registry became `worldgen/feature`.
+
+Because of that, the two feature registrations are the only ones **not** keyed by a `Class`. A feature has no
+dedicated type object, and what the `worldgen/feature_type` registry holds is its `MapCodec`, so that is the key:
+
+```java
+registry.registerFeatureTooltip(MyFeature.CODEC, MyTooltips::getMyFeatureTooltip);
+registry.registerFeatureBlockCollector(MyFeature.CODEC, MyCollectors::collectMyFeature);
+```
+
+```java
+public static TooltipBuilder getMyFeatureTooltip(IServerUtils utils, MyFeature feature) {
+    return TooltipBuilder.array((b) -> {
+        b.add(utils.getValueTooltip(utils, feature.block()).build(MyLang.Branch.BLOCK));
+        b.add(utils.getBlockPredicateTooltip(utils, feature.canReplace()));
+    }, MyLang.Feature.MY_FEATURE);
+}
+```
+
+Pass the same `MapCodec` constant you registered in `worldgen/feature_type`; AWI looks a feature up by
+`feature.codec()`.
+
+Up to 26.2 both methods take a `Class<? extends FeatureConfiguration>` instead, and the tooltip describes the
+configuration rather than the feature.
+
 ## Block collectors
 
 A tooltip describes a feature; a **collector** says which blocks it can place. That is what fills the block slots
@@ -58,24 +89,33 @@ collected blocks has no children left, and a node with no children is dropped fr
 displayed at all.
 
 ```java
-registry.registerFeatureBlockCollector(MyFeatureConfiguration.class, (utils, config) ->
-        List.of(Either.left(config.block()), Either.right(MyTags.MY_BLOCKS)));
+registry.registerFeatureBlockCollector(MyFeature.CODEC, (utils, feature) ->
+        List.of(Either.left(feature.block()), Either.right(MyTags.MY_BLOCKS)));
 ```
 
 | Method | Returns | For |
 |---|---|---|
-| `registerFeatureBlockCollector` | `List<Either<Block, TagKey<Block>>>` | a `FeatureConfiguration` |
+| `registerFeatureBlockCollector` | `List<Either<Block, TagKey<Block>>>` | a `Feature` (up to 26.2 a `FeatureConfiguration`) |
 | `registerStateProviderBlockCollector` | `List<Block>` | a `BlockStateProvider` |
 | `registerRootPlacerBlockCollector` | `List<Block>` | a `RootPlacer` |
 | `registerTreeDecoratorBlockCollector` | `List<Block>` | a `TreeDecorator` |
 
-Only the feature-configuration family can return a **tag**. A tag survives to the client as a tag and becomes one
-cycling slot named after it, instead of one slot per member — return `Either.right(tag)` rather than expanding it
-yourself. The other three families cannot express a tag, so they return plain blocks.
+Only the feature family can return a **tag**. A tag survives to the client as a tag and becomes one cycling slot
+named after it, instead of one slot per member — return `Either.right(tag)` rather than expanding it yourself. The
+other three families cannot express a tag, so they return plain blocks.
 
 Inside a collector, reach nested values through `utils.collectBlocks(utils, …)`, which is overloaded for all four
-families. A feature configuration that contains **another feature** must be descended into through the same
-mechanism, otherwise the nested feature's blocks are lost.
+families. A feature that contains **another feature** must be descended into through the same mechanism, otherwise
+the nested feature's blocks are lost.
+
+> **From 26.3.** A nested feature is a `Holder<PlacedFeature>`, so reach the feature through
+> `placed.value().feature().value()` — check `isBound()` on both hops first. A feature that holds a block state
+> provider holds a `Holder<BlockStateProvider>` too; unwrap it with `value()` before calling
+> `utils.collectBlocks`. Tooltips need no unwrapping: a `Holder` passed to `getValueTooltip` renders its value.
+
+**Register a collector even when your feature places no blocks of its own.** The descent into nested features
+happens inside the collector, so a feature left unregistered contributes nothing *and* cuts off everything nested
+below it.
 
 ## Placement summary propagators
 

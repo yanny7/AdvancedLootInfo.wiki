@@ -48,9 +48,9 @@ Part of a feature's blocks is recovered by analysing its placement code, which i
 ## A tooltip shows unformatted data under "Auto-detected", or says "Not implemented"
 
 AWI does not recognise that placement modifier / provider / predicate, so it shows its raw data instead of dropping
-it, and a feature configuration it does not know is labelled *Not implemented* (its blocks are still shown).
-Nothing is broken — a readable description has to come from the mod that added it
-([developer docs](Developers-Worldgen-Info-Overview)).
+it. Up to 26.2 a feature configuration it does not know is labelled *Not implemented* rather than
+auto-detected; its blocks are shown either way. Nothing is broken — a readable description has to come from the
+mod that added it ([developer docs](Developers-Worldgen-Info-Overview)).
 
 ## Server startup is slow / a lot of memory is used
 

@@ -12,7 +12,7 @@ both are built on the same library, **Advanced Core Info (ACI)**, and one copy o
 |---|---|
 | **Dimensions** (`minecraft:overworld`, `minecraft:the_nether`, …) | one recipe-viewer category each |
 | **Biomes** of that dimension | one entry inside the category |
-| **Base terrain** of a biome | the blocks the dimension's surface rules place, plus the generator's default block and fluid |
+| **Base terrain** of a biome | the blocks the dimension's surface rules place, plus the generator's default block and fluid (from 26.3 the rules also place ore veins, so those blocks appear here too) |
 | **Placed features** per generation step | ore veins, trees, vegetation, lakes, springs, geodes, … with the blocks they place |
 
 There is nothing to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
@@ -32,6 +32,8 @@ so dimensions that share generator settings only scan each biome once.
 
 Minecraft has no API that answers "which blocks can this biome's surface rule place". A biome's surface is
 produced by a *rule* that is evaluated per block position, and the only way to learn its output is to run it.
+(Minecraft calls these *surface rules*; from 26.3 the game's own name for them is *material rules* — same thing,
+and they additionally place ore veins.)
 
 AWI therefore evaluates the biome's compiled surface rule over synthetic columns — sweeping surface heights,
 sampling positions, probing ceilings and overhangs — and records every block the rule places, together with how it
@@ -54,7 +56,7 @@ For each placed feature, the blocks come from two complementary sources:
 - its **configuration** — the blocks a feature's JSON names (an ore's target states, a tree's log and leaves, a
   patch's block provider, and so on, including features nested inside other features);
 - its **code** — blocks a feature hardcodes in its placement logic and that appear nowhere in its configuration
-  (the ice of an iceberg, a monster room's spawner and chest, dripstone, kelp). AWI recovers those by statically
+  (the ice of an iceberg, a monster room's spawner and chest, dripstone). AWI recovers those by statically
   analysing the feature's placement bytecode.
 
 Features are **not** executed to find this out: running placement needs a real surrounding world, so its result
