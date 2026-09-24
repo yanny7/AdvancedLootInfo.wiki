@@ -21,6 +21,9 @@ A dimension whose biomes produced nothing at all is dropped, and the log says so
 (`Level <id> was dropped - it contains no non-empty biome nodes`). Dimensions with a generator that is not
 noise-based have no base terrain to report; if their biomes also place no features, there is nothing left to show.
 
+A dimension can also be hidden on purpose by the `dimensions` option — in your own config file or, on a dedicated
+server, in the server's. See [Configuration](Users-Worldgen-Info-Configuration#dimensions--hiding-dimensions).
+
 ## A biome's base terrain looks incomplete
 
 The base blocks are found by running the biome's surface rule over synthetic columns, not by reading a list — see
@@ -57,7 +60,8 @@ mod that added it ([developer docs](Developers-Worldgen-Info-Overview)).
 The whole worldgen tree is built once at server start, on the server thread, and kept in memory. The base-terrain
 scan is the expensive part — roughly two thirds of the total. It scales with the number of dimensions and biomes,
 so a pack that adds hundreds of biomes pays for all of them. Turn `logMoreStatistics` on to see where the time
-goes, per dimension and per biome, and turn it back off afterwards.
+goes, per dimension and per biome, and turn it back off afterwards. Dimensions hidden with `dimensions` are not
+scanned at all.
 
 ## I changed the config and nothing happened
 

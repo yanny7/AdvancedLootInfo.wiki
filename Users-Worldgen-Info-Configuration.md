@@ -7,8 +7,9 @@ config/awi/awi_common.json
 ```
 
 It is created with defaults on first start. It is a **common** config, and nearly everything in it is read while
-the data is built — so on a dedicated server it is the server's copy that decides what the clients get. The one
-exception is `tooltipColors`, which is read on the client and only affects your own screen.
+the data is built — so on a dedicated server it is the server's copy that decides what the clients get. The
+exceptions are `tooltipColors`, which is read on the client and only affects your own screen, and `dimensions`,
+which both sides apply — see [Which side reads which option](#which-side-reads-which-option).
 
 > Changes take effect on **restart** — the file is read once while the mod starts.
 
@@ -33,9 +34,10 @@ the newly generated file.
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scan: time per dimension and biome, cache hits, how many distinct surface rules were involved, and which dimension cost the most. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features; `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
+| `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
 
 There is no equivalent of Advanced Loot Info's category system: worldgen registries are enumerated exhaustively,
-so there is nothing to declare, filter or hide.
+so there is nothing to declare. The only thing you can hide is a whole dimension, with `dimensions`.
 
 ### Example
 
@@ -91,3 +93,51 @@ single lake feature, `lake_lava`, so listing ice there is simply wrong. Blocks o
 Setting the option to `true` shows them everywhere the code can reach them — everything the analysis found, at the
 price of blocks that are wrong for some configurations. Hidden blocks are also **not searchable**: a block that is
 not shown does not make its feature turn up when you look that block up.
+
+### `dimensions` — hiding dimensions
+
+Every dimension of the world is a category of its own. `dimensions` is a single list that decides which of them
+are shown. Each entry is a dimension ID (`minecraft:the_end`) or a dimension tag (`#mymod:hidden`); a leading `!`
+turns the entry into "hide this".
+
+- **Empty** (the default) — every dimension is shown.
+- **Only `!` entries** — a blacklist: everything is shown except what they match.
+- **At least one entry without `!`** — a whitelist: only what the plain entries match is shown, and `!` entries
+  remove dimensions from that again.
+
+```json
+{
+  "dimensions": ["!minecraft:the_end", "!#mymod:hidden"]
+}
+```
+
+```json
+{
+  "dimensions": ["minecraft:overworld", "minecraft:the_nether"]
+}
+```
+
+```json
+{
+  "dimensions": ["#mymod:all", "!mymod:debug"]
+}
+```
+
+Minecraft ships no dimension tags; they come from mods or datapacks (`data/<namespace>/tags/dimension/<name>.json`).
+An entry that is not a valid ID is ignored, and the log says so.
+
+A hidden dimension is skipped before the server scans it, so hiding dimensions you never look at also shortens the
+scan at server start.
+
+### Which side reads which option
+
+The worldgen scan runs on the server, so when you play on a dedicated server, that server's file decides what data
+exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks` and `dimensions`. Your own
+file still controls how the received data is presented — `tooltipColors`, and `dimensions` once more: a dimension
+your own list hides is not shown, even though the server sent it. You can only narrow what the server sends, never
+bring back what the server hides. In single player both roles are served by the same file.
+
+**Tags only work on the server.** Dimension tags are not sent to clients, so your own file cannot resolve them: on
+the client an `!#tag` entry hides nothing, and a `#tag` entry in a whitelist lets every dimension the server sent
+through. Plain IDs work on both sides. In single player the server part of the game reads the same file, so tags
+work there as expected.
