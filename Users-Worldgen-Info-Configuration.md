@@ -8,8 +8,8 @@ config/awi/awi_common.json
 
 It is created with defaults on first start. It is a **common** config, and nearly everything in it is read while
 the data is built — so on a dedicated server it is the server's copy that decides what the clients get. The
-exceptions are `tooltipColors`, which is read on the client and only affects your own screen, and `dimensions`,
-which both sides apply — see [Which side reads which option](#which-side-reads-which-option).
+exceptions are `tooltipColors` and `dimensionIcons`, which are read on the client and only affect your own screen,
+and `dimensions`, which both sides apply — see [Which side reads which option](#which-side-reads-which-option).
 
 > Changes take effect on **restart** — the file is read once while the mod starts.
 
@@ -35,6 +35,7 @@ the newly generated file.
 | `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features; `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
 | `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
+| `dimensionIcons` | map of ID → item ID | empty | The icon of each dimension's category in the recipe viewer. See below. |
 
 There is no equivalent of Advanced Loot Info's category system: worldgen registries are enumerated exhaustively,
 so there is nothing to declare. The only thing you can hide is a whole dimension, with `dimensions`.
@@ -129,11 +130,30 @@ An entry that is not a valid ID is ignored, and the log says so.
 A hidden dimension is skipped before the server scans it, so hiding dimensions you never look at also shortens the
 scan at server start.
 
+### `dimensionIcons` — dimension icons
+
+Every dimension's category in the recipe viewer shows a globe banner pattern as its icon by default.
+`dimensionIcons` gives a dimension an item of your choice instead: the key is the dimension ID, the value the item
+ID.
+
+```json
+{
+  "dimensionIcons": {
+    "minecraft:the_nether": "minecraft:netherrack",
+    "minecraft:the_end": "minecraft:end_stone"
+  }
+}
+```
+
+Both IDs need their namespace — `the_end` alone does not match `minecraft:the_end`. Dimensions you leave out keep
+the default icon, and so does a dimension whose item does not exist; the log says so. This is a **client-side**
+setting: it changes only how the categories look on your own screen.
+
 ### Which side reads which option
 
 The worldgen scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks` and `dimensions`. Your own
-file still controls how the received data is presented — `tooltipColors`, and `dimensions` once more: a dimension
+file still controls how the received data is presented — `tooltipColors`, `dimensionIcons`, and `dimensions` once more: a dimension
 your own list hides is not shown, even though the server sent it. You can only narrow what the server sends, never
 bring back what the server hides. In single player both roles are served by the same file.
 
