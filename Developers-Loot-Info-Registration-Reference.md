@@ -208,7 +208,13 @@ registry.registerItemStackModifier(MyEnchantFunction.class, (utils, fun, stack) 
 For a function or condition that only wraps others. ALI applies count, chance and item modifiers per class, so a
 `set_count` inside your wrapper would otherwise be ignored. An unwrapper returns the functions or conditions the
 wrapper applies, and ALI treats them as if they stood in the wrapper's place. It unwraps recursively, so a returned
-wrapper is unwrapped again. The tooltip still shows the wrapper itself.
+wrapper is unwrapped again. A wrapper nested inside another condition or function is still shown as itself in the
+tooltip.
+
+> **From 26.3** a loot table, pool and entry each hold a single condition and a single function, and several of
+> them are combined into one `all_of` / `sequence`. ALI unwraps those through the same unwrappers, so the conditions
+> and functions listed on a table, pool or entry are the unwrapped ones — a wrapper of yours placed there is listed
+> as its contents too.
 
 ```java
 registry.registerConditionUnwrapper(MyAllOfCondition.class, (utils, condition) -> condition.terms());
@@ -218,13 +224,15 @@ registry.registerFunctionUnwrapper(MySequenceFunction.class, (utils, function) -
 Only unwrap what is exactly equivalent to the list you return: conditions that must *all* pass, or functions that
 *always* run in order. Return `null` otherwise — for "any of", for an inverted condition, or for a wrapper with
 conditions of its own — and the wrapper is kept as a whole. ALI already unwraps vanilla `all_of`, predicate
-references and item modifier references.
+references and item modifier references; from 26.3 references are resolved by Minecraft itself, and ALI unwraps
+`all_of` and a `sequence` without a condition of its own.
 
 ## Ingredients
 
 ### `registerIngredientTooltip`
 
-For custom `Ingredient` subclasses.
+For custom `Ingredient` subclasses — which only Forge allows. Vanilla `Ingredient` is `final`, so on Fabric and
+NeoForge a custom ingredient is registered as a value tooltip instead; see `registerIngredientUnwrapper` below.
 
 ```java
 registry.registerIngredientTooltip(MyIngredient.class, MyTooltips::getMyIngredientTooltip);

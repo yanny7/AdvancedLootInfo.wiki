@@ -2,7 +2,8 @@
 
 Everything below is registered from `registerServer(IServerRegistry registry)` unless stated otherwise. Read
 [Tooltips](Developers-Tooltips) first — it explains `TooltipBuilder` and the difference between exact-class category
-lookup and superclass-walking value lookup. The AWI-specific registrations on this page are all **exact-class**:
+lookup and superclass-walking value lookup. The AWI-specific registrations on this page are **exact-class**
+(except [features](#features) and [surface rule handlers](#surface-rule-handlers), which are keyed differently):
 each of them maps one-to-one to an entry in a vanilla worldgen registry, so register every concrete class you
 ship; registering a shared abstract base does nothing.
 
@@ -166,6 +167,60 @@ registry.registerHeightSpanPropagator(MyHeightProvider.class, (utils, provider, 
 - `HeightSpan.of(range, bestBand, kind)` — the Y range plus the band with the highest chance (for a peaked
   distribution, the single most likely Y). `HeightSpan.relativeTo(heightmap)` is the answer for a height that is
   relative to terrain, `HeightSpan.unknown()` for one that cannot be resolved.
+
+## Surface rule handlers
+
+A biome's base terrain is found by running the dimension's surface rule (from 26.3 Minecraft calls it a *material
+rule*) over sample columns and recording what it places. A rule type whose output is not a plain function of the
+position — noise-driven layers, a density function — only comes out as scattered fragments that way. A handler
+takes over one rule type: AWI hands it the rule's definition and it answers with the blocks the rule places.
+Vanilla's own `minecraft:bandlands` (the badlands terracotta bands) and, from 26.3, `minecraft:ore_vein` are
+handled like this.
+
+```java
+registry.registerSurfaceRuleHandler(MyRules.MY_RULE, (context) -> new MyRuleHandler(context.randomState()));
+```
+
+- The key is the id the rule type is registered under — the `type` of the rule in its JSON. It is a
+  `ResourceLocation` before 1.21.11.
+- The factory runs once per dimension scan with an `ISurfaceRuleHandler.Context`: the dimension's `RandomState`
+  (for its noises, and from 26.3 its density samplers) and a `HolderLookup.Provider`, through which a definition that references
+  registry entries can be decoded (`context.lookup().createSerializationContext(JsonOps.INSTANCE)`). Returning
+  `null`, or throwing, leaves the rule measured as if no handler were registered.
+
+```java
+public class MyRuleHandler implements ISurfaceRuleHandler {
+    @Override
+    public List<BlockInfo> expand(JsonObject definition, GhostObservation ghost) {
+        RangeValue range = new RangeValue(ghost.absoluteY().first(), ghost.absoluteY().last());
+
+        return List.of(new BlockInfo(Blocks.STONE, BlockInfo.StorageType.ABSOLUTE, List.of(range), 0,
+                ghost.water(), ghost.placement(), List.of()));
+    }
+}
+```
+
+`expand` receives the rule node exactly as it appears in the serialized rule, and a `GhostObservation`: the absolute
+Ys at which the rule was reached for this biome, and whether it was reached underwater or on land and on a floor or
+a ceiling. It returns one `BlockInfo` per block and way of placing it; throwing leaves just this rule out of the
+biome. `expand` is called for every biome the rule applies to, so cache anything expensive in the handler.
+
+**`alwaysPlaces()`** — override it to return `false` when the rule can pass a position on to the next rule instead
+of placing a block there (an ore vein places nothing where its density is not positive). A rule that always places
+is replaced by a placeholder block during the scan, and the observation says where the placeholder landed. A
+placeholder for a rule that does not always place would hide every rule after it, so AWI only checks whether the
+rule can apply to the biome and passes the **whole height** of the dimension, underwater and on land, floor and
+ceiling (`ANY`). The handler then has to work out itself at which Ys the rule places anything.
+
+| `BlockInfo` component | Meaning |
+|---|---|
+| `block` | the block |
+| `storageType` | `RELATIVE` — `ranges` are depths below the surface; `ABSOLUTE` — a fixed Y range; `LAYERED` — recurring bands at absolute Ys |
+| `ranges` | the Y or depth ranges, in the units of `storageType` |
+| `layerShift` | for `LAYERED`, how far the bands move up or down from place to place; `0` otherwise |
+| `water` | `UNDERWATER`, `DRY` or `ANY` |
+| `placement` | `FLOOR`, `CEILING` or `ANY` |
+| `heights` | for `RELATIVE`, the absolute Ys the block is confined to; empty when it occurs at any height |
 
 ## Value types
 

@@ -22,7 +22,9 @@ generator's default block and fluid (stone and water in the overworld) — see
 [Overview](Users-Worldgen-Info-Overview#how-the-base-terrain-is-worked-out) for how they are found.
 
 > **From 26.3** ore veins are part of those rules rather than a separate generator setting, so a biome's base
-> terrain also lists the blocks its veins are made of (copper, iron, tuff, granite, raw metal blocks).
+> terrain also lists the blocks its veins are made of — the ore, its raw metal block and the filler (copper ore, raw
+> copper block and granite; deepslate iron ore, raw iron block and tuff), each over the whole Y range the vein
+> generates in.
 
 Each block's tooltip says *where* it sits:
 
@@ -31,10 +33,13 @@ Each block's tooltip says *where* it sits:
 | **Depth Below Surface** | it is placed at that depth under the surface, wherever the surface happens to be |
 | **Absolute Y** | it is placed in that fixed Y range |
 | **Layers At Y** | it forms bands, listed as the Y ranges those bands occupy |
-| **Placement: Underwater / On Land** | it is only placed below, or only above, the water level |
-| **Placement: On Ceiling** | it is placed on the underside of an overhang, not on a floor |
+| **At Y** | under *Depth Below Surface*: the block only occurs within that Y range, not wherever the surface is |
+| **Layer Shift** | under *Layers At Y*: the bands move up or down by up to that many blocks from place to place |
 
-A block with no water or ceiling line is placed either way.
+A condition in brackets after the range limits where the block is placed: **Underwater** or **On Land** (only
+below, or only above, the water level) and **On Ceiling** (on the underside of an overhang, not on a floor), or a
+combination such as *Underwater, On Ceiling*. A range without brackets is placed either way. A block placed in more
+than one way is listed once per way, separated by a line.
 
 ## Generation steps
 

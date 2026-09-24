@@ -39,6 +39,11 @@ AWI therefore evaluates the biome's compiled surface rule over synthetic columns
 sampling positions, probing ceilings and overhangs — and records every block the rule places, together with how it
 was placed (at a fixed Y, at a depth below the surface, as a layer, underwater or dry, on a floor or a ceiling).
 
+A few kinds of rule are not measured this way but worked out from their definition, because sampling would only
+catch fragments of them: the badlands terracotta bands, which follow a fixed pattern of layers shifted by noise,
+and — from 26.3 — ore veins, whose full height range is computed from the vein's own shape. Mods can add their own
+for rule types of theirs.
+
 Two consequences worth knowing:
 
 - The result is **empirical**. It covers what the rule produces for the world's seed and settings; a block a rule
