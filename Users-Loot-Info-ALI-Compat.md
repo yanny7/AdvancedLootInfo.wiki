@@ -49,7 +49,7 @@ The **Loaders** column names the loaders that support is built for; it says `all
 on only some of them.
 
 <details>
-<summary><b>Minecraft 1.20.1</b> — 40 mods</summary>
+<summary><b>Minecraft 1.20.1</b> — 42 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -67,9 +67,11 @@ on only some of them.
 | ExtraStorage | Forge |
 | Farmer's Delight | all |
 | Goblin Traders | all |
+| GregTech CEu Modern | Forge |
 | Hybrid Aquatic | Fabric |
 | Immersive Engineering | Forge |
 | Iron's Spells 'n Spellbooks | Forge |
+| Kaleidoscope Cookery | all |
 | Mantle | Forge |
 | Mekanism | Forge |
 | Moonlight | all |
@@ -97,80 +99,104 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.1</b> — 37 mods</summary>
+<summary><b>Minecraft 1.21.1</b> — 39 mods</summary>
 
 | Mod | Loaders |
 |---|---|
-| Advanced Peripherals | Forge, NeoForge |
-| Apotheosis | Forge, NeoForge |
-| Applied Cooking | Forge, NeoForge |
-| Ars Nouveau | Forge, NeoForge |
-| Artifacts | all |
+| Advanced Peripherals | NeoForge |
+| Apotheosis | NeoForge |
+| Applied Cooking | NeoForge |
+| Ars Nouveau | NeoForge |
+| Artifacts | Fabric, NeoForge |
 | Charm Forked | Fabric |
-| Cognition | Forge, NeoForge |
-| Deeper and Darker | all |
-| Dimensional Dungeons | Forge, NeoForge |
-| Ender IO | Forge, NeoForge |
-| ExtraStorage | Forge, NeoForge |
-| Farmer's Delight | all |
+| Cognition | NeoForge |
+| Deeper and Darker | Fabric, NeoForge |
+| Dimensional Dungeons | NeoForge |
+| Ender IO | NeoForge |
+| ExtraStorage | NeoForge |
+| Farmer's Delight | Fabric, NeoForge |
 | Goblin Traders | all |
+| GregTech CEu Modern | NeoForge |
 | Hybrid Aquatic | Fabric, NeoForge |
-| Immersive Engineering | Forge, NeoForge |
-| Iron's Spells 'n Spellbooks | Forge, NeoForge |
-| Mekanism | Forge, NeoForge |
-| Moonlight | all |
-| More Red | Forge, NeoForge |
-| MoreJS | all |
-| Occultism | Forge, NeoForge |
-| Placebo | Forge, NeoForge |
+| Immersive Engineering | NeoForge |
+| Iron's Spells 'n Spellbooks | NeoForge |
+| Kaleidoscope Cookery | Fabric, NeoForge |
+| Mekanism | NeoForge |
+| Moonlight | Fabric, NeoForge |
+| More Red | NeoForge |
+| MoreJS | NeoForge |
+| Occultism | NeoForge |
+| Placebo | NeoForge |
 | Porting Lib | Fabric |
-| Refined Storage | all |
-| Relics | Forge, NeoForge |
-| Repurposed Structures | all |
-| Ribbits | all |
-| Sawmill | all |
-| Snow! Real Magic! | all |
-| Sophisticated Backpacks | Forge, NeoForge |
-| Sophisticated Storage | Forge, NeoForge |
-| Supplementaries | all |
-| The Aether | all |
-| The Bumblezone | all |
-| The Twilight Forest | all |
-| VillagerTradingPlus | all |
-| XyCraft Machines | Forge, NeoForge |
+| Refined Storage | Fabric, NeoForge |
+| Relics | NeoForge |
+| Repurposed Structures | Fabric, NeoForge |
+| Ribbits | Fabric, NeoForge |
+| Sawmill | Fabric, NeoForge |
+| Snow! Real Magic! | Fabric, NeoForge |
+| Sophisticated Backpacks | NeoForge |
+| Sophisticated Storage | NeoForge |
+| Supplementaries | Fabric, NeoForge |
+| The Aether | Fabric, NeoForge |
+| The Bumblezone | Fabric, NeoForge |
+| The Twilight Forest | Fabric, NeoForge |
+| VillagerTradingPlus | Fabric, NeoForge |
+| XyCraft Machines | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.11</b> — 4 mods</summary>
+<summary><b>Minecraft 1.21.11</b> — 8 mods</summary>
 
 | Mod | Loaders |
 |---|---|
 | Artifacts | all |
 | Dimensional Dungeons | NeoForge |
-| Farmer's Delight | all |
+| Farmer's Delight | Fabric |
 | Goblin Traders | all |
+| More Red | NeoForge |
+| Repurposed Structures | all |
+| Sophisticated Backpacks | NeoForge |
+| Sophisticated Storage | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.1.2</b> — 3 mods</summary>
+<summary><b>Minecraft 26.1.2</b> — 17 mods</summary>
 
 | Mod | Loaders |
 |---|---|
-| Farmer's Delight | all |
+| Apotheosis | NeoForge |
+| Applied Cooking | NeoForge |
+| Artifacts | all |
+| Dimensional Dungeons | NeoForge |
+| ExtraStorage | NeoForge |
+| Farmer's Delight | Fabric |
 | Goblin Traders | all |
+| Moonlight | all |
+| More Red | NeoForge |
+| Occultism | NeoForge |
+| Placebo | NeoForge |
+| Refined Storage | all |
+| Snow! Real Magic! | all |
+| Sophisticated Backpacks | NeoForge |
+| Sophisticated Storage | NeoForge |
 | The Farlanders | NeoForge |
+| XyCraft Machines | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.2</b> — 2 mods</summary>
+<summary><b>Minecraft 26.2</b> — 6 mods</summary>
 
 | Mod | Loaders |
 |---|---|
-| Farmer's Delight | all |
+| Farmer's Delight | Fabric |
 | Goblin Traders | all |
+| Occultism | NeoForge |
+| Repurposed Structures | all |
+| Sophisticated Backpacks | NeoForge |
+| Sophisticated Storage | NeoForge |
 
 </details>
 
