@@ -283,7 +283,8 @@ registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::get
 ### `registerItemListing`
 
 > **Up to 1.21.11.** From 26.1.2 on, a trade is data-driven (`minecraft:villager_trade`), so there is no
-> `ItemListing` class to describe and this method does not exist.
+> `ItemListing` class to describe and this method does not exist. Trades a mod still defines in code are handed
+> over as nodes through [`TradeLevel.OfTrades`](#registertrades) instead.
 
 ```java
 registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
@@ -313,70 +314,61 @@ Up to 1.21.11, where a level is a set of `ItemListing`s:
 ```java
 registry.registerTrades(
         new ResourceLocation("mymod", "my_trader"),   // the trader's ID
+        MyEntities.MY_TRADER.get(),                   // the trader's entity type, or null
         () -> MyTrades.TRADES,                        // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
-        (level) -> 2);                                // how many offers the trader picks from that level
+        (level) -> new TradeLevelInfo(new RangeValue(2)));   // offers picked from that level, and its chance
 ```
 
-From 26.1.2 on, where a level is one `TradeSet` of the `minecraft:trade_set` registry:
+From 26.1.2 on, where a level is a `TradeLevel`:
 
 ```java
 registry.registerTrades(
         Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
-        () -> {                                                  // Int2ObjectMap<ResourceKey<TradeSet>>, per level
-            Int2ObjectMap<ResourceKey<TradeSet>> tradeSets = new Int2ObjectOpenHashMap<>();
+        MyEntities.MY_TRADER.get(),                              // the trader's entity type, or null
+        () -> {                                                  // Int2ObjectMap<TradeLevel>, per level
+            Int2ObjectMap<TradeLevel> levels = new Int2ObjectOpenHashMap<>();
 
-            tradeSets.put(1, ResourceKey.create(Registries.TRADE_SET,
-                    Identifier.fromNamespaceAndPath("mymod", "my_trader/level_1")));
-            return tradeSets;
+            levels.put(1, new TradeLevel.OfSet(ResourceKey.create(Registries.TRADE_SET,
+                    Identifier.fromNamespaceAndPath("mymod", "my_trader/level_1"))));
+            levels.put(2, new TradeLevel.OfTrades(
+                    new TradeLevelInfo(new RangeValue(1), 0.5F),   // offers picked from that level, and its chance
+                    (utils) -> MyTrades.getNodes(utils)));         // List<IDataNode>, built by your plugin
+            return levels;
         });
 ```
 
 - The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
   displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
   `entity.<namespace>.<path>`.
+- The **entity type** links the trader to its entity: the recipe viewer shows the entity's spawn egg in front of
+  the trader's name, lists the trades under that spawn egg, and the name's tooltip shows the entity's ID. It is
+  `null` for a trader that is no entity — the entry then has neither. Several traders may share one entity type;
+  every villager profession is registered with `EntityType.VILLAGER`.
 - The **supplier** is called during the scan, not at registration time, so it may read data that is filled later
-  during startup. From 26.1.2 on it may name trade sets a datapack provides — they are looked up in the registry
-  when the scan runs, and a level whose set does not resolve is skipped.
-- **How many offers a level contributes** is not passed in from 26.1.2 on: it is the trade set's own `amount`,
-  which is what the level badge's tooltip shows — a range, when that `amount` is not a fixed number. Up to 1.21.11 the
-  offers-per-level operator supplies that number instead — vanilla villagers use `2` for every level, the
-  wandering trader `5` for its first pool and `1` for its second.
+  during startup.
+- **How many offers a level contributes** is shown in the level badge's tooltip. Up to 1.21.11 `TradeLevelInfo`
+  supplies it — vanilla villagers use `2` for every level, the wandering trader `5` for its first pool and `1` for
+  its second. A chance below `1` in `TradeLevelInfo` is shown in the same tooltip, for a level the trader offers
+  only sometimes.
+
+From 26.1.2 on, a level is one of two kinds:
+
+- **`TradeLevel.OfSet`** names a `TradeSet` of the `minecraft:trade_set` registry. The set is looked up when the
+  scan runs, so it may be one a datapack provides; a level whose set does not resolve is skipped. How many offers
+  it contributes is the set's own `amount` — a range, when that `amount` is not a fixed number.
+  `TradeLevel.ofSets(...)` turns an `Int2ObjectMap<ResourceKey<TradeSet>>` into levels of this kind, for a trader
+  that consists of trade sets only.
+- **`TradeLevel.OfTrades`** is for a trader that assembles its offers in Java and has no trade sets to name. It
+  carries a `TradeLevelInfo` (offers picked, chance) and a function building the trade nodes — usually
+  `ItemsToItemsNode`s, see [`registerItemListing`](#registeritemlisting) for what the node needs. The function
+  is called during the scan with `IServerUtils`.
+
+Both kinds may be mixed in one trader, which is how a trader that adds some vanilla trade sets alongside its own
+offers is described.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
 villager profession does.
-
-### `registerTradeLevels`
-
-> **From 26.3 on.**
-
-`registerTrades` can only *name* trade sets, so it reaches a trader whose levels live in the
-`minecraft:trade_set` registry. A trader that assembles its offers in Java has no such names; this method takes
-the sets themselves instead.
-
-```java
-registry.registerTradeLevels(
-        Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
-        (utils) -> {                                             // Int2ObjectMap<TradeLevel>, per level
-            Int2ObjectMap<TradeLevel> levels = new Int2ObjectOpenHashMap<>();
-            TradeSet tradeSet = new TradeSet(
-                    HolderSet.direct(Holder.direct(myVillagerTrade)),
-                    Holder.direct(new ConstantValue(1)),         // how many offers the level contributes
-                    false, Optional.empty());
-
-            levels.put(1, new TradeLevel(tradeSet, 0.5F, TooltipBuilder.keyOnly(MyLang.ONLY_AT_NIGHT).build()));
-            return levels;
-        });
-```
-
-- A **`TradeLevel`** is a trade set plus two extras the set itself cannot express: the **chance** the trader offers
-  that level at all, and a **details** tooltip node appended to the level badge — for a condition such as "only
-  while the player carries a certain item". A chance of `1` shows nothing, and so does an empty details node;
-  `new TradeLevel(tradeSet)` fills both with those defaults.
-- The getter takes `IServerUtils`, so it may resolve registry-held sets through `utils.lookupProvider()` and mix
-  them with sets it builds itself — that is how a trader that adds some vanilla pools alongside its own is described.
-- Everything above about the ID, about the getter running during the scan and about the offers-per-level count
-  coming from the set's own `amount` applies here unchanged.
 
 ## Loot modifiers
 

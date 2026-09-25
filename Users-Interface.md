@@ -74,9 +74,19 @@ Trades are grouped by trader and by level. Each level shows the trades a trader 
 A trader is a villager profession, the wandering trader, or any trading entity a mod registers — modded traders
 appear next to the vanilla ones, under the entity's own name.
 
+The top of each trader's entry shows:
+
+- the trader's **spawn egg** in front of its name, when the trader has one. Looking up a spawn egg lists that
+  mob's trades next to its drops; every villager profession uses the villager's spawn egg, so it lists all of them.
+- the trader's **entity ID** in the tooltip of its name, such as `minecraft:villager` or
+  `supplementaries:red_merchant`.
+- the **job site** blocks of a villager profession on the next row, and below them the items the villager
+  **accepts** — the ones it picks up from the ground. Long lists continue on further rows.
+
 Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group. From
 26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of
-trades in the group, because a trader offers all of them once the group is that small.
+trades in the group, because a trader offers all of them once the group is that small. A group the trader offers
+only sometimes also shows its chance there.
 
 ## Hidden items
 
