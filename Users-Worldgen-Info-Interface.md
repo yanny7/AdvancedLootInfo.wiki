@@ -48,6 +48,9 @@ them: *Raw Generation*, *Lakes*, *Local Modifications*, *Underground Structures*
 *Strongholds*, *Underground Ores*, *Underground Decoration*, *Fluid Springs*, *Vegetation Decoration*, *Top Layer
 Modifications*. Steps a biome does not use are not shown.
 
+A mod can give a biome more steps than Minecraft defines; the game runs them after *Top Layer Modifications*. They
+are shown after it as *Extra Step 1*, *Extra Step 2*, …, with a **+** icon.
+
 ## Placed features
 
 Each feature node carries the numbers that answer "how much of this do I get":
