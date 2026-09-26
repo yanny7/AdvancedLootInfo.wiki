@@ -49,7 +49,7 @@ The **Loaders** column names the loaders that support is built for; it says `all
 on only some of them.
 
 <details>
-<summary><b>Minecraft 1.20.1</b> — 42 mods</summary>
+<summary><b>Minecraft 1.20.1</b> — 43 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -68,7 +68,8 @@ on only some of them.
 | Farmer's Delight | all |
 | Goblin Traders | all |
 | GregTech CEu Modern | Forge |
-| Hybrid Aquatic | Fabric |
+| Grimoire of Gaia | Forge |
+| Hybrid Aquatic | all |
 | Immersive Engineering | Forge |
 | Iron's Spells 'n Spellbooks | Forge |
 | Kaleidoscope Cookery | all |
@@ -99,7 +100,7 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.1</b> — 39 mods</summary>
+<summary><b>Minecraft 1.21.1</b> — 40 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -117,6 +118,7 @@ on only some of them.
 | Farmer's Delight | Fabric, NeoForge |
 | Goblin Traders | all |
 | GregTech CEu Modern | NeoForge |
+| Grimoire of Gaia | NeoForge |
 | Hybrid Aquatic | Fabric, NeoForge |
 | Immersive Engineering | NeoForge |
 | Iron's Spells 'n Spellbooks | NeoForge |
@@ -162,7 +164,7 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 26.1.2</b> — 17 mods</summary>
+<summary><b>Minecraft 26.1.2</b> — 20 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -173,11 +175,14 @@ on only some of them.
 | ExtraStorage | NeoForge |
 | Farmer's Delight | Fabric |
 | Goblin Traders | all |
+| Grimoire of Gaia | NeoForge |
 | Moonlight | all |
 | More Red | NeoForge |
 | Occultism | NeoForge |
 | Placebo | NeoForge |
 | Refined Storage | all |
+| Repurposed Structures | all |
+| Sawmill | all |
 | Snow! Real Magic! | all |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |

@@ -34,12 +34,13 @@ against every page for you, reading the conditions to decide where it can and ca
 ```java
 public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
     return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, modifier.getConditions(),
-            (conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
+            (page, conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
 }
 ```
 
-The operation supplier is called per page, with the conditions still worth showing there: a condition the page
-fully accounts for is left out, because the page already says it.
+The operation supplier is called per page, with that page (`LootPage` — its table id and loot parameters) and the
+conditions still worth showing there: a condition the page fully accounts for is left out, because the page already
+says it.
 
 Most conditions need nothing from you. ALI decides a condition it has no resolver for by running it against a
 context built for that page, which answers what the page knows — the loot parameters it is rolled with, its table
