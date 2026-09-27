@@ -15,6 +15,19 @@ Biome
 └─ Vegetation Decoration
 ```
 
+## Mob spawns
+
+Below the biome's name, a row of **spawn eggs** shows the mobs that spawn naturally in the biome — including those
+that spawn only inside a structure generating there. Long lists continue on further rows. A mob with no spawn egg
+gets a placeholder slot instead, named after the mob.
+
+Hovering a slot lists each of the mob's spawns: its **Category** (`monster`, `creature`, `water_creature`, …), its
+**Weight** against the other mobs of that category, the **Group size** it spawns in and — where the biome sets one —
+its **Spawn cost** (charge and budget). A spawn under `Structure:` belongs to that structure rather than to the
+biome.
+
+Looking up the uses of a spawn egg lists every biome its mob spawns in.
+
 ## Base terrain
 
 The first node of every biome. It lists the blocks the dimension's surface rules place for that biome, plus the

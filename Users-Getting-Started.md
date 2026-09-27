@@ -41,7 +41,7 @@ Typical entry points:
 | You look up | You get |
 |---|---|
 | a block | what it drops when broken |
-| a mob (or its spawn egg) | what it drops when killed, and what it trades |
+| a mob (or its spawn egg) | what it drops when killed, where it spawns, and what it trades |
 | a chest / fishing rod / brush / gold ingot … | the corresponding gameplay loot table |
 | an emerald | villager trades |
 

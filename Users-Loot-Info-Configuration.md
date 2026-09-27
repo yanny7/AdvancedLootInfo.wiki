@@ -41,6 +41,7 @@ the newly generated file.
 | `defaultBlockLootFunctions` | list of IDs | `minecraft:explosion_decay` | Loot **functions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
 | `showUnboundedGlobalLootModifiers` | boolean | `false` | Shows global loot modifiers that no page selects — the ones deciding at runtime what they apply to. See [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers). |
+| `showEntitiesWithoutLoot` | boolean | `false` | Also lists mobs that spawn naturally but drop nothing, so where they spawn can be looked up. See [Interface](Users-Interface#mob-spawns). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
 > On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
@@ -85,7 +86,8 @@ The loot scan runs on the server, so when you play on a dedicated server, that s
 exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
 is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, and
-`tooltipColors`. In single player both roles are served by the same file.
+`tooltipColors`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
+your own whether they stay listed. In single player both roles are served by the same file.
 
 ## `tooltipColors` — tooltip colors
 

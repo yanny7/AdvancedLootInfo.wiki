@@ -67,6 +67,23 @@ Items that only drop under some condition get a **colored slot background**, so 
 surviving an explosion) do not color the slot, because nearly everything would be colored then. Which conditions
 are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Users-Loot-Info-Configuration).
 
+## Mob spawns
+
+A mob's loot entry carries a small icon in its top-right corner when the mob spawns naturally. Hovering it lists
+where, under `Spawns:`, one `Dimension:` per dimension it spawns in:
+
+- a spawn that applies to **every** biome of the dimension is shown directly under the dimension,
+- otherwise the biomes are listed — `+ biome` for the ones the mob spawns in, or, when it spawns in most of them,
+  `- biome` for the ones it does not,
+- `Structure:` lines are spawns that belong to a structure (a witch hut, a nether fortress) rather than to a biome.
+
+Each spawn states its **Category** (`monster`, `creature`, `water_creature`, …), its **Weight** against the other mobs of
+that category, the **Group size** it spawns in, and — where the biome sets one — its **Spawn cost** (charge and
+budget), which limits how densely the mob can spawn.
+
+Mobs that spawn but drop nothing have no loot entry, so they are not listed unless `showEntitiesWithoutLoot` is on
+in the [configuration](Users-Loot-Info-Configuration).
+
 ## Trades
 
 Trades are grouped by trader and by level. Each level shows the trades a trader of that level can offer.
