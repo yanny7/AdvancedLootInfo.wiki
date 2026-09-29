@@ -24,7 +24,8 @@ gets a placeholder slot instead, named after the mob.
 Hovering a slot lists each of the mob's spawns: its **Category** (`monster`, `creature`, `water_creature`, …), its
 **Weight** against the other mobs of that category, the **Group size** it spawns in and — where the biome sets one —
 its **Spawn cost** (charge and budget). A spawn under `Structure:` belongs to that structure rather than to the
-biome.
+biome; structures in which the mob spawns the same way are listed one below another and share the spawn details
+under the last of them.
 
 Looking up the uses of a spawn egg lists every biome its mob spawns in.
 
@@ -83,6 +84,12 @@ Below the feature are the blocks it can place, one slot each.
 The full detail — the feature with everything it is configured with, and every placement modifier of the feature —
 is hidden until Minecraft's own **advanced tooltips** option is enabled (`F3 + H`). In EMI and REI the change
 takes effect immediately, without reopening or reloading anything.
+
+### Long tooltips
+
+A tooltip taller than the screen is cut to fit and gets a thin scrollbar on its right edge. Scroll it with the
+**mouse wheel** while it is shown; the more lines fit on the screen, the more lines one step moves. It starts from
+the top again once you hover something else.
 
 ### Tooltip colors
 

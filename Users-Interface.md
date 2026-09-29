@@ -33,6 +33,12 @@ tooltips** option is enabled (`F3 + H`).
 
 In EMI and REI the change takes effect immediately, without reopening or reloading anything.
 
+### Long tooltips
+
+A tooltip taller than the screen is cut to fit and gets a thin scrollbar on its right edge. Scroll it with the
+**mouse wheel** while it is shown; the more lines fit on the screen, the more lines one step moves. It starts from
+the top again once you hover something else.
+
 ### Tooltip colors
 
 The colors of the tooltip lines — names, values, errors and the `->` tree arrows — can be changed with
@@ -76,6 +82,8 @@ where, under `Spawns:`, one `Dimension:` per dimension it spawns in:
 - otherwise the biomes are listed — `+ biome` for the ones the mob spawns in, or, when it spawns in most of them,
   `- biome` for the ones it does not,
 - `Structure:` lines are spawns that belong to a structure (a witch hut, a nether fortress) rather than to a biome.
+  Structures in which the mob spawns the same way are listed one below another and share the spawn details under
+  the last of them.
 
 Each spawn states its **Category** (`monster`, `creature`, `water_creature`, …), its **Weight** against the other mobs of
 that category, the **Group size** it spawns in, and — where the biome sets one — its **Spawn cost** (charge and
