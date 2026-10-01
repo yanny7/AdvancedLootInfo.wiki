@@ -20,6 +20,7 @@ indentation, deduplication and transfer.
 | `TooltipBuilder.array(Consumer<TooltipBuilder> logic[, key])` | a list of children under one heading |
 | `TooltipBuilder.branch(Consumer<TooltipBuilder> logic)` | a sub-branch of the tree |
 | `TooltipBuilder.error(String msg)` | an error row |
+| `TooltipBuilder.number(NumberExpr expr)` / `.percent(NumberExpr expr)` | a number, formatted on the client — see [Numbers](#numbers) |
 | `TooltipBuilder.empty()` | nothing — use it for types that carry no useful information |
 | `.add(TooltipBuilder \| TooltipNode)` | appends a child; empty children are dropped |
 | `.isAdvancedTooltip()` | marks the row as visible only with vanilla advanced tooltips (`F3 + H`) |
@@ -108,6 +109,49 @@ To build the same tooltip yourself, `utils.getEnumTranslation(utils, value)` ret
 Lookup is by **exact class**, with no superclass walking, because every implementation in those categories maps
 one-to-one to an entry in a vanilla registry. Register each concrete class you ship; registering a shared abstract
 base does nothing.
+
+## Numbers
+
+A number that is more than a constant — a count, a chance, a radius rolled from a provider — is a `NumberExpr`
+(`com.yanny.aci.api`), put into the tree with `TooltipBuilder.number(expr)` or, for a fraction shown as a percent,
+`TooltipBuilder.percent(expr)`. It travels to the client as the expression itself, and the client formats it in the
+player's locale: the range, the most likely value (`~`), one row per level of an enchantment variable, a chart, and
+with `F3 + H` the formula.
+
+```java
+b.add(TooltipBuilder.number(NumberExpr.add(NumberExpr.constant(1), NumberExpr.uniformInt(0, 2))).build(MyLang.Value.COUNT));
+```
+
+Build expressions through the static factories on `NumberExpr` (`constant`, `range`, `atLeast`, `atMost`,
+`uniformInt`, `uniformFloat`, `binomial`, `add`, `sub`, `mul`, `div`, `min`, `max`, `clamp`, `level`, `score`,
+`cond`, `weighted`, `opaque`, `fn`), not the record constructors — the factories fold constants and simplify. Say
+only what is known: `range(min, max)` bounds a value without claiming a distribution, and `opaque(typeId)` renders
+as `? (typeId)` for one that cannot be computed.
+
+### Number functions
+
+Everything that computes — `+`, `×`, `clamp`, `round`, `uniform_int`, `binomial`, … — is a function call `fn(id,
+args)` whose meaning is registered under its id. A distribution of your own is a function too:
+
+```java
+public static final ResourceLocation TRIANGLE = new ResourceLocation("mymod", "triangle");
+
+NumberFunctions.register(NumberFunction.builder(TRIANGLE).arity(2)
+        .expand((args) -> NumberExpr.add(NumberExpr.uniformInt(NumberExpr.constant(0), args.get(0)),
+                                         NumberExpr.uniformInt(NumberExpr.constant(0), args.get(1))))
+        .build());
+```
+
+- An **`expand`** function is defined by what it stands for, in terms of other functions — the range, most likely
+  value and chart are derived from that, while the formula keeps the function's own name (`triangle(3; 3)`). This is
+  the easy way for a distribution built from simpler ones.
+- A **primitive** function instead gives `evaluate`, `bounds` and `distribution` itself. Anything left out degrades
+  gracefully: no `bounds` shows `?`, no `distribution` shows no `~`.
+- Register functions in [`registerCommon`](Developers-Plugin-Lifecycle), not `registerServer` — the client evaluates
+  the expressions too. A second registration under a taken id is ignored with a warning.
+- The function's name in a formula is the translation key `<namespace>.number.fn.<path>` (`mymod.number.fn.triangle`),
+  which your language file has to provide.
+- A client without the definition still decodes the expression and shows the call as `? (mymod:triangle)`.
 
 ## The missing-entry fallback
 

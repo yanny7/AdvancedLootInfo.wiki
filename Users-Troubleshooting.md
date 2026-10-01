@@ -54,6 +54,13 @@ broken — a readable description has to come from the mod that added it
 If the mod ships no such support, [ALI Compat](Users-Loot-Info-ALI-Compat) may already cover it — check whether
 the mod is on its list for your Minecraft version.
 
+## A count or chance shows `?`
+
+`?` is a value ALI cannot work out ahead of time. With a mod's type in brackets — `? (somemod:custom_count)` — it
+comes from that mod: either ALI does not know how to compute that mod's value, or the support for it (from the mod
+itself or from [ALI Compat](Users-Loot-Info-ALI-Compat)) failed. Only that one value is affected; the rest of the
+loot table is still shown, and the server log names what failed. Please report the latter, with the log.
+
 ## The game crashes while ALI scans an entity
 
 Add the entity's ID to `disabledEntities` in the configuration; it is then skipped during the scan. Please also

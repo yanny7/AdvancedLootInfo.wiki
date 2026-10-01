@@ -156,42 +156,62 @@ state off a sample produces wrong verdicts instead.
 
 ## Numbers, chances and counts
 
+Every count, chance, roll and trade price is a `NumberExpr` (`com.yanny.aci.api`): an expression describing the
+value instead of only bounding it. The client derives the range, the most likely value, the enchantment level rows,
+the chart and — with `F3 + H` — the formula from it, so a registration only has to say what the value *is*. Build
+expressions through the static factories (`NumberExpr.constant`, `range`, `uniformInt`, `binomial`, `add`, `mul`,
+`min`, `max`, `clamp`, `fn`, …), never the record constructors: the factories fold constants and simplify, so the
+formula carries no `1 ×` or `+ 0`. Expressions and their functions are described in [Tooltips](Developers-Tooltips#numbers).
+
 ### `registerNumberProvider`
 
-Converts your `NumberProvider` into a `RangeValue`, so counts and rolls show a real number or range instead of an
-opaque object.
+Converts your `NumberProvider` into a `NumberExpr`, so counts and rolls show a real number, range and distribution
+instead of `? (<provider type>)`.
 
 ```java
-registry.registerNumberProvider(MyProvider.class, (utils, provider) ->
-        new RangeValue(provider.min(), provider.max()));
+registry.registerNumberProvider(MyProvider.class,
+        (utils, provider) -> NumberExpr.uniformFloat(provider.min(), provider.max()),
+        (utils, provider) -> NumberExpr.uniformInt(provider.min(), provider.max()));
 ```
 
-`RangeValue` also has constructors for a single value and for "unknown" / score-based values, for providers whose
-result cannot be computed ahead of time.
+The first converter describes `getFloat`, the optional second one `getInt`. Give the second one when your
+`getInt` is not just `getFloat` rounded — vanilla's uniform generator, for instance, draws a whole number between
+the rounded bounds. Without it, the int value is the float one rounded. When the distribution is not known, say
+only what is: `NumberExpr.range(min, max)` gives the bounds and no most likely value.
+
+Reading a provider back out of your own function goes through `utils.convertNumber` (float) or
+`utils.convertIntNumber` (int) — use the one your function itself calls on the provider.
 
 ### `registerCountModifier`
 
 A function that changes how many items drop. Registering it lets the displayed count reflect the function instead
-of being just the pool's roll count.
+of being just the pool's roll count. The modifier receives the count so far and returns the new one:
 
 ```java
-registry.registerCountModifier(MySetCountFunction.class, (utils, fun, count) -> {
-    RangeValue value = utils.convertNumber(utils, fun.count());
-    count.modifyAllEntries((range) -> range.add(value));
-});
+registry.registerCountModifier(MySetCountFunction.class, (utils, fun, count) ->
+        NumberExpr.add(count, utils.convertIntNumber(utils, fun.count())));
 ```
 
-`EnchantedRanges` holds the unenchanted range plus one range per enchantment level, so a count that grows with an
-enchantment can be expressed too — `computeAllLevels(enchantment, (level, value) -> …)`.
+A count that grows with an enchantment uses the level as a variable, `NumberExpr.level(enchantmentId, maxLevel)`.
+The client shows one row per level, up to `maxLevel`, by substituting it — nothing is computed per level:
+
+```java
+registry.registerCountModifier(MyHarvestFunction.class, (utils, fun, count) ->
+        NumberExpr.add(count, NumberExpr.uniformInt(NumberExpr.constant(0), NumberExpr.level("mymod:harvesting", 3))));
+```
+
+A function carrying its own conditions is handled by ALI: the count splits into a row per condition (or, for a
+plain random chance, into a weighted choice between the modified and the original count). A modifier that throws
+turns only that value into `? (<function type>)`, logged — the loot table is still shown.
 
 ### `registerChanceModifier`
 
 A condition that changes the drop chance (a random chance, a bonus per enchantment level, …), so the tree can show
-the resulting probability.
+the resulting probability. The chance is a fraction (`0.25`), rendered as a percent.
 
 ```java
 registry.registerChanceModifier(MyChanceCondition.class, (utils, condition, chance) ->
-        chance.modifyAllEntries((range) -> range.multiply(utils.convertNumber(utils, condition.chance()))));
+        NumberExpr.mul(chance, NumberExpr.constant(condition.probability())));
 ```
 
 ### `registerItemStackModifier`
@@ -290,13 +310,14 @@ registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::get
 registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
         new ItemsToItemsNode(
                 utils,
-                Either.left(listing.cost()), new RangeValue(listing.cost().getCount()),
-                Either.left(ItemStack.EMPTY), new RangeValue(0),
-                Either.left(listing.result()), new RangeValue(listing.result().getCount()),
+                Either.left(listing.cost()), NumberExpr.constant(listing.cost().getCount()),
+                Either.left(ItemStack.EMPTY), NumberExpr.constant(0),
+                Either.left(listing.result()), NumberExpr.constant(listing.result().getCount()),
                 listing.maxUses(), listing.villagerXp(), listing.priceMultiplier(), condition));
 ```
 
-The node takes the two cost slots and the result, each as an item (or tag) plus a count range. The exact
+The node takes the two cost slots and the result, each as an item (or tag) plus its count as a `NumberExpr` — a
+price rolled from a range is `NumberExpr.uniformInt(min, max)`, and shows its most likely value like any count. The exact
 constructor overloads differ slightly per Minecraft version — `TradeUtils` in ALI's own source is the reference.
 
 That is all that is needed to make the trade findable from either side: `ItemsToItemsNode` implements
@@ -316,7 +337,7 @@ registry.registerTrades(
         new ResourceLocation("mymod", "my_trader"),   // the trader's ID
         MyEntities.MY_TRADER.get(),                   // the trader's entity type, or null
         () -> MyTrades.TRADES,                        // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
-        (level) -> new TradeLevelInfo(new RangeValue(2)));   // offers picked from that level, and its chance
+        (level) -> new TradeLevelInfo(NumberExpr.constant(2)));   // offers picked from that level, and its chance
 ```
 
 From 26.1.2 on, where a level is a `TradeLevel`:
@@ -331,7 +352,7 @@ registry.registerTrades(
             levels.put(1, new TradeLevel.OfSet(ResourceKey.create(Registries.TRADE_SET,
                     Identifier.fromNamespaceAndPath("mymod", "my_trader/level_1"))));
             levels.put(2, new TradeLevel.OfTrades(
-                    new TradeLevelInfo(new RangeValue(1), 0.5F),   // offers picked from that level, and its chance
+                    new TradeLevelInfo(NumberExpr.constant(1), 0.5F),   // offers picked from that level, and its chance
                     (utils) -> MyTrades.getNodes(utils)));         // List<IDataNode>, built by your plugin
             return levels;
         });

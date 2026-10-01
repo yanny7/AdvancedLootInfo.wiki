@@ -127,46 +127,52 @@ summarized as if the modifier were not there.
 
 ### `registerPlacementPropagator`
 
-The main extensibility point. Returns a `PlacementContribution`, which fills at most one of the three axes:
+The main extensibility point. Returns a `PlacementContribution`, which fills at most one of the three axes. Each
+axis is a `NumberExpr` (see [Tooltips → Numbers](Developers-Tooltips#numbers)), so the client shows its range, most
+likely value, chart and — with `F3 + H` — formula without any further work:
 
 ```java
 registry.registerPlacementPropagator(MyRarityFilter.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofChance(new RangeValue(100f / modifier.chance())));
+        PlacementContribution.ofChance(NumberExpr.constant(1.0 / modifier.chance())));
 
 registry.registerPlacementPropagator(MyCountPlacement.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofCount(utils.getIntSpan(utils, modifier.count())));
+        PlacementContribution.ofCount(utils.convertIntProvider(utils, modifier.count())));
 
 registry.registerPlacementPropagator(MyHeightPlacement.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofHeight(utils.getHeightSpan(utils, modifier.height(), ctx)));
+        PlacementContribution.ofHeight(HeightSpan.of(utils.convertHeightProvider(utils, modifier.height(), ctx))));
 ```
 
-Use `PlacementContribution.EMPTY` for a modifier that affects none of the three (a filter, a scan, a spread).
+- The chance is a fraction (`0.25`), rendered as a percent.
+- A count that depends on the world (noise, terrain) cannot be computed: report
+  `PlacementContribution.ofCount(NumberExpr.opaque("<modifier type id>"), details)`, with the modifier's own tooltip
+  as `details` — it is shown under the `?` — rather than inventing a range.
+- `HeightSpan.relativeTo(heightmap)` is the answer for a height that is relative to terrain and has no absolute Y.
+- Use `PlacementContribution.EMPTY` for a modifier that affects none of the three (a filter, a scan, a spread).
 
 Merging follows vanilla semantics: the **first** count and the **first** height win, while chances **compound**
 (`p1 × p2`). The `ColumnContext` third argument carries the dimension's `minY` and height, and resolves a
 `VerticalAnchor` without a world (`ctx.resolveY(anchor)`).
 
-### `registerIntSpanPropagator` / `registerHeightSpanPropagator`
+### `registerIntProvider` / `registerFloatProvider` / `registerHeightProvider`
 
-Only needed if your modifier hands its count or height to a **provider of your own**. Registering the provider
-lets any modifier that uses it — yours or vanilla's — be summarized.
+Only needed for an `IntProvider`, `FloatProvider` or `HeightProvider` **of your own**. Registering it converts the
+provider into a `NumberExpr` wherever it appears — in a placement summary, whichever modifier hands it over, and as
+a value inside a feature's tooltip (a radius, a spread). An unregistered provider shows as `? (<provider type>)`.
 
 ```java
-registry.registerIntSpanPropagator(MyIntProvider.class, (utils, provider) ->
-        new CountSpan(new RangeValue(provider.min(), provider.max()), Kind.UNIFORM));
+registry.registerIntProvider(MyIntProvider.class, (utils, provider) ->
+        NumberExpr.uniformInt(provider.min(), provider.max()));
 
-registry.registerHeightSpanPropagator(MyHeightProvider.class, (utils, provider, ctx) ->
-        HeightSpan.of(new RangeValue(ctx.resolveY(provider.min()), ctx.resolveY(provider.max())),
-                      bestBand, Kind.UNIFORM));
+registry.registerHeightProvider(MyHeightProvider.class, (utils, provider, ctx) ->
+        NumberExpr.uniformInt(ctx.resolveY(provider.min()), ctx.resolveY(provider.max())));
 ```
 
-- `CountSpan(range, kind, details)` — the range of attempts, the shape of its distribution (`Kind.UNIFORM`,
-  `TRAPEZOID`, …), and optionally the modifier's own tooltip, shown when the range cannot be computed. For a
-  provider whose result depends on the world (noise, terrain), report `Kind.UNKNOWN` with the details rather than
-  inventing a range.
-- `HeightSpan.of(range, bestBand, kind)` — the Y range plus the band with the highest chance (for a peaked
-  distribution, the single most likely Y). `HeightSpan.relativeTo(heightmap)` is the answer for a height that is
-  relative to terrain, `HeightSpan.unknown()` for one that cannot be resolved.
+`registerIntProvider` and `registerFloatProvider` belong to the shared registry, so ALI has them too. A provider
+wrapping another one converts the inner one through `utils.convertIntProvider` / `convertFloatProvider` /
+`convertHeightProvider`, so a modded provider nested inside it still reaches its own converter. Describe the
+distribution only as far as it is known: `NumberExpr.range(min, max)` gives the bounds without a most likely value.
+A distribution the built-in factories cannot express is a [number function](Developers-Tooltips#numbers)
+of your own.
 
 ## Surface rule handlers
 
@@ -192,7 +198,7 @@ registry.registerSurfaceRuleHandler(MyRules.MY_RULE, (context) -> new MyRuleHand
 public class MyRuleHandler implements ISurfaceRuleHandler {
     @Override
     public List<BlockInfo> expand(JsonObject definition, GhostObservation ghost) {
-        RangeValue range = new RangeValue(ghost.absoluteY().first(), ghost.absoluteY().last());
+        NumberInterval range = NumberInterval.closed(ghost.absoluteY().first(), ghost.absoluteY().last());
 
         return List.of(new BlockInfo(Blocks.STONE, BlockInfo.StorageType.ABSOLUTE, List.of(range), 0,
                 ghost.water(), ghost.placement(), List.of()));

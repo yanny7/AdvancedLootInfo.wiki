@@ -11,7 +11,8 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 - **Item slot** — one concrete result. Hovering it shows the full tooltip for that entry.
 - **Chance** — entries are ordered by descending chance, so the most likely drops come first.
 - **Count** — a single number or a range. A range appears when the loot table rolls a number provider (uniform,
-  binomial, …), or when a conditional count modifier can widen it.
+  binomial, …), or when a conditional count modifier can widen it. How a count or chance is read in the tooltip is
+  described in [Numbers](#numbers).
 - **Composite entries** — alternatives (first match wins), groups and sequences keep their own sub-branch, because
   which of their children actually drops depends on the conditions inside them.
 
@@ -26,10 +27,39 @@ The tooltip of an entry lists, in this order:
    `Predicates:`,
 4. extra drops coming from outside the table — see [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers).
 
+### Numbers
+
+Counts, chances, rolls and trade prices show more than their range:
+
+- **Range** — `Count: 1 to 3`. Ranges in the tooltip are written `1 to 3`; the small number in the corner of an
+  item slot keeps the short `1-3`. A count never goes above what fits into one stack of the item, so the range is
+  cut off there.
+- **Most likely value** — after the range, in gray: `~2 (42%)` is the value you get most often and how often you
+  get it. Several equally likely values next to each other read as a band, `~1 to 2 (33%)`, where the percentage
+  is the chance of *each* of them. No `~` means every value is equally likely (a plain uniform range, a fixed
+  number), or that the shape of the value cannot be worked out.
+- **Enchantment levels** — a value that grows with an enchantment (Looting, Fortune, …) shows its unenchanted
+  value on its own line and one row per level below it, each in its own color: `Looting II: 0 to 4  ~2 (33%)`.
+- **Conditions** — a count that depends on a condition (only when killed by a player, only on fire, …) gets one row
+  per case, each with its condition below it. The first case that applies wins; the following ones start with
+  *otherwise*.
+- **Random choice** — a value picked from a few alternatives with fixed odds lists each alternative with its share,
+  `2 (10%)`.
+- **Chart** — under a value that has a most likely value, a small chart of how often each value comes up: the
+  unenchanted value in gray, each enchantment level in the color of its row, the most likely values highlighted.
+  It can be turned off with `showCharts` in the [configuration](Users-Loot-Info-Configuration).
+- **Unknown** — `?` stands for a value that cannot be known ahead of time. When another mod supplies the value and
+  ALI cannot read it, the mod's type is named in brackets, `? (somemod:custom_count)`. A value that depends on
+  something outside the loot table names that instead — a scoreboard value, the player's luck.
+
 ### Advanced tooltip
 
 Some rows are only relevant when you want the exact math. They are hidden until Minecraft's own **advanced
 tooltips** option is enabled (`F3 + H`).
+
+The same switch turns numbers into their **formula**: `1 + binom(3 + LVL; 57.14%)` instead of `1 to 7`, with `U(a;
+b)` for a uniform roll, `binom(n; p)` for a binomial one and `LVL` for the enchantment level. A value with
+enchantment levels gets an extra `LVL` row holding the formula of its level rows.
 
 In EMI and REI the change takes effect immediately, without reopening or reloading anything.
 
@@ -41,7 +71,8 @@ the top again once you hover something else.
 
 ### Tooltip colors
 
-The colors of the tooltip lines — names, values, errors and the `->` tree arrows — can be changed with
+The colors of the tooltip lines — names, values, errors, the `->` tree arrows, the gray most likely values and the
+colors of enchantment level rows — can be changed with
 `tooltipColors` in the [configuration](Users-Loot-Info-Configuration). It is a client-side setting, so it changes only your own
 screen.
 

@@ -8,7 +8,7 @@ config/awi/awi_common.json
 
 It is created with defaults on first start. It is a **common** config, and nearly everything in it is read while
 the data is built — so on a dedicated server it is the server's copy that decides what the clients get. The
-exceptions are `tooltipColors` and `dimensionIcons`, which are read on the client and only affect your own screen,
+exceptions are `tooltipColors`, `showCharts` and `dimensionIcons`, which are read on the client and only affect your own screen,
 and `dimensions`, which both sides apply — see [Which side reads which option](#which-side-reads-which-option).
 
 > Changes take effect on **restart** — the file is read once while the mod starts.
@@ -30,10 +30,11 @@ the newly generated file.
 | Option | Type | Default | Meaning |
 |---|---|---|---|
 | `configVersion` | int | current version | Format marker, see above. Do not hand-edit. |
-| `tooltipColors` | object | see below | Colors of the tooltip text, values, errors and tree arrows. |
+| `tooltipColors` | object | see below | Colors of the tooltip text, values, errors, tree arrows, most likely values and enchantment levels. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scan: time per dimension and biome, cache hits, how many distinct surface rules were involved, and which dimension cost the most. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features; `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
+| `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value — attempts per chunk, height. See [Interface](Users-Worldgen-Info-Interface#numbers). |
 | `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
 | `dimensionIcons` | map of ID → item ID | empty | The icon of each dimension's category in the recipe viewer. See below. |
 
@@ -54,7 +55,7 @@ Every field is optional — anything you leave out falls back to its default.
 
 ### `tooltipColors` — tooltip colors
 
-Tooltip lines are drawn in four colors, all of which can be changed:
+Tooltip lines are drawn in these colors, all of which can be changed:
 
 | Key | Default | What it colors |
 |---|---|---|
@@ -62,11 +63,14 @@ Tooltip lines are drawn in four colors, all of which can be changed:
 | `value` | `aqua` | The values themselves — numbers, ranges, item and block names. |
 | `error` | `red` | Values of a row that could not be read properly. |
 | `branch` | `dark_gray` | The `->` arrows that draw the tree. |
+| `secondary` | `gray` | Extra information after a value, such as its most likely value (`~2 (42%)`). |
+| `levels` | `green`, `yellow`, `light_purple`, `blue`, `red`, `gold` | A **list**: the enchantment level rows of a number and their part of its chart, in order — the first level gets the first color. With more levels than colors the list starts over. |
 
-Each value is either a vanilla color name (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`,
+Each color is either a vanilla color name (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`,
 `dark_purple`, `gold`, `gray`, `dark_gray`, `blue`, `green`, `aqua`, `red`, `light_purple`, `yellow`, `white`) or a
 hex color code such as `#FFAA00`. A value that is neither is ignored — that one color falls back to its default and
-the log says so.
+the log says so. In `levels` an invalid entry is just left out of the list; an empty list falls back to the default
+list.
 
 ```json
 {
@@ -74,7 +78,9 @@ the log says so.
     "text": "yellow",
     "value": "white",
     "error": "dark_red",
-    "branch": "#404040"
+    "branch": "#404040",
+    "secondary": "dark_gray",
+    "levels": ["#55FF55", "#FFFF55", "#FF55FF"]
   }
 }
 ```
@@ -153,7 +159,7 @@ setting: it changes only how the categories look on your own screen.
 
 The worldgen scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks` and `dimensions`. Your own
-file still controls how the received data is presented — `tooltipColors`, `dimensionIcons`, and `dimensions` once more: a dimension
+file still controls how the received data is presented — `tooltipColors`, `showCharts`, `dimensionIcons`, and `dimensions` once more: a dimension
 your own list hides is not shown, even though the server sent it. You can only narrow what the server sends, never
 bring back what the server hides. In single player both roles are served by the same file.
 

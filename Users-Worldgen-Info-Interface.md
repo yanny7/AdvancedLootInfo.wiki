@@ -71,9 +71,11 @@ Each feature node carries the numbers that answer "how much of this do I get":
 
 | Line | Meaning |
 |---|---|
-| **Attempts Per Chunk** | how often the game *tries* to place the feature in a chunk — not how many blocks come out of it. A distribution name (Uniform, Trapezoid, …) is added when the count is a range. |
+| **Attempts Per Chunk** | how often the game *tries* to place the feature in a chunk — not how many blocks come out of it. A count that depends on the surrounding terrain or noise is `?`, with the modifier's settings below it. |
 | **Chance** | the probability that an attempt actually runs, in percent. Several rarity filters compound into one number. |
-| **Height** | the vertical band the attempt is placed in |
+| **Height** | the vertical band the attempt is placed in, or the surface it is placed on |
+
+Where a value is a range, its most likely value and a chart of its shape follow — see [Numbers](#numbers).
 
 A missing line means "no modifier of that kind": no count is one attempt, no chance is 100%.
 
@@ -85,6 +87,20 @@ The full detail — the feature with everything it is configured with, and every
 is hidden until Minecraft's own **advanced tooltips** option is enabled (`F3 + H`). In EMI and REI the change
 takes effect immediately, without reopening or reloading anything.
 
+### Numbers
+
+Numbers read the same way as in Advanced Loot Info (see [its Interface page](Users-Interface#numbers)) — the
+summary lines above as well as the values in the feature's own details (a radius, a spread, a size):
+
+- a range is written `0 to 16`,
+- after it, in gray, the **most likely value** and how often it comes up, `~2 (42%)`. A value that is not a whole
+  number shows only where it peaks, `~0.5`. No `~` means every value in the range is equally likely,
+- below it a small **chart** of the distribution, with the most likely values highlighted. `showCharts` in the
+  [configuration](Users-Worldgen-Info-Configuration) turns it off.
+
+With **advanced tooltips** (`F3 + H`) a number shows its formula instead of its range, naming the distribution:
+`U(0; 3)` for a uniform roll, `trapezoid(-64; 64; 0)`, `biased(…)`, `very_biased(…)`, `clamp(…)`.
+
 ### Long tooltips
 
 A tooltip taller than the screen is cut to fit and gets a thin scrollbar on its right edge. Scroll it with the
@@ -93,7 +109,8 @@ the top again once you hover something else.
 
 ### Tooltip colors
 
-The colors of the tooltip lines — names, values, errors and the `->` tree arrows — can be changed with
+The colors of the tooltip lines — names, values, errors, the `->` tree arrows and the gray most likely values —
+can be changed with
 `tooltipColors` in the [configuration](Users-Worldgen-Info-Configuration). It is a client-side setting, so it changes only your own
 screen.
 

@@ -24,6 +24,9 @@ client and server:
 - `registry.registerEntityVariants(EntityType<T>, Function<Level, List<Entity>>)` — supplies the entity instances
   used to *render* a variant (as vanilla sheep are rendered per color). Attributing a variant's loot table to its
   entity type does not need this; an unregistered variant simply falls back to any instance of its type.
+- `NumberFunctions.register(NumberFunction)` — a static call, not a registry method, but it belongs here: the
+  client evaluates number expressions too, so a [number function](Developers-Tooltips#number-functions) of your own
+  has to be known on both sides.
 
 ```java
 @Override

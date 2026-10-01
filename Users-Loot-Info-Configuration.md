@@ -33,7 +33,7 @@ the newly generated file.
 | `gameplayCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for gameplay loot tables (chests, fishing, bartering, …). |
 | `tradeCategories` | list | see [Loot Categories](Users-Loot-Info-Loot-Categories) | Categories for trades, matched against the trader ID — villager professions, `minecraft:wandering_trader` and modded traders alike. |
 | `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
-| `tooltipColors` | object | see below | Colors of the tooltip text, values, errors and tree arrows. |
+| `tooltipColors` | object | see below | Colors of the tooltip text, values, errors, tree arrows, most likely values and enchantment levels. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects; `false` shows raw IDs (`minecraft:diamond`). |
 | `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. |
@@ -42,6 +42,7 @@ the newly generated file.
 | `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
 | `showUnboundedGlobalLootModifiers` | boolean | `false` | Shows global loot modifiers that no page selects — the ones deciding at runtime what they apply to. See [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers). |
 | `showEntitiesWithoutLoot` | boolean | `false` | Also lists mobs that spawn naturally but drop nothing, so where they spawn can be looked up. See [Interface](Users-Interface#mob-spawns). |
+| `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value. See [Interface](Users-Interface#numbers). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
 > On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
@@ -85,13 +86,13 @@ table; since they can never produce an item, they are ignored when deciding whet
 The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
-is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, and
-`tooltipColors`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
+is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, `tooltipColors`
+and `showCharts`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
 your own whether they stay listed. In single player both roles are served by the same file.
 
 ## `tooltipColors` — tooltip colors
 
-Tooltip lines are drawn in four colors, all of which can be changed:
+Tooltip lines are drawn in these colors, all of which can be changed:
 
 | Key | Default | What it colors |
 |---|---|---|
@@ -99,11 +100,14 @@ Tooltip lines are drawn in four colors, all of which can be changed:
 | `value` | `aqua` | The values themselves — numbers, ranges, item and block names. |
 | `error` | `red` | Values of a row that could not be read properly. |
 | `branch` | `dark_gray` | The `->` arrows that draw the tree. |
+| `secondary` | `gray` | Extra information after a value, such as its most likely value (`~2 (42%)`). |
+| `levels` | `green`, `yellow`, `light_purple`, `blue`, `red`, `gold` | A **list**: the enchantment level rows of a number and their part of its chart, in order — the first level gets the first color. With more levels than colors the list starts over. |
 
-Each value is either a vanilla color name (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`,
+Each color is either a vanilla color name (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`,
 `dark_purple`, `gold`, `gray`, `dark_gray`, `blue`, `green`, `aqua`, `red`, `light_purple`, `yellow`, `white`) or a
 hex color code such as `#FFAA00`. A value that is neither is ignored — that one color falls back to its default and
-the log says so.
+the log says so. In `levels` an invalid entry is just left out of the list; an empty list falls back to the default
+list.
 
 ```json
 {
@@ -111,7 +115,9 @@ the log says so.
     "text": "yellow",
     "value": "white",
     "error": "dark_red",
-    "branch": "#404040"
+    "branch": "#404040",
+    "secondary": "dark_gray",
+    "levels": ["#55FF55", "#FFFF55", "#FF55FF"]
   }
 }
 ```
