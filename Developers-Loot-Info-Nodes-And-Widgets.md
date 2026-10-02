@@ -2,7 +2,8 @@
 
 The loot tree is made of **data nodes**. A node is built on the server, serialized, and reconstructed and rendered
 on the client by a matching **widget**. You only need your own node type when your content does not fit any
-existing one — for plain item drops, reuse ALI's `ItemNode`.
+existing one — for plain item drops, reuse ALI's `ItemNode`. A complete composite node, from the entry to the
+widget, is walked through in [Example: a custom node](Developers-Examples-Custom-Node).
 
 ## The contract
 

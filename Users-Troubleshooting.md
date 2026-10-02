@@ -54,6 +54,11 @@ broken — a readable description has to come from the mod that added it
 If the mod ships no such support, [ALI Compat](Users-Loot-Info-ALI-Compat) may already cover it — check whether
 the mod is on its list for your Minecraft version.
 
+The same raw data also appears when support for it exists but fails — from the mod itself or from ALI Compat,
+typically after the mod was updated. Only that one entry, condition, effect or trade is affected; the rest of the
+loot table or trader is still shown. The server log names it with `showing it as unsupported`; please report it,
+with the log, to whoever ships that support.
+
 ## A count or chance shows `?`
 
 `?` is a value ALI cannot work out ahead of time. With a mod's type in brackets — `? (somemod:custom_count)` — it

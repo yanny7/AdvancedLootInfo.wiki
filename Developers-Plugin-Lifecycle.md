@@ -98,6 +98,10 @@ Each plugin's registration call is wrapped: a thrown exception is logged with yo
 plugins still register. A broken plugin degrades to "your types render as auto-detected JSON" rather than breaking
 the game — but check the log, because nothing else will tell you.
 
+The same holds during the scan. A registered loot entry, tooltip or trade listing that throws is shown as if it were
+not registered — auto-detected, and a trade listing first tries its rolled offer — and the log names the class
+once per scan (`showing it as unsupported`). The rest of the loot table or trader is still shown.
+
 ## Useful log output
 
 At startup and after data collection, ALI logs:

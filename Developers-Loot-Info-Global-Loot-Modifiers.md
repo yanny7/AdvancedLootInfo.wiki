@@ -1,7 +1,8 @@
 # Global Loot Modifiers (developers)
 
 **Forge / NeoForge only.** If your mod ships datapack global loot modifiers (GLM), ALI can already show them — as
-an *Auto-detected* JSON dump. To get them rendered properly, implement the GLM plugin interface.
+an *Auto-detected* JSON dump. To get them rendered properly, implement the GLM plugin interface. A complete
+minimal plugin is walked through in [Example: a Global Loot Modifier](Developers-Examples-Global-Loot-Modifier).
 
 ## The interface
 

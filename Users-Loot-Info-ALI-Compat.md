@@ -40,6 +40,11 @@ Like Advanced Loot Info itself, it belongs on **both** the client and the server
 Nothing has to be enabled: each mod's support switches itself on when that mod is present, and stays inactive
 otherwise. There is no configuration.
 
+Support is written against one version of each mod. When the installed version has changed something ALI Compat
+reads, that one piece of support switches itself off with a warning in the log, and what it covered shows as
+unformatted data under "Auto-detected" again — the game keeps running and the rest of the mod's support still
+works.
+
 ## Supported mods
 
 Support is added mod by mod and Minecraft version by Minecraft version, so the lists differ — a mod supported on

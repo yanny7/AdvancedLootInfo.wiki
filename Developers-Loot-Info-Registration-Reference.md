@@ -182,6 +182,35 @@ only what is: `NumberExpr.range(min, max)` gives the bounds and no most likely v
 Reading a provider back out of your own function goes through `utils.convertNumber` (float) or
 `utils.convertIntNumber` (int) — use the one your function itself calls on the provider.
 
+> **From 26.3** vanilla splits number providers into `ContextIntProvider` and `ContextFloatProvider`, held as a
+> `Holder`. `registerNumberProvider` is replaced by `registerContextIntProvider` and `registerContextFloatProvider`,
+> one converter each, and reading a provider back goes through `utils.convertContextInt` /
+> `utils.convertContextFloat`.
+>
+> ```java
+> registry.registerContextIntProvider(MyProvider.class, (utils, provider) ->
+>         NumberExpr.uniformInt(provider.min(), provider.max()));
+> ```
+>
+> A provider that picks its value by a loot condition returns `NumberExpr.cond(branches, otherwise)`, each branch a
+> `new NumberExpr.Branch(utils.addNumberCondition(conditionTooltip), value)` — the condition's tooltip is then shown
+> under its row. Where no conditions are being collected, `addNumberCondition` returns `-1` and the branch shows
+> without its condition.
+
+### `registerLevelBasedValue`
+
+Available from 1.21.1. Converts your `LevelBasedValue` (enchantment effect amounts, enchanted-bonus chances, …) into
+a `NumberExpr` of the enchantment level, which the converter receives as its third argument. Build the value from
+it rather than evaluating per level — the client derives one row per level from the expression:
+
+```java
+registry.registerLevelBasedValue(MyLevelValue.class, (utils, value, level) ->
+        NumberExpr.add(NumberExpr.constant(value.base()), NumberExpr.mul(NumberExpr.constant(value.perLevel()), level)));
+```
+
+A value wrapping another one converts it through `utils.convertLevelBasedValue(utils, inner, level)`. An
+unregistered value, or one whose converter throws (logged), shows as `? (<value type>)`.
+
 ### `registerCountModifier`
 
 A function that changes how many items drop. Registering it lets the displayed count reflect the function instead

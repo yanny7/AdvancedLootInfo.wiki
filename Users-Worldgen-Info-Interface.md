@@ -95,6 +95,8 @@ summary lines above as well as the values in the feature's own details (a radius
 - a range is written `0 to 16`,
 - after it, in gray, the **most likely value** and how often it comes up, `~2 (42%)`. A value that is not a whole
   number shows only where it peaks, `~0.5`. No `~` means every value in the range is equally likely,
+- a value picked from a few alternatives lists each alternative with its share, `2 (50%)`. From 26.3 this is how
+  a feature whose placement picks one of several placements at random shows its attempts, chance and height,
 - below it a small **chart** of the distribution, with the most likely values highlighted. `showCharts` in the
   [configuration](Users-Worldgen-Info-Configuration) turns it off.
 

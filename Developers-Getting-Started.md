@@ -121,4 +121,8 @@ Questions about the API, or a type you cannot get to render: [Discord](https://d
   example.
 - [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets) — when your content needs a custom node in the tree.
 - [Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers) — Forge/NeoForge GLM support.
+- [Example: loot conditions and functions](Developers-Examples-Conditions-And-Functions) — a complete minimal plugin
+  for your own predicates and item modifiers, step by step.
+- [Example: a custom node](Developers-Examples-Custom-Node) — a composite loot entry with its own node and widget.
+- [Example: a Global Loot Modifier](Developers-Examples-Global-Loot-Modifier) — a complete minimal plugin, step by step.
 - [Worldgen Info](Developers-Worldgen-Info-Overview) — the same, for Advanced Worldgen Info.

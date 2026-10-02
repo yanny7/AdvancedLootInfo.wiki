@@ -21,6 +21,7 @@ indentation, deduplication and transfer.
 | `TooltipBuilder.branch(Consumer<TooltipBuilder> logic)` | a sub-branch of the tree |
 | `TooltipBuilder.error(String msg)` | an error row |
 | `TooltipBuilder.number(NumberExpr expr)` / `.percent(NumberExpr expr)` | a number, formatted on the client — see [Numbers](#numbers) |
+| `TooltipBuilder.intervals(List<NumberInterval> intervals, Object... v)` | a list of known ranges (`NumberInterval.closed(lo, hi)`), formatted on the client and joined with `, ` as the key's first argument; `v` follow it |
 | `TooltipBuilder.empty()` | nothing — use it for types that carry no useful information |
 | `.add(TooltipBuilder \| TooltipNode)` | appends a child; empty children are dropped |
 | `.isAdvancedTooltip()` | marks the row as visible only with vanilla advanced tooltips (`F3 + H`) |

@@ -36,6 +36,12 @@
 - [[Nodes and Widgets|Developers-Loot-Info-Nodes-And-Widgets]]
 - [[Global Loot Modifiers|Developers-Loot-Info-Global-Loot-Modifiers]]
 
+*Examples*
+
+- [[Conditions and Functions|Developers-Examples-Conditions-And-Functions]]
+- [[Custom Node|Developers-Examples-Custom-Node]]
+- [[Global Loot Modifier|Developers-Examples-Global-Loot-Modifier]]
+
 *Worldgen Info*
 
 - [[Overview|Developers-Worldgen-Info-Overview]]

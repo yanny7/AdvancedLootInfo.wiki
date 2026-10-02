@@ -42,7 +42,9 @@ Counts, chances, rolls and trade prices show more than their range:
   value on its own line and one row per level below it, each in its own color: `Looting II: 0 to 4  ~2 (33%)`.
 - **Conditions** — a count that depends on a condition (only when killed by a player, only on fire, …) gets one row
   per case, each with its condition below it. The first case that applies wins; the following ones start with
-  *otherwise*.
+  *otherwise*. From 26.3 a loot table can also pick a value by a condition itself, shown the same way, and a
+  scoreboard or stored value lists the fallback used when the score or the stored value does not exist as its
+  *otherwise* row.
 - **Random choice** — a value picked from a few alternatives with fixed odds lists each alternative with its share,
   `2 (10%)`.
 - **Chart** — under a value that has a most likely value, a small chart of how often each value comes up: the
@@ -143,6 +145,10 @@ Level and pool badges carry a tooltip note telling you how many trades are rando
 26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of
 trades in the group, because a trader offers all of them once the group is that small. A group the trader offers
 only sometimes also shows its chance there.
+
+From 26.3 a trade's price, its number of uses, the experience it gives and the number of trades picked from a
+level can depend on a condition; such a value shows one row per case with its condition, like a
+[count](#numbers).
 
 ## Hidden items
 
