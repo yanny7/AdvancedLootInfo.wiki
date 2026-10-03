@@ -111,12 +111,39 @@ are ignored can be changed — see `ignoredPredicateConditions` in the [configur
 A mob's loot entry carries a small icon in its top-right corner when the mob spawns naturally. Hovering it lists
 where, under `Spawns:`, one `Dimension:` per dimension it spawns in:
 
-- a spawn that applies to **every** biome of the dimension is shown directly under the dimension,
-- otherwise the biomes are listed — `+ biome` for the ones the mob spawns in, or, when it spawns in most of them,
-  `- biome` for the ones it does not,
+- a spawn that applies to **every** biome of the dimension is shown directly under the dimension, with no biome
+  lines at all,
+- otherwise the spawn is preceded by a list of biome lines, and the spawn details under the last of them apply to
+  every biome in that list:
+  - `+ biome` lines name the biomes the mob spawns in,
+  - `- biome` lines name the biomes it does **not** spawn in — it spawns this way in every *other* biome of the
+    dimension. This short form is used only when the mob spawns in more than half of the dimension's biomes and
+    more than 10 `+` lines would be needed,
 - `Structure:` lines are spawns that belong to a structure (a witch hut, a nether fortress) rather than to a biome.
   Structures in which the mob spawns the same way are listed one below another and share the spawn details under
   the last of them.
+
+A mob can spawn differently in different biomes, so one dimension may hold several such lists. A shortened example
+for a zombie:
+
+```
+Spawns:
+  Dimension: minecraft:overworld
+    - minecraft:deep_dark
+    - minecraft:desert
+    - minecraft:mushroom_fields
+      Category: monster
+      Weight: 95
+      Group size: 4
+    + minecraft:desert
+      Category: monster
+      Weight: 19
+      Group size: 4
+```
+
+It reads: in every Overworld biome **except** the deep dark, the desert and the mushroom fields, zombies spawn with
+weight 95; in the desert they spawn too, but only with weight 19 (husks take most of their place there); in the
+deep dark and the mushroom fields they do not spawn at all.
 
 Each spawn states its **Category** (`monster`, `creature`, `water_creature`, …), its **Weight** against the other mobs of
 that category, the **Group size** it spawns in, and — where the biome sets one — its **Spawn cost** (charge and
