@@ -8,8 +8,9 @@ If your mod adds loot entry types, loot conditions, loot functions, custom ingre
 trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their
 JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
 
-ALI ships no compatibility shims for individual mods. The supported way to get your content displayed properly is
-to ship a plugin with your mod.
+ALI itself ships no compatibility shims for individual mods; the separate, optional
+[ALI Compat](Users-Loot-Info-ALI-Compat) add-on covers a fixed list of mods that ship none of their own. The
+supported way to get your content displayed properly is to ship a plugin with your mod.
 
 ## Depending on ALI
 
@@ -22,16 +23,17 @@ plugin class is the only place allowed to touch ALI's API.
 The API you compile against spans two jars:
 
 - `com.yanny.ali.api` — the loot-specific part, from the ALI jar.
-- `com.yanny.aci.api` and `com.yanny.aci.tooltip` — the shared part, from **Advanced Core Info (ACI)**, a separate
-  library mod that ALI requires, published on [Modrinth](https://modrinth.com/mod/advanced-core-info) and
+- `com.yanny.aci.api`, `com.yanny.aci.tooltip` and `com.yanny.aci.language` (translation keys) — the shared part,
+  from **Advanced Core Info (ACI)**, a separate library mod that ALI requires, published on
+  [Modrinth](https://modrinth.com/mod/advanced-core-info) and
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-core-info). Add it as a second compile-time
   dependency, from the same mirrors.
 
 At runtime you do not need to handle ACI separately: ACI is mandatory for ALI, so whenever ALI is present ACI is
 too, and when ALI is absent your plugin class is never touched.
 
-> On Minecraft 26.1.2 and newer, Mojang's `ResourceLocation` is called `Identifier`. API signatures on this wiki
-> use the current name; substitute `ResourceLocation` on 1.21.11 and older.
+> 1.20.1–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
+> substitute `ResourceLocation` there.
 
 ## Writing the plugin class
 

@@ -28,17 +28,21 @@ client and server:
   client evaluates number expressions too, so a [number function](Developers-Tooltips#number-functions) of your own
   has to be known on both sides.
 
+With your keys in an enum implementing `com.yanny.aci.language.ITooltipKey`:
+
 ```java
 @Override
 public void registerCommon(ICommonRegistry registry) {
     for (MyLang lang : MyLang.values()) {
-        registry.registerTranslationKey(lang.getKey());
+        registry.registerTranslationKey(lang.singular());
+        registry.registerTranslationKey(lang.plural());
     }
 }
 ```
 
-> Every translation key you use in a tooltip must be registered here on **both** sides. A key that is only known
-> to the server is shown untranslated on the client.
+> Register every translation key you use in a tooltip here, so that it is known on **both** sides. An unregistered
+> key still works — it is sent as the full string — but a key registered on one side only breaks the index lookup
+> and is shown as a wrong or not-implemented label on the client.
 
 ## `registerClient`
 
@@ -80,13 +84,15 @@ repeatedly during it — a lookup per page, a parsed pattern, a reflective copy.
 data is being collected, so register how to empty it:
 
 ```java
-private static final Map<ResourceLocation, MyResult> CACHE = new HashMap<>();
+private static final Map<Identifier, MyResult> CACHE = new HashMap<>();
 
 @Override
 public void registerServer(IServerRegistry registry) {
     registry.registerCacheCleaner(CACHE::clear);
 }
 ```
+
+> 1.20.1–1.21.1: the map key is a `ResourceLocation`.
 
 Every registered cleaner runs once data collection has finished, also when it failed. Cleaners are dropped with the
 rest of the registrations, so register them again in each `registerServer` call, like everything else. The method is

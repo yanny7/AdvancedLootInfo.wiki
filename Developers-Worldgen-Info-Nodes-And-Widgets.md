@@ -53,7 +53,41 @@ public class MyNode implements IDataNode {
 }
 ```
 
-> On Minecraft 1.20.1 the buffer type is plain `FriendlyByteBuf`; `RegistryFriendlyByteBuf` exists from 1.21.1 on.
+> On 1.21.1: `ResourceLocation` instead of `Identifier`, created with `ResourceLocation.fromNamespaceAndPath("mymod", "my_node")`.
+
+> On 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
+> in `encode`, in the client constructor and in `registerDataNode`:
+>
+> ```java
+> public class MyNode implements IDataNode {
+>     public static final ResourceLocation ID = new ResourceLocation("mymod", "my_node");
+>
+>     private final TooltipNode tooltip;
+>
+>     public MyNode(TooltipNode tooltip) {
+>         this.tooltip = tooltip;
+>     }
+>
+>     public MyNode(IClientUtils utils, FriendlyByteBuf buf) {
+>         this.tooltip = utils.getTooltipCache().getNodeById(buf.readVarInt());
+>     }
+>
+>     @Override
+>     public void encode(IServerUtils utils, FriendlyByteBuf buf) {
+>         buf.writeVarInt(utils.getTooltipCache().getNodeId(tooltip));
+>     }
+>
+>     @Override
+>     public @NotNull TooltipNode getTooltip() {
+>         return tooltip;
+>     }
+>
+>     @Override
+>     public @NotNull ResourceLocation getId() {
+>         return ID;
+>     }
+> }
+> ```
 
 > `encode` and the client constructor must stay in exact sync. A mismatch corrupts everything that follows in the
 > buffer, not just your node.
@@ -101,12 +135,16 @@ public void registerClient(IClientRegistry registry) {
 }
 ```
 
-- `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor.
+- `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor
+  (`FriendlyByteBuf` on 1.20.1).
 - `registerWidget` takes `(IWidgetUtils utils, IDataNode entry, RelativeRect rect, int maxWidth) -> IWidget`.
 
-A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipComponents`); for
+A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipLines`); for
 a widget that lays out children, extend `com.yanny.awi.api.ListWidget`, which draws the connecting branch lines
-for you. Geometry uses `RelativeRect`, which is positioned relative to its parent.
+for you. Geometry uses `RelativeRect`, which is positioned relative to its parent. `render` receives a
+`GuiGraphicsExtractor`.
+
+> 1.20.1–1.21.11: `render` receives a `GuiGraphics` instead.
 
 The same widget is used in EMI, JEI and REI — each viewer integration adapts `IWidget` to its own API, so you do
 not write anything viewer-specific.

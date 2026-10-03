@@ -64,6 +64,51 @@ public class MyNode implements IDataNode {
 }
 ```
 
+> On 1.21.1: `ResourceLocation` instead of `Identifier`, created with `ResourceLocation.fromNamespaceAndPath("mymod", "my_node")`.
+
+> On 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
+> in `encode`, in the client constructor and in `registerDataNode`:
+>
+> ```java
+> public class MyNode implements IDataNode {
+>     public static final ResourceLocation ID = new ResourceLocation("mymod", "my_node");
+>
+>     private final TooltipNode tooltip;
+>     private final float chance;
+>
+>     public MyNode(float chance, TooltipNode tooltip) {
+>         this.chance = chance;
+>         this.tooltip = tooltip;
+>     }
+>
+>     public MyNode(IClientUtils utils, FriendlyByteBuf buf) {
+>         this.tooltip = utils.getTooltipCache().getNodeById(buf.readVarInt());
+>         this.chance = buf.readFloat();
+>     }
+>
+>     @Override
+>     public void encode(IServerUtils utils, FriendlyByteBuf buf) {
+>         buf.writeVarInt(utils.getTooltipCache().getNodeId(tooltip));
+>         buf.writeFloat(chance);
+>     }
+>
+>     @Override
+>     public @NotNull TooltipNode getTooltip() {
+>         return tooltip;
+>     }
+>
+>     @Override
+>     public @NotNull ResourceLocation getId() {
+>         return ID;
+>     }
+>
+>     @Override
+>     public float getChance() {
+>         return chance;
+>     }
+> }
+> ```
+
 > `encode` and the client constructor must stay in exact sync. A mismatch corrupts everything that follows in the
 > buffer, not just your node.
 
@@ -87,6 +132,11 @@ A leaf holding one item (or one tag) implements `com.yanny.ali.api.IItemNode`:
 | `Either<ItemStack, TagKey<? extends ItemLike>> getItem()` | what the slot stands for: one stack, or the tag it picks from |
 | `List<ItemStack> getItems()` | the stacks it resolves to — a tag's members, expanded against the client's registry |
 | `void retainItems(Predicate<ItemStack> isVisible)` (default: nothing) | drop the members the viewer hides |
+| `List<LootItemCondition> getConditions()` | the conditions of the entry |
+| `List<LootItemFunction> getFunctions()` | the functions of the entry |
+| `NumberExpr getCount()` | the dropped count, used for the count shown on the slot |
+| `float getChance()` | the drop chance |
+| `boolean hasPredicates()` | whether the entry is gated by conditions other than plain drop chance |
 
 Resolve the tag in the constructor, into a mutable list, and keep `getItems()` returning that same list — this is
 what lets `retainItems` narrow it and what makes a tag follow datapack reloads. `NodeUtils.resolveItems` does it
@@ -111,10 +161,11 @@ public void registerClient(IClientRegistry registry) {
 }
 ```
 
-- `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor.
+- `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor
+  (`FriendlyByteBuf` on 1.20.1).
 - `registerWidget` takes `(IWidgetUtils utils, IDataNode entry, RelativeRect rect, int maxWidth) -> IWidget`.
 
-A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipComponents`); for
+A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipLines`); for
 a widget that lays out children, extend `com.yanny.ali.api.ListWidget`, which draws the connecting branch lines
 for you. Geometry uses `RelativeRect`, which is positioned relative to its parent.
 

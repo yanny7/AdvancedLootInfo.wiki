@@ -16,8 +16,8 @@ indentation, deduplication and transfer.
 |---|---|
 | `TooltipBuilder.value(Object... v)` | a leaf carrying values |
 | `TooltipBuilder.keyValue(String key, Object... v)` | a leaf with its own key |
-| `TooltipBuilder.keyOnly(key)` | a leaf that is only a label |
-| `TooltipBuilder.array(Consumer<TooltipBuilder> logic[, key])` | a list of children under one heading |
+| `TooltipBuilder.keyOnly(String \| IMultiKey key)` | a leaf that is only a label |
+| `TooltipBuilder.array(Consumer<TooltipBuilder> logic[, IMultiKey key])` | a list of children under one heading |
 | `TooltipBuilder.branch(Consumer<TooltipBuilder> logic)` | a sub-branch of the tree |
 | `TooltipBuilder.error(String msg)` | an error row |
 | `TooltipBuilder.number(NumberExpr expr)` / `.percent(NumberExpr expr)` | a number, formatted on the client — see [Numbers](#numbers) |
@@ -25,10 +25,10 @@ indentation, deduplication and transfer.
 | `TooltipBuilder.empty()` | nothing — use it for types that carry no useful information |
 | `.add(TooltipBuilder \| TooltipNode)` | appends a child; empty children are dropped |
 | `.isAdvancedTooltip()` | marks the row as visible only with vanilla advanced tooltips (`F3 + H`) |
-| `.build(key)` | finishes the builder into an immutable node |
+| `.build(String \| IMultiKey key)` | finishes the builder into an immutable node |
 
-Keys are `IMultiKey`/`ITooltipKey` constants (singular + plural form). Vanilla and ALI keys live in the mod's
-`Lang` enums; your own keys must be registered in
+Keys are `IMultiKey`/`ITooltipKey` constants (singular + plural form, `com.yanny.aci.language`). Vanilla and ALI
+keys live in the mod's `Lang` enums; your own keys must be registered in
 [`registerCommon`](Developers-Plugin-Lifecycle) and translated in your language file.
 
 Returning `TooltipBuilder.empty()` is a deliberate choice, not a failure: use it for types that genuinely carry
@@ -81,7 +81,7 @@ still displays.
 
 **You do not have to register anything.** For an unregistered enum `<owner>` is derived from the class: the chain
 of enclosing class names plus the enum's own name, each converted from camelCase to snake\_case and joined with
-`.`. `com.example.SomeMod.Foo.Mode.FAST` becomes `ali.enum.foo.mode.fast`. Your class names are not remapped, so
+`.`. `com.example.somemod.Foo.Mode.FAST` becomes `ali.enum.foo.mode.fast`. Your class names are not remapped, so
 that key is stable and you can ship a translation for it.
 
 Registering buys you a shorter, hand-picked key under your own mod id:
@@ -102,14 +102,16 @@ To build the same tooltip yourself, `utils.getEnumTranslation(utils, value)` ret
 > translating has to be registered, not translated through its derived key.
 
 **2. Category tooltips** — `registerFunctionTooltip`, `registerConditionTooltip`, `registerIngredientTooltip`,
-`registerEntitySubPredicateTooltip`, and the rest (see the
+`registerEntitySubPredicateTooltip` (not on 1.20.1), and the rest (see the
 [Registration Reference](Developers-Loot-Info-Registration-Reference)); in AWI, `registerFeatureTooltip`,
 `registerPlacementModifierTooltip`, `registerBlockPredicateTooltip` and the rest (see its
 [Registration Reference](Developers-Worldgen-Info-Registration-Reference)).
 
 Lookup is by **exact class**, with no superclass walking, because every implementation in those categories maps
 one-to-one to an entry in a vanilla registry. Register each concrete class you ship; registering a shared abstract
-base does nothing.
+base does nothing. A few registrations are keyed by the type's `MapCodec` instead of its class, matched just as
+exactly: AWI's `registerFeatureTooltip` (up to 26.2 keyed by the feature's `FeatureConfiguration` class), and on
+1.21.1 – 26.1.2 ALI's `registerEntitySubPredicateTooltip`.
 
 ## Numbers
 
@@ -125,8 +127,8 @@ b.add(TooltipBuilder.number(NumberExpr.add(NumberExpr.constant(1), NumberExpr.un
 
 Build expressions through the static factories on `NumberExpr` (`constant`, `range`, `atLeast`, `atMost`,
 `uniformInt`, `uniformFloat`, `binomial`, `add`, `sub`, `mul`, `div`, `min`, `max`, `clamp`, `level`, `score`,
-`cond`, `weighted`, `opaque`, `fn`), not the record constructors — the factories fold constants and simplify. Say
-only what is known: `range(min, max)` bounds a value without claiming a distribution, and `opaque(typeId)` renders
+`lookup`, `cond`, `weighted`, `opaque`, `fn`), not the record constructors — the factories fold constants and
+simplify. Say only what is known: `range(min, max)` bounds a value without claiming a distribution, and `opaque(typeId)` renders
 as `? (typeId)` for one that cannot be computed.
 
 ### Number functions
@@ -135,13 +137,16 @@ Everything that computes — `+`, `×`, `clamp`, `round`, `uniform_int`, `binomi
 args)` whose meaning is registered under its id. A distribution of your own is a function too:
 
 ```java
-public static final ResourceLocation TRIANGLE = new ResourceLocation("mymod", "triangle");
+public static final Identifier TRIANGLE = Identifier.fromNamespaceAndPath("mymod", "triangle");
 
 NumberFunctions.register(NumberFunction.builder(TRIANGLE).arity(2)
         .expand((args) -> NumberExpr.add(NumberExpr.uniformInt(NumberExpr.constant(0), args.get(0)),
                                          NumberExpr.uniformInt(NumberExpr.constant(0), args.get(1))))
         .build());
 ```
+
+> On 1.21.1 the id is `ResourceLocation.fromNamespaceAndPath("mymod", "triangle")`, on 1.20.1
+> `new ResourceLocation("mymod", "triangle")`.
 
 - An **`expand`** function is defined by what it stands for, in terms of other functions — the range, most likely
   value and chart are derived from that, while the formula keeps the function's own name (`triangle(3; 3)`). This is

@@ -4,9 +4,8 @@ If your mod adds features, placement modifiers, height/int providers, block pred
 placers, rule tests or structure processors, AWI cannot know how to describe them. Without a plugin it falls back
 to dumping their JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
 
-> Up to 26.2 a *feature configuration* is the thing you describe, and one AWI does not know shows as
-> *Not implemented* rather than being auto-detected. From 26.3 a feature and its configuration are one object and
-> it is auto-detected like everything else.
+> Up to 26.2 a feature and its configuration are separate objects, a *feature configuration* is the thing you
+> describe, and one AWI does not know shows as *Not implemented* rather than being auto-detected.
 
 AWI ships no compatibility shims for individual mods. The supported way to get your content displayed properly is
 to ship a plugin with your mod.
@@ -40,8 +39,8 @@ The API you compile against spans two jars:
 At runtime you do not need to handle ACI separately: ACI is mandatory for AWI, so whenever AWI is present ACI is
 too, and when AWI is absent your plugin class is never touched.
 
-> On Minecraft 26.1.2 and newer, Mojang's `ResourceLocation` is called `Identifier`. API signatures on this wiki
-> use the current name; substitute `ResourceLocation` on 1.21.11 and older.
+> 1.20.1–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
+> substitute `ResourceLocation` there.
 
 ## Writing the plugin class
 
@@ -81,7 +80,8 @@ public class MyModAwiPlugin implements IPlugin {
 `getModId()` is the mod ID that owns the plugin — AWI uses it to skip plugins whose mod is not loaded.
 
 All three methods are optional overrides, and for most mods only `registerServer` has content in it.
-`registerCommon` exists to declare your translation keys, `registerClient` only to register a custom node type.
+`registerCommon` exists to declare your translation keys and [number functions](Developers-Tooltips#number-functions),
+`registerClient` only to register a custom node type.
 
 ## Making AWI find the plugin
 

@@ -54,7 +54,7 @@ The **Loaders** column names the loaders that support is built for; it says `all
 on only some of them.
 
 <details>
-<summary><b>Minecraft 1.20.1</b> — 43 mods</summary>
+<summary><b>Minecraft 1.20.1</b> — 44 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -94,6 +94,7 @@ on only some of them.
 | Snow! Real Magic! | all |
 | Sophisticated Backpacks | Forge |
 | Sophisticated Storage | Forge |
+| Spell Engine | all |
 | Supplementaries | all |
 | The Aether | all |
 | The Bumblezone | all |
@@ -105,7 +106,7 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.1</b> — 40 mods</summary>
+<summary><b>Minecraft 1.21.1</b> — 41 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -143,6 +144,7 @@ on only some of them.
 | Snow! Real Magic! | Fabric, NeoForge |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
+| Spell Engine | Fabric, NeoForge |
 | Supplementaries | Fabric, NeoForge |
 | The Aether | Fabric, NeoForge |
 | The Bumblezone | Fabric, NeoForge |
@@ -169,7 +171,7 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 26.1.2</b> — 20 mods</summary>
+<summary><b>Minecraft 26.1.2</b> — 21 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -191,33 +193,39 @@ on only some of them.
 | Snow! Real Magic! | all |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
+| Spell Engine | all |
 | The Farlanders | NeoForge |
 | XyCraft Machines | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.2</b> — 6 mods</summary>
+<summary><b>Minecraft 26.2</b> — 8 mods</summary>
 
 | Mod | Loaders |
 |---|---|
 | Farmer's Delight | Fabric |
 | Goblin Traders | all |
+| Grimoire of Gaia | NeoForge |
 | Occultism | NeoForge |
 | Repurposed Structures | all |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
+| Spell Engine | all |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.3</b> — 3 mods</summary>
+<summary><b>Minecraft 26.3</b> — 6 mods</summary>
 
 | Mod | Loaders |
 |---|---|
 | Farmer's Delight | Fabric |
 | Occultism | NeoForge |
 | Repurposed Structures | all |
+| Sophisticated Backpacks | NeoForge |
+| Sophisticated Storage | NeoForge |
+| Spell Engine | all |
 
 </details>
 

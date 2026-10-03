@@ -15,14 +15,16 @@ both are built on the same library, **Advanced Core Info (ACI)**, and one copy o
 | **Base terrain** of a biome | the blocks the dimension's surface rules place, plus the generator's default block and fluid (from 26.3 the rules also place ore veins, so those blocks appear here too) |
 | **Placed features** per generation step | ore veins, trees, vegetation, lakes, springs, geodes, … with the blocks they place |
 
-There is nothing to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
-config file is small and does not filter anything — see [Configuration](Users-Worldgen-Info-Configuration).
+There is little to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
+config file is small; the only thing it can leave out is whole dimensions — see
+[Configuration](Users-Worldgen-Info-Configuration).
 
 ## When the data is collected
 
-The scan runs **on the server**, at world load and again after every datapack reload. The result is kept in
-memory, compressed, and sent to a client when its recipe viewer loads — at game/world start, not when a category
-is opened.
+The scan runs **on the server**, once when the world loads. A datapack reload does not repeat it: the worldgen it
+describes is loaded together with the world and a reload does not change it, while block tags shown in the tree
+follow the reload on their own (see below). The result is kept in memory, compressed, and sent to a client when
+its recipe viewer loads — at game/world start, not when a category is opened.
 
 The scan blocks the server thread while it runs, so it is startup cost, never browsing cost. Its most expensive
 part is the base-terrain scan (roughly two thirds of the total); results are cached per noise settings and biome,
@@ -90,5 +92,5 @@ actually places them, or be missing from one that does:
 
 - [Getting Started](Users-Worldgen-Info-Getting-Started) — installing it and finding the information.
 - [Interface](Users-Worldgen-Info-Interface) — reading the tree and its tooltips.
-- [Configuration](Users-Worldgen-Info-Configuration) — the four options in `awi_common.json`.
+- [Configuration](Users-Worldgen-Info-Configuration) — the options in `awi_common.json`.
 - [Troubleshooting](Users-Worldgen-Info-Troubleshooting) — when something is missing or looks wrong.

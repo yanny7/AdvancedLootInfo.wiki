@@ -25,7 +25,7 @@ Every category, regardless of kind, has:
 | `key` | yes | Unique ID of the category, e.g. `ali:plant_loot`. Also the translation key of its title. |
 | `type` | 1.20.1 only | `BLOCK`, `ENTITY`, `GAMEPLAY` or `TRADE`; see below. |
 | `icon` | yes | Item ID used as the category icon, e.g. `minecraft:diamond_hoe`. |
-| `hide` | no (`false`) | Hides the category from the UI. Set on a server, its data is not even sent to clients. |
+| `hide` | no (`false`); required on 1.20.1 | Hides the category from the UI. Set on a server, its data is not even sent to clients. |
 | `catalysts` | no (empty) | Items that "lead to" this category — looking up a catalyst item in the viewer shows the category. E.g. a Fishing Rod for fishing loot. |
 
 The syntax of `catalysts` is vanilla's ingredient format for your Minecraft version: on 1.20.1 and 1.21.1 the
@@ -144,9 +144,17 @@ they are, in order:
   `ali:harvesting`, `ali:turtle_grow`, `ali:gameplay_loot` (catch-all)
 - **trades** — `ali:trade_loot` (everything)
 
-The gameplay list follows the vanilla features of the Minecraft version you are on — 1.20.1 ships a shorter one
-(no trial chambers, no shearing/carving/harvest tables, …), because those loot tables do not exist there. Your
-generated file is the authoritative list for your version.
+The gameplay list follows the vanilla features of the Minecraft version you are on, because older versions lack
+some of those loot tables:
+
+- **1.21.1** — `ali:chest_loot`, `ali:trial_chambers`, `ali:fishing_loot`, `ali:archaeology_loot`, `ali:hero_loot`,
+  `ali:cat_morning_gift`, `ali:piglin_bartering`, `ali:sniffer_digging`, `ali:panda_sneeze`, `ali:shearing`,
+  `ali:gameplay_loot` (catch-all)
+- **1.20.1** — `ali:chest_loot`, `ali:fishing_loot`, `ali:archaeology_loot`, `ali:hero_loot`, `ali:cat_morning_gift`,
+  `ali:piglin_bartering`, `ali:sniffer_digging`, `ali:gameplay_loot` (catch-all)
+
+The block, entity and trade categories are the same on every version. Your generated file is the authoritative
+list for your version.
 
 ## Recipes for common tasks
 

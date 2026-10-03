@@ -65,8 +65,9 @@ scanned at all.
 
 ## I changed the config and nothing happened
 
-The config file is read while the mod starts. Restart the game or the server. Datapack content is picked up by
-`/reload`, which rebuilds the data.
+The config file is read while the mod starts. Restart the game or the server. The worldgen data is built once when
+the world loads and `/reload` does not rebuild it — load the world again after changing worldgen datapacks. Block
+tags shown in the tree do follow `/reload`.
 
 ## My config file was reset
 

@@ -39,5 +39,5 @@ How to read the entry — the tree, the counts, the heights — is described in 
 ## Configuration in short
 
 Everything lives in one small JSON file, `config/awi/awi_common.json`. You do not need to touch it; the options
-are limited to logging, name display and one display switch for the block analysis. See
-[Configuration](Users-Worldgen-Info-Configuration).
+cover logging, name display, tooltip colors and charts, one display switch for the block analysis, and which
+dimensions are shown and with which icon. See [Configuration](Users-Worldgen-Info-Configuration).

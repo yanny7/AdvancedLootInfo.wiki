@@ -18,11 +18,13 @@ Because it is a datapack file, it is reloaded with `/reload` like any other data
 Place the JSON in your datapack (or mod's data folder) at:
 
 ```
-data/<modid>/fake_loot/<type>/<name>.json
+data/<namespace>/fake_loot/<path>.json
 ```
 
-- `<type>` — usually `blocks` or `entities`, but any path a mod uses works.
-- `<name>` — the ID of the object you want the loot shown for.
+`<namespace>:<path>` is the ID of the loot table the fake one belongs to — the table the block or entity uses, or
+would use if it had one. By vanilla convention that is `<namespace>:blocks/<block>` for a block and
+`<namespace>:entities/<entity>` for an entity, so the namespace is the block's or entity's own namespace, not your
+datapack's.
 
 ## Example — Wither dropping a Nether Star
 
@@ -47,8 +49,8 @@ data/<modid>/fake_loot/<type>/<name>.json
 
 ## Example — extra drop for a modded block
 
-`data/examplepack/fake_loot/blocks/examplemod/machine.json` describes what
-`examplemod:machine` should additionally show:
+`data/examplemod/fake_loot/blocks/machine.json` describes what the block `examplemod:machine` (loot table
+`examplemod:blocks/machine`) should additionally show:
 
 ```json
 {
@@ -72,8 +74,31 @@ data/<modid>/fake_loot/<type>/<name>.json
 }
 ```
 
-The file format is an ordinary loot table, so conditions, functions and number providers all work and are rendered
-exactly like the real thing.
+From 26.3 loot tables are written in a different form — a single `condition` object with a `type` instead of the
+`conditions` list, and a `modifier` instead of the `functions` list — so there the same file reads:
+
+```json
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "examplemod:machine_core",
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+The file format is an ordinary loot table in the format of your Minecraft version, so conditions, functions and
+number providers all work and are rendered exactly like the real thing.
 
 ## Notes
 

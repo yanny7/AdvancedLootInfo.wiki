@@ -25,7 +25,7 @@ registry.registerPlacementModifierTooltip(MyPlacement.class, MyTooltips::getMyPl
 ```java
 public static TooltipBuilder getMyPlacementTooltip(IServerUtils utils, MyPlacement placement) {
     return TooltipBuilder.array((b) -> {
-        b.add(utils.getValueTooltip(utils, placement.count()).build(Lang.Branch.COUNT));
+        b.add(utils.getValueTooltip(utils, placement.count()).build(MyLang.Branch.COUNT));
         b.add(utils.getBlockPredicateTooltip(utils, placement.predicate()));
     }, MyLang.PlacementModifier.MY_PLACEMENT);
 }
@@ -37,8 +37,6 @@ The key is the `Class` for every category except features — see [Features](#fe
 |---|---|
 | `registerFeatureTooltip` | a `Feature` (up to 26.2 a `FeatureConfiguration`) — see [Features](#features) |
 | `registerPlacementModifierTooltip` | a `PlacementModifier` |
-| `registerIntProviderTooltip` | an `IntProvider` |
-| `registerFloatProviderTooltip` | a `FloatProvider` |
 | `registerHeightProviderTooltip` | a `HeightProvider` |
 | `registerBlockPredicateTooltip` | a `BlockPredicate` |
 | `registerBlockStateProviderTooltip` | a `BlockStateProvider` |
@@ -50,14 +48,16 @@ The key is the `Class` for every category except features — see [Features](#fe
 | `registerRootPlacerTooltip` | a `RootPlacer` |
 | `registerTreeDecoratorTooltip` | a `TreeDecorator` |
 
+An `IntProvider` or `FloatProvider` has no tooltip registration: inside a tooltip it is rendered as the number its
+[converter](#registerintprovider--registerfloatprovider--registerheightprovider) produces.
+
 Returning `TooltipBuilder.empty()` is a valid answer for a type that carries nothing worth showing — vanilla's
 `BiomeFilter` does exactly that. Leaving a type unregistered instead makes it fall through to the JSON dump.
 
 ## Features
 
-> **From 26.3.** Vanilla merged a feature and its configuration into one object: `FeatureConfiguration` and
-> `ConfiguredFeature` are gone, each feature type is its own record holding what used to be its config, and the
-> `worldgen/configured_feature` registry became `worldgen/feature`.
+A feature and its configuration are one object: each feature type is its own record holding its settings, and the
+`worldgen/feature` registry holds the instances.
 
 Because of that, the two feature registrations are the only ones **not** keyed by a `Class`. A feature has no
 dedicated type object, and what the `worldgen/feature_type` registry holds is its `MapCodec`, so that is the key:
@@ -79,8 +79,23 @@ public static TooltipBuilder getMyFeatureTooltip(IServerUtils utils, MyFeature f
 Pass the same `MapCodec` constant you registered in `worldgen/feature_type`; AWI looks a feature up by
 `feature.codec()`.
 
-Up to 26.2 both methods take a `Class<? extends FeatureConfiguration>` instead, and the tooltip describes the
-configuration rather than the feature.
+> Up to 26.2: a feature and its configuration are separate — a `ConfiguredFeature` pairs a `Feature` with a
+> `FeatureConfiguration`, registered in `worldgen/configured_feature`. Both methods take the configuration's
+> `Class<? extends FeatureConfiguration>`, and the tooltip and collector receive the configuration:
+>
+> ```java
+> registry.registerFeatureTooltip(MyConfiguration.class, MyTooltips::getMyConfigurationTooltip);
+> registry.registerFeatureBlockCollector(MyConfiguration.class, MyCollectors::collectMyConfiguration);
+> ```
+>
+> ```java
+> public static TooltipBuilder getMyConfigurationTooltip(IServerUtils utils, MyConfiguration config) {
+>     return TooltipBuilder.array((b) -> {
+>         b.add(utils.getValueTooltip(utils, config.block()).build(MyLang.Branch.BLOCK));
+>         b.add(utils.getBlockPredicateTooltip(utils, config.canReplace()));
+>     }, MyLang.Feature.MY_FEATURE);
+> }
+> ```
 
 ## Block collectors
 
@@ -93,6 +108,13 @@ displayed at all.
 registry.registerFeatureBlockCollector(MyFeature.CODEC, (utils, feature) ->
         List.of(Either.left(feature.block()), Either.right(MyTags.MY_BLOCKS)));
 ```
+
+> Up to 26.2: keyed by the configuration class, and the collector receives the configuration:
+>
+> ```java
+> registry.registerFeatureBlockCollector(MyConfiguration.class, (utils, config) ->
+>         List.of(Either.left(config.block()), Either.right(MyTags.MY_BLOCKS)));
+> ```
 
 | Method | Returns | For |
 |---|---|---|
@@ -109,10 +131,44 @@ Inside a collector, reach nested values through `utils.collectBlocks(utils, …)
 families. A feature that contains **another feature** must be descended into through the same mechanism, otherwise
 the nested feature's blocks are lost.
 
-> **From 26.3.** A nested feature is a `Holder<PlacedFeature>`, so reach the feature through
-> `placed.value().feature().value()` — check `isBound()` on both hops first. A feature that holds a block state
-> provider holds a `Holder<BlockStateProvider>` too; unwrap it with `value()` before calling
-> `utils.collectBlocks`. Tooltips need no unwrapping: a `Holder` passed to `getValueTooltip` renders its value.
+A nested feature is a `Holder<PlacedFeature>`, so reach the feature through `placed.value().feature().value()` —
+check `isBound()` on both hops first. A feature that holds a block state provider holds a `Holder<BlockStateProvider>`
+too; unwrap it with `value()` before calling `utils.collectBlocks`. Tooltips need no unwrapping: a `Holder` passed
+to `getValueTooltip` renders its value.
+
+```java
+registry.registerFeatureBlockCollector(MyFeature.CODEC, (utils, feature) -> {
+    List<Either<Block, TagKey<Block>>> blocks = new ArrayList<>();
+    Holder<PlacedFeature> placed = feature.inner();
+
+    if (placed.isBound() && placed.value().feature().isBound()) {
+        blocks.addAll(utils.collectBlocks(utils, placed.value().feature().value()));
+    }
+
+    if (feature.stateProvider().isBound()) {
+        utils.collectBlocks(utils, feature.stateProvider().value()).forEach((block) -> blocks.add(Either.left(block)));
+    }
+
+    return blocks;
+});
+```
+
+> Up to 26.2: the nested `PlacedFeature` leads to a `ConfiguredFeature`, and it is that one's configuration you
+> collect from; a block state provider is held directly, not in a `Holder`:
+>
+> ```java
+> registry.registerFeatureBlockCollector(MyConfiguration.class, (utils, config) -> {
+>     List<Either<Block, TagKey<Block>>> blocks = new ArrayList<>();
+>     Holder<PlacedFeature> placed = config.inner();
+>
+>     if (placed.isBound() && placed.value().feature().isBound()) {
+>         blocks.addAll(utils.collectBlocks(utils, placed.value().feature().value().config()));
+>     }
+>
+>     utils.collectBlocks(utils, config.stateProvider()).forEach((block) -> blocks.add(Either.left(block)));
+>     return blocks;
+> });
+> ```
 
 **Register a collector even when your feature places no blocks of its own.** The descent into nested features
 happens inside the collector, so a feature left unregistered contributes nothing *and* cuts off everything nested
@@ -133,19 +189,34 @@ likely value, chart and — with `F3 + H` — formula without any further work:
 
 ```java
 registry.registerPlacementPropagator(MyRarityFilter.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofChance(NumberExpr.constant(1.0 / modifier.chance())));
+        PlacementContribution.ofChance(NumberExpr.constant(1.0 / modifier.chance()), List.of()));
 
-registry.registerPlacementPropagator(MyCountPlacement.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofCount(utils.convertIntProvider(utils, modifier.count())));
+registry.registerPlacementPropagator(MyCountPlacement.class, (utils, modifier, ctx) -> {
+    List<TooltipNode> conditions = new ArrayList<>();
+    NumberExpr count = utils.convertIntProvider(utils, modifier.count(), conditions);
 
-registry.registerPlacementPropagator(MyHeightPlacement.class, (utils, modifier, ctx) ->
-        PlacementContribution.ofHeight(HeightSpan.of(utils.convertHeightProvider(utils, modifier.height(), ctx))));
+    return PlacementContribution.ofCount(count, conditions);
+});
+
+registry.registerPlacementPropagator(MyHeightPlacement.class, (utils, modifier, ctx) -> {
+    List<TooltipNode> conditions = new ArrayList<>();
+    NumberExpr height = utils.convertHeightProvider(utils, modifier.height(), ctx, conditions);
+
+    return PlacementContribution.ofHeight(HeightSpan.of(height, conditions));
+});
 ```
+
+`PlacementContribution`, `HeightSpan` and `ColumnContext` live in `com.yanny.awi.plugin.server.summary`.
+
+The `conditions` list travels with the number: a `NumberExpr.cond` branch refers to a condition by its index in it,
+and the converters append the condition tooltips they produce. Pass a fresh list into the conversion and hand the
+same list on with the result; a number without conditions takes `List.of()`.
 
 - The chance is a fraction (`0.25`), rendered as a percent.
 - A count that depends on the world (noise, terrain) cannot be computed: report
   `PlacementContribution.ofCount(NumberExpr.opaque("<modifier type id>"), details)`, with the modifier's own tooltip
-  as `details` — it is shown under the `?` — rather than inventing a range.
+  as `details` (`utils.getPlacementModifierTooltip(utils, modifier).build()`) — it is shown under the `?` — rather
+  than inventing a range.
 - `HeightSpan.relativeTo(heightmap)` is the answer for a height that is relative to terrain and has no absolute Y.
 - Use `PlacementContribution.EMPTY` for a modifier that affects none of the three (a filter, a scan, a spread).
 
@@ -156,16 +227,22 @@ Merging follows vanilla semantics: the **first** count and the **first** height 
 ### `registerIntProvider` / `registerFloatProvider` / `registerHeightProvider`
 
 Only needed for an `IntProvider`, `FloatProvider` or `HeightProvider` **of your own**. Registering it converts the
-provider into a `NumberExpr` wherever it appears — in a placement summary, whichever modifier hands it over, and as
-a value inside a feature's tooltip (a radius, a spread). An unregistered provider shows as `? (<provider type>)`.
+provider into a `NumberExpr` wherever a number is computed from it — in a placement summary, whichever modifier
+hands it over. An int or float provider is also converted as a value inside a feature's tooltip (a radius, a
+spread); a height provider's tooltip comes from `registerHeightProviderTooltip` instead. An unregistered provider
+shows as `? (<provider type>)`.
 
 ```java
-registry.registerIntProvider(MyIntProvider.class, (utils, provider) ->
+registry.registerIntProvider(MyIntProvider.class, (utils, provider, conditions) ->
         NumberExpr.uniformInt(provider.min(), provider.max()));
 
-registry.registerHeightProvider(MyHeightProvider.class, (utils, provider, ctx) ->
+registry.registerHeightProvider(MyHeightProvider.class, (utils, provider, ctx, conditions) ->
         NumberExpr.uniformInt(ctx.resolveY(provider.min()), ctx.resolveY(provider.max())));
 ```
+
+The int and float converters are a `com.yanny.aci.api.NumberConverter` — `(utils, provider, conditions)`; the height
+converter is a `HeightConverter` from `com.yanny.awi.plugin.server.summary`, which also takes the `ColumnContext`.
+The `conditions` list is the one described [above](#registerplacementpropagator).
 
 `registerIntProvider` and `registerFloatProvider` belong to the shared registry, so ALI has them too. A provider
 wrapping another one converts the inner one through `utils.convertIntProvider` / `convertFloatProvider` /
@@ -176,11 +253,10 @@ of your own.
 
 ## Surface rule handlers
 
-A biome's base terrain is found by running the dimension's surface rule (from 26.3 Minecraft calls it a *material
-rule*) over sample columns and recording what it places. A rule type whose output is not a plain function of the
-position — noise-driven layers, a density function — only comes out as scattered fragments that way. A handler
-takes over one rule type: AWI hands it the rule's definition and it answers with the blocks the rule places.
-Vanilla's own `minecraft:bandlands` (the badlands terracotta bands) and, from 26.3, `minecraft:ore_vein` are
+A biome's base terrain is found by running the dimension's material rule (a *surface rule* up to 26.2) over sample
+columns and recording what it places. A rule type whose output is not a plain function of the position —
+noise-driven layers, a density function — only comes out as scattered fragments that way. A handler takes over one rule type: AWI hands it the rule's definition and it answers with the blocks the rule places.
+Vanilla's own `minecraft:bandlands` (the badlands terracotta bands) and `minecraft:ore_vein` (26.3 only) are
 handled like this.
 
 ```java
@@ -188,10 +264,11 @@ registry.registerSurfaceRuleHandler(MyRules.MY_RULE, (context) -> new MyRuleHand
 ```
 
 - The key is the id the rule type is registered under — the `type` of the rule in its JSON. It is a
-  `ResourceLocation` before 1.21.11.
+  `ResourceLocation` on 1.21.1 and older.
 - The factory runs once per dimension scan with an `ISurfaceRuleHandler.Context`: the dimension's `RandomState`
-  (for its noises, and from 26.3 its density samplers) and a `HolderLookup.Provider`, through which a definition that references
-  registry entries can be decoded (`context.lookup().createSerializationContext(JsonOps.INSTANCE)`). Returning
+  (for its noises, and on 26.3 its density samplers) and a `HolderLookup.Provider`, through which a definition that references
+  registry entries can be decoded (`context.lookup().createSerializationContext(JsonOps.INSTANCE)`; on 1.20.1
+  `RegistryOps.create(JsonOps.INSTANCE, context.lookup())`). Returning
   `null`, or throwing, leaves the rule measured as if no handler were registered.
 
 ```java
@@ -253,3 +330,9 @@ registry.registerEnumTranslation(MyMode.class, "mymod", "my_mode");   // mymod.e
 ```
 
 See [Tooltips → Enum values](Developers-Tooltips#enum-values) for the key shape and the fallback behaviour.
+
+## Caches
+
+`registerCacheCleaner` is on the core registry too: a `Runnable` that empties a cache your tooltips or collectors
+keep, run once data collection has finished. See
+[Plugin Lifecycle → Caches for data collection](Developers-Plugin-Lifecycle#caches-for-data-collection).

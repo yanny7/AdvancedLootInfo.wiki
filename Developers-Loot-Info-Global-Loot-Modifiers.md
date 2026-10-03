@@ -34,14 +34,28 @@ against every page for you, reading the conditions to decide where it can and ca
 
 ```java
 public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
-    return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, modifier.getConditions(),
+    return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, NodeUtils.unwrapConditions(utils, modifier.getCondition()),
             (page, conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
 }
 ```
 
-The operation supplier is called per page, with that page (`LootPage` — its table id and loot parameters) and the
-conditions still worth showing there: a condition the page fully accounts for is left out, because the page already
-says it.
+`getCondition()` exposes the `Optional<Holder<LootItemCondition>>` your `LootModifier` holds;
+`NodeUtils.unwrapConditions` (`com.yanny.ali.plugin.common`) turns that single, possibly combined condition into the
+list ALI works with.
+
+> Up to 26.2: a `LootModifier` holds a `LootItemCondition[] conditions` array — expose it as `getConditions()` and pass
+> it as a list:
+>
+> ```java
+> public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
+>     return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, Arrays.asList(modifier.getConditions()),
+>             (page, conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
+> }
+> ```
+
+The operation supplier is called per page, with that page (`LootPage` — its table id, its loot parameters, and the
+blocks or entity types it stands for) and the conditions still worth showing there: a condition the page fully
+accounts for is left out, because the page already says it.
 
 Most conditions need nothing from you. ALI decides a condition it has no resolver for by running it against a
 context built for that page, which answers what the page knows — the loot parameters it is rolled with, its table
@@ -65,12 +79,9 @@ than a resolver: fill the carrier and the condition decides itself.
 `null` from a resolver means "no opinion", and every condition plus the modifier itself is consulted, so a modifier
 may be pinned by its fields and constrained by its conditions at the same time.
 
-If your modifier's node is a `ModifiedNode`, register its widget in `registerClient`:
-
-```java
-registry.registerWidget(ModifiedNode.ID, ModifiedWidget::new);
-registry.registerDataNode(ModifiedNode.ID, ModifiedNode::new);
-```
+If your modifier's node is one of ALI's own, such as `ModifiedNode`, its widget and client constructor are already
+registered — `registerClient` needs nothing for it. Only a node type of your own needs registering, as described in
+[Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets#the-widget).
 
 ## `IPageLootModifier`
 

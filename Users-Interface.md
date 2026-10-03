@@ -81,12 +81,12 @@ screen.
 ### Enum values
 
 Values that come from a fixed set of choices — an equipment slot, a dye color, an attribute operation — are shown
-as readable English (`Main Hand`, `Multiply Total`) rather than as the internal constant (`MAINHAND`,
-`MULTIPLY_TOTAL`).
+as readable English (`Main Hand`, `Add Value`) rather than as the internal constant (`MAINHAND`, `ADD_VALUE`).
 
 They go through ordinary translation keys, so a resource pack can translate them. The key is
 `ali.enum.<group>.<value>`, all lowercase — `ali.enum.equipment_slot.mainhand`,
-`ali.enum.attribute_operation.multiply_total`. A value with no translation falls back to the internal constant, so
+`ali.enum.attribute_operation.add_value` (on 1.20.1, where the attribute operations have other names,
+`ali.enum.attribute_operation.addition`). A value with no translation falls back to the internal constant, so
 nothing ever goes missing.
 
 Values added by another mod use the same scheme, but the `<group>` part is derived from that mod's own class name

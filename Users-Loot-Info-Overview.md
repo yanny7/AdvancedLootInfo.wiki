@@ -37,4 +37,5 @@ Loot injected at runtime by other mods is covered where the mechanism is generic
 - **LootJS** scripts — see [LootJS](Users-Loot-Info-LootJS).
 
 ALI carries no built-in support for individual mods (LootJS aside). If a mod adds its own kind of loot, the
-support has to come from that mod ([developer docs](Developers-Getting-Started)).
+support has to come from that mod ([developer docs](Developers-Getting-Started)) or from the optional
+[ALI Compat](Users-Loot-Info-ALI-Compat) add-on.

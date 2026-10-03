@@ -26,8 +26,8 @@ screen; a partially loaded setup shows untranslated `aci.util.*` keys in the loo
 
 ## A block shows no loot
 
-Blocks that only drop themselves are hidden on purpose (`hideDefaultBlockLoot`, *upcoming release*). Set it to
-`false` in the [configuration](Users-Loot-Info-Configuration) if you want them listed anyway.
+Blocks that only drop themselves are hidden on purpose (`hideDefaultBlockLoot`). Set it to `false` in the
+[configuration](Users-Loot-Info-Configuration) if you want them listed anyway.
 
 ## A mob's loot is missing or shown on the wrong mob
 

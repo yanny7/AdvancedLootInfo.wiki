@@ -19,19 +19,42 @@ registry.registerEntry(MyEntry.class, MyNodes::getMyEntryNode);
 ```
 
 ```java
-public static IDataNode getMyEntryNode(IServerUtils utils, MyEntry entry, float rawChance, int sumWeight,
+public static IDataNode getMyEntryNode(IServerUtils utils, MyEntry entry, NumberExpr chance, NumberExpr sumWeight,
+                                       List<TooltipNode> chanceConditions,
                                        List<LootItemFunction> functions, List<LootItemCondition> conditions) {
     // combine the entry's own functions/conditions with the inherited ones,
-    // compute the final chance from rawChance and sumWeight,
+    // compute the final chance from chance, sumWeight and utils.getEntryWeight(utils, entry, ...),
     // then build a node - reusing ALI's ItemNode is usually enough
-    return new ItemNode(chance, count, itemStack, tooltip, allFunctions, allConditions);
+    return new ItemNode(finalChance, count, itemStack, tooltip, allFunctions, allConditions);
 }
 ```
 
-The factory receives the raw chance and the pool's total weight (the entry's weight has to be applied against it),
-plus the functions and conditions inherited from the pool. If your entry produces plain items, build an `ItemNode`;
-if it is a composite entry with children, extend `ListNode` — see
-[Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).
+The factory receives the raw chance and the pool's total weight as `NumberExpr`s (the entry's own weight has to be
+applied against it), the condition tooltips the `NumberExpr.Branch`es in those expressions point at
+(`chanceConditions`), plus the functions and conditions inherited from the pool. If your entry produces plain items,
+build an `ItemNode` (`float` chance, `NumberExpr` count, item or tag, tooltip, functions, conditions); if it is a
+composite entry with children, extend `ListNode` — see [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).
+
+### `registerEntryWeight`
+
+Says how much weight your entry type takes in its pool, as a `NumberExpr`. An entry type with no weight registered
+weighs `0`. Lookup walks superclasses; ALI already covers vanilla's singleton, composite and alternatives entry
+bases, so only an entry type outside those needs it:
+
+```java
+registry.registerEntryWeight(MyEntry.class, (utils, entry, conditions) -> NumberExpr.constant(entry.weight()));
+```
+
+A factory reads it back with `utils.getEntryWeight(utils, entry, conditions)`.
+
+### `registerEntryChildren`
+
+Lists the entries your composite entry contains, so ALI finds the loot tables referenced from inside it. Vanilla's
+composite entries are already covered. Lookup walks superclasses:
+
+```java
+registry.registerEntryChildren(MyCompositeEntry.class, (utils, entry) -> entry.children());
+```
 
 ### `registerEntryTooltip`
 
@@ -47,10 +70,12 @@ registry.registerEntryTooltip(MyEntry.class, MyTooltips::getMyEntryTooltip);
 public static TooltipBuilder getMyEntryTooltip(IServerUtils utils, MyEntry entry) {
     return TooltipBuilder.array((b) -> {
         b.add(utils.getValueTooltip(utils, entry.item).build(MyLang.Value.ITEM));
-        b.add(utils.getValueTooltip(utils, entry.conditions).build(MyLang.Branch.CONDITIONS));
+        b.add(utils.getValueTooltip(utils, entry.condition).build(MyLang.Branch.CONDITIONS));
     }, MyLang.Entry.MY_ENTRY);
 }
 ```
+
+> Up to 26.2 an entry holds a list of conditions, `entry.conditions`, instead of the single `entry.condition`.
 
 A composite entry describes its children by asking the utils for each one, so the nesting keeps working for entry
 types it has never heard of:
@@ -81,10 +106,13 @@ registry.registerConditionTooltip(MyCondition.class, MyTooltips::getMyConditionT
 public static TooltipBuilder getMyFunctionTooltip(IServerUtils utils, MyFunction fun) {
     return TooltipBuilder.array((b) -> {
         b.add(utils.getValueTooltip(utils, fun.amount).build(MyLang.Value.AMOUNT));
-        b.add(utils.getValueTooltip(utils, fun.predicates).build(MyLang.Branch.CONDITIONS));
+        b.add(utils.getValueTooltip(utils, fun.condition).build(MyLang.Branch.CONDITIONS));
     }, MyLang.Functions.MY_FUNCTION);
 }
 ```
+
+> Up to 26.2 a conditional function holds a list of conditions, `fun.predicates`, instead of the single
+> `fun.condition`.
 
 ### `registerPageResolver`
 
@@ -150,7 +178,9 @@ registry.registerEntitySubPredicateResolver(MyKindPredicate.class, (utils, predi
         page.samples().get().stream().allMatch((entity) -> entity instanceof MyMob) ? Verdict.yes(true) : Verdict.NO);
 ```
 
-Keyed by the sub-predicate class, and from 1.21.1 on by its `MapCodec`, like `registerEntitySubPredicateTooltip`.
+> 1.21.1–26.1.2: keyed by the sub-predicate's `MapCodec` instead of its class, like
+> `registerEntitySubPredicateTooltip`: `registry.registerEntitySubPredicateResolver(MyKindPredicate.CODEC, ...)`.
+
 An unregistered sub-predicate leaves the condition undecided, which is the safe answer — a resolver that reads
 state off a sample produces wrong verdicts instead.
 
@@ -163,39 +193,60 @@ expressions through the static factories (`NumberExpr.constant`, `range`, `unifo
 `min`, `max`, `clamp`, `fn`, …), never the record constructors: the factories fold constants and simplify, so the
 formula carries no `1 ×` or `+ 0`. Expressions and their functions are described in [Tooltips](Developers-Tooltips#numbers).
 
+### `registerContextIntProvider` / `registerContextFloatProvider`
+
+Converts your `ContextIntProvider` / `ContextFloatProvider` into a `NumberExpr`, so counts and rolls show a real
+number, range and distribution instead of `? (<provider type>)`. Vanilla number providers come in these two kinds,
+each held as a `Holder`, so each kind is registered with one converter:
+
+```java
+registry.registerContextIntProvider(MyIntProvider.class, (utils, provider, conditions) ->
+        NumberExpr.uniformInt(provider.min(), provider.max()));
+registry.registerContextFloatProvider(MyFloatProvider.class, (utils, provider, conditions) ->
+        NumberExpr.uniformFloat(provider.min(), provider.max()));
+```
+
+> Up to 26.2 there is a single `NumberProvider` kind; see [`registerNumberProvider`](#registernumberprovider).
+
+When the distribution is not known, say only what is: `NumberExpr.range(min, max)` gives the bounds and no most
+likely value.
+
+Every converter also receives `conditions`, the list of condition tooltips collected for the value being built. A
+value that depends on a loot condition returns `NumberExpr.cond(branches, otherwise)`: add the condition's tooltip
+to `conditions` and give its branch that index, `new NumberExpr.Branch(conditions.size() - 1, value)` — the
+condition's tooltip is then shown under its row. A branch whose condition has no tooltip uses `-1` and shows
+without it.
+
+Reading a provider back out of your own function goes through `utils.convertContextInt(utils, provider, conditions)`
+or `utils.convertContextFloat(utils, provider, conditions)`, which take the `Holder<ContextIntProvider>` /
+`Holder<ContextFloatProvider>` your function holds — pass on the `conditions` you were given.
+
 ### `registerNumberProvider`
 
-Converts your `NumberProvider` into a `NumberExpr`, so counts and rolls show a real number, range and distribution
-instead of `? (<provider type>)`.
+> **Up to 26.2.** A number provider is a single `NumberProvider` with both `getFloat` and `getInt`; on 26.3 use
+> [`registerContextIntProvider` / `registerContextFloatProvider`](#registercontextintprovider--registercontextfloatprovider)
+> instead.
 
 ```java
 registry.registerNumberProvider(MyProvider.class,
-        (utils, provider) -> NumberExpr.uniformFloat(provider.min(), provider.max()),
-        (utils, provider) -> NumberExpr.uniformInt(provider.min(), provider.max()));
+        (utils, provider, conditions) -> NumberExpr.uniformFloat(provider.min(), provider.max()),
+        (utils, provider, conditions) -> NumberExpr.uniformInt(provider.min(), provider.max()));
 ```
 
 The first converter describes `getFloat`, the optional second one `getInt`. Give the second one when your
 `getInt` is not just `getFloat` rounded — vanilla's uniform generator, for instance, draws a whole number between
-the rounded bounds. Without it, the int value is the float one rounded. When the distribution is not known, say
-only what is: `NumberExpr.range(min, max)` gives the bounds and no most likely value.
+the rounded bounds. Without it, the int value is the float one rounded. Both converters receive `conditions` as
+described above.
 
-Reading a provider back out of your own function goes through `utils.convertNumber` (float) or
-`utils.convertIntNumber` (int) — use the one your function itself calls on the provider.
+Reading a provider back out of your own function goes through `utils.convertNumber(utils, provider, conditions)`
+(float) or `utils.convertIntNumber(utils, provider, conditions)` (int), which take the `NumberProvider` itself — use
+the one your function itself calls on the provider.
 
-> **From 26.3** vanilla splits number providers into `ContextIntProvider` and `ContextFloatProvider`, held as a
-> `Holder`. `registerNumberProvider` is replaced by `registerContextIntProvider` and `registerContextFloatProvider`,
-> one converter each, and reading a provider back goes through `utils.convertContextInt` /
-> `utils.convertContextFloat`.
->
-> ```java
-> registry.registerContextIntProvider(MyProvider.class, (utils, provider) ->
->         NumberExpr.uniformInt(provider.min(), provider.max()));
-> ```
->
-> A provider that picks its value by a loot condition returns `NumberExpr.cond(branches, otherwise)`, each branch a
-> `new NumberExpr.Branch(utils.addNumberCondition(conditionTooltip), value)` — the condition's tooltip is then shown
-> under its row. Where no conditions are being collected, `addNumberCondition` returns `-1` and the branch shows
-> without its condition.
+### `registerIntProvider` / `registerFloatProvider`
+
+The same for vanilla's `IntProvider` / `FloatProvider`, wherever one appears inside a tooltip: one converter each,
+with the same `(utils, provider, conditions)` shape. Read one back with `utils.convertIntProvider` /
+`utils.convertFloatProvider`. Both work the same in Advanced Worldgen Info.
 
 ### `registerLevelBasedValue`
 
@@ -214,18 +265,21 @@ unregistered value, or one whose converter throws (logged), shows as `? (<value 
 ### `registerCountModifier`
 
 A function that changes how many items drop. Registering it lets the displayed count reflect the function instead
-of being just the pool's roll count. The modifier receives the count so far and returns the new one:
+of being just the pool's roll count. The modifier receives the count so far and returns the new one; `conditions`
+is the same condition list the number converters receive:
 
 ```java
-registry.registerCountModifier(MySetCountFunction.class, (utils, fun, count) ->
-        NumberExpr.add(count, utils.convertIntNumber(utils, fun.count())));
+registry.registerCountModifier(MySetCountFunction.class, (utils, fun, count, conditions) ->
+        NumberExpr.add(count, utils.convertContextInt(utils, fun.count(), conditions)));
 ```
+
+> Up to 26.2 `fun.count()` is a `NumberProvider`, read with `utils.convertIntNumber(utils, fun.count(), conditions)`.
 
 A count that grows with an enchantment uses the level as a variable, `NumberExpr.level(enchantmentId, maxLevel)`.
 The client shows one row per level, up to `maxLevel`, by substituting it — nothing is computed per level:
 
 ```java
-registry.registerCountModifier(MyHarvestFunction.class, (utils, fun, count) ->
+registry.registerCountModifier(MyHarvestFunction.class, (utils, fun, count, conditions) ->
         NumberExpr.add(count, NumberExpr.uniformInt(NumberExpr.constant(0), NumberExpr.level("mymod:harvesting", 3))));
 ```
 
@@ -239,7 +293,7 @@ A condition that changes the drop chance (a random chance, a bonus per enchantme
 the resulting probability. The chance is a fraction (`0.25`), rendered as a percent.
 
 ```java
-registry.registerChanceModifier(MyChanceCondition.class, (utils, condition, chance) ->
+registry.registerChanceModifier(MyChanceCondition.class, (utils, condition, chance, conditions) ->
         NumberExpr.mul(chance, NumberExpr.constant(condition.probability())));
 ```
 
@@ -260,10 +314,12 @@ wrapper applies, and ALI treats them as if they stood in the wrapper's place. It
 wrapper is unwrapped again. A wrapper nested inside another condition or function is still shown as itself in the
 tooltip.
 
-> **From 26.3** a loot table, pool and entry each hold a single condition and a single function, and several of
-> them are combined into one `all_of` / `sequence`. ALI unwraps those through the same unwrappers, so the conditions
-> and functions listed on a table, pool or entry are the unwrapped ones — a wrapper of yours placed there is listed
-> as its contents too.
+A loot table, pool and entry each hold a single condition and a single function, and several of them are combined
+into one `all_of` / `sequence`. ALI unwraps those through the same unwrappers, so the conditions and functions
+listed on a table, pool or entry are the unwrapped ones — a wrapper of yours placed there is listed as its contents
+too.
+
+> Up to 26.2 a loot table, pool and entry hold lists of conditions and functions.
 
 ```java
 registry.registerConditionUnwrapper(MyAllOfCondition.class, (utils, condition) -> condition.terms());
@@ -272,9 +328,11 @@ registry.registerFunctionUnwrapper(MySequenceFunction.class, (utils, function) -
 
 Only unwrap what is exactly equivalent to the list you return: conditions that must *all* pass, or functions that
 *always* run in order. Return `null` otherwise — for "any of", for an inverted condition, or for a wrapper with
-conditions of its own — and the wrapper is kept as a whole. ALI already unwraps vanilla `all_of`, predicate
-references and item modifier references; from 26.3 references are resolved by Minecraft itself, and ALI unwraps
-`all_of` and a `sequence` without a condition of its own.
+conditions of its own — and the wrapper is kept as a whole. ALI already unwraps vanilla `all_of` and a `sequence`
+without a condition of its own; references are resolved by Minecraft itself.
+
+> Up to 26.2 Minecraft leaves references unresolved, and ALI unwraps vanilla `all_of`, `sequence`, predicate
+> references and item modifier references.
 
 ## Ingredients
 
@@ -315,17 +373,29 @@ On Forge custom ingredients are `Ingredient` subclasses, so `registerIngredientT
 
 | Method | Available | Purpose |
 |---|---|---|
+| `registerItemSubPredicateTooltip` | 1.21.1 only | describe a custom `ItemSubPredicate` |
 | `registerEntitySubPredicateTooltip` | 1.21.1+ | describe a custom `EntitySubPredicate` |
 | `registerDataComponentTypeTooltip` | 1.21.1+ | describe the value of a custom `DataComponentType` |
 | `registerDataComponentPredicateTooltip` | 1.21.11+ | describe a custom `DataComponentPredicate` |
 | `registerConsumeEffectTooltip` | 1.21.11+ | describe a custom `ConsumeEffect` |
 | `registerSlotSourceTooltip` | 1.21.11+ | describe a custom `SlotSource` |
 
-All follow the same shape:
+All follow the same shape, `(utils, value) -> TooltipBuilder`, keyed by the described class:
 
 ```java
+registry.registerSlotSourceTooltip(MySlotSource.class, MyTooltips::getMySlotSourceTooltip);
+```
+
+One is keyed differently: `registerDataComponentTypeTooltip` takes the `DataComponentType` itself and receives
+that component's value.
+
+```java
+registry.registerDataComponentTypeTooltip(MyComponents.MY_COMPONENT, MyTooltips::getMyComponentTooltip);
 registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::getMySubPredicateTooltip);
 ```
+
+> 1.21.1–26.1.2: `registerEntitySubPredicateTooltip` is keyed differently too, by the sub-predicate's `MapCodec`:
+> `registry.registerEntitySubPredicateTooltip(MySubPredicate.CODEC, MyTooltips::getMySubPredicateTooltip);`
 
 ## Trades
 
@@ -347,7 +417,10 @@ registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
 
 The node takes the two cost slots and the result, each as an item (or tag) plus its count as a `NumberExpr` — a
 price rolled from a range is `NumberExpr.uniformInt(min, max)`, and shows its most likely value like any count. The exact
-constructor overloads differ slightly per Minecraft version — `TradeUtils` in ALI's own source is the reference.
+constructor overloads differ slightly per Minecraft version — `TradeUtils` in ALI's own source is the reference. From
+26.1.2 on there is no overload without per-slot tooltips: each slot is followed by a `TooltipNode` (a condition on a
+cost, a modifier on the result, `TooltipNode.empty()` for none), and max uses and villager XP are `NumberExpr`s,
+followed by the trade's tooltip.
 
 That is all that is needed to make the trade findable from either side: `ItemsToItemsNode` implements
 `ITradeNode`, and the recipe viewer reads the accepted and offered items back out of the node itself. A trade node
@@ -357,19 +430,7 @@ of your own has to implement `ITradeNode` for that to work — see
 ### `registerTrades`
 
 A trader of your own — a custom entity, or a second kind of wandering merchant — has to be registered, otherwise
-its offers are never scanned.
-
-Up to 1.21.11, where a level is a set of `ItemListing`s:
-
-```java
-registry.registerTrades(
-        new ResourceLocation("mymod", "my_trader"),   // the trader's ID
-        MyEntities.MY_TRADER.get(),                   // the trader's entity type, or null
-        () -> MyTrades.TRADES,                        // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
-        (level) -> new TradeLevelInfo(NumberExpr.constant(2)));   // offers picked from that level, and its chance
-```
-
-From 26.1.2 on, where a level is a `TradeLevel`:
+its offers are never scanned. Each level is a `TradeLevel`:
 
 ```java
 registry.registerTrades(
@@ -387,6 +448,19 @@ registry.registerTrades(
         });
 ```
 
+> Up to 1.21.11 a level is a set of `ItemListing`s, and how many offers it contributes is a separate argument:
+>
+> ```java
+> registry.registerTrades(
+>         Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
+>         MyEntities.MY_TRADER.get(),                              // the trader's entity type, or null
+>         () -> MyTrades.TRADES,                                   // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
+>         (level) -> new TradeLevelInfo(NumberExpr.constant(2)));  // offers picked from that level, and its chance
+> ```
+>
+> On 1.21.1 and older the ID is a `ResourceLocation`: `ResourceLocation.fromNamespaceAndPath("mymod", "my_trader")`
+> on 1.21.1, `new ResourceLocation("mymod", "my_trader")` on 1.20.1.
+
 - The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
   displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
   `entity.<namespace>.<path>`.
@@ -396,12 +470,10 @@ registry.registerTrades(
   every villager profession is registered with `EntityType.VILLAGER`.
 - The **supplier** is called during the scan, not at registration time, so it may read data that is filled later
   during startup.
-- **How many offers a level contributes** is shown in the level badge's tooltip. Up to 1.21.11 `TradeLevelInfo`
-  supplies it — vanilla villagers use `2` for every level, the wandering trader `5` for its first pool and `1` for
-  its second. A chance below `1` in `TradeLevelInfo` is shown in the same tooltip, for a level the trader offers
-  only sometimes.
+- **How many offers a level contributes** is shown in the level badge's tooltip, and so is a chance below `1`, for
+  a level the trader offers only sometimes. Where both come from depends on the kind of level, below.
 
-From 26.1.2 on, a level is one of two kinds:
+A level is one of two kinds:
 
 - **`TradeLevel.OfSet`** names a `TradeSet` of the `minecraft:trade_set` registry. The set is looked up when the
   scan runs, so it may be one a datapack provides; a level whose set does not resolve is skipped. How many offers
@@ -415,6 +487,10 @@ From 26.1.2 on, a level is one of two kinds:
 
 Both kinds may be mixed in one trader, which is how a trader that adds some vanilla trade sets alongside its own
 offers is described.
+
+> Up to 1.21.11 there are no level kinds: the `TradeLevelInfo` the last argument returns supplies the offers picked
+> and the chance of every level — vanilla villagers use `2` for every level, the wandering trader `5` for its first
+> pool and `1` for its second.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
@@ -465,3 +541,15 @@ registry.registerEnumTranslation(MyMode.class, "mymod", "my_mode");   // mymod.e
 ```
 
 See [Tooltips → Enum values](Developers-Tooltips#enum-values) for the key shape and the fallback behaviour.
+
+## Other registrations
+
+Covered on their own pages, listed here so this reference is complete:
+
+| Method | Registry | Where it is described |
+|---|---|---|
+| `registerCacheCleaner` | `IServerRegistry` | [Plugin Lifecycle → Caches for data collection](Developers-Plugin-Lifecycle#caches-for-data-collection) |
+| `registerTranslationKey` | `ICommonRegistry` | [Plugin Lifecycle → `registerCommon`](Developers-Plugin-Lifecycle#registercommon) |
+| `registerEntityVariants` | `ICommonRegistry` | [Plugin Lifecycle → `registerCommon`](Developers-Plugin-Lifecycle#registercommon) |
+| `registerDataNode` / `registerWidget` | `IClientRegistry` | [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets) |
+| `registerGlobalLootModifier` | `IGlobalLootModifierPlugin.IRegistry` | [Global Loot Modifiers](Developers-Loot-Info-Global-Loot-Modifiers) |

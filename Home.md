@@ -40,7 +40,9 @@ If you run an older build of the mod and something described here is missing, up
 
 The same table applies to Advanced Worldgen Info: it is built for exactly the same versions, loaders and viewers.
 
-Every loader/viewer combination listed in a row is built for that Minecraft version. If one you need is missing —
+Every loader/viewer combination listed in a row is built for that Minecraft version, with two exceptions: on
+1.21.1 Forge is built with JEI only, and LootJS support is built for Forge and Fabric on 1.20.1 but for NeoForge only
+on 1.21.1 and 26.1.2. If one you need is missing —
 including a viewer or loader not listed at all — [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues)
 or ask on [Discord](https://discord.gg/HauMDpbkNN), and it can be added. Versions not listed here are no longer
 maintained. Forge is being phased out on newer versions; NeoForge does not exist before 1.21.1.
