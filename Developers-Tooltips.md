@@ -58,9 +58,14 @@ Registrations come in two flavours; they behave differently and it matters which
 **1. Value tooltips** — `registry.registerValueTooltip(Class<T>, BiFunction<IServerUtils, T, TooltipBuilder>)`.
 
 Lookup walks superclasses and interfaces, so registering a base type covers all its subtypes. Common JDK and
-Minecraft types are pre-registered — numbers, `String`, `Boolean`, `Collection`, `Optional`, `Holder`, `TagKey`,
-`Component`, `Identifier`/`ResourceLocation`, ranges, and `Enum` — which is why the example above just works for
-lists and optionals.
+Minecraft types are pre-registered — numbers, `String`, `Boolean`, `Collection`, `Optional`, `Holder`, `ResourceKey`,
+`TagKey`, `Component`, `Identifier`/`ResourceLocation`, ranges, and `Enum` — which is why the example above just works
+for lists and optionals.
+
+With `showInGameNames` on, a `ResourceKey` or `TagKey` value of any registry is shown by its translated name, looked
+up on the client under the keys listed in [IDs and tags](Users-Interface#ids-and-tags), and as its ID when no
+translation exists. A bare `Identifier`/`ResourceLocation` carries no registry and is always shown as the ID, so when
+the value is a registry entry pass its `ResourceKey` (`holder.unwrapKey()`), not its location.
 
 `Enum` being on that list matters in practice: **your own enums need no registration at all** — see
 [Enum values](#enum-values) below. Register value tooltips only for types the enum renderer cannot describe — your

@@ -92,6 +92,31 @@ nothing ever goes missing.
 Values added by another mod use the same scheme, but the `<group>` part is derived from that mod's own class name
 unless the mod chose one itself.
 
+The spawn **Category** is shared by Advanced Loot Info and Advanced Worldgen Info, so its key is
+`aci.enum.mob_category.<category>` — `aci.enum.mob_category.water_creature`. A category added by a mod has no
+translation and is shown under its own name.
+
+### IDs and tags
+
+With `showInGameNames` on (the default), IDs that have no in-game name of their own — a biome, a dimension, a
+structure or any other kind — and tags are looked up as translation keys, so a resource pack can name them. An ID or
+tag with no translation is shown as it is. The keys follow the convention Minecraft and other mods already use, so
+many names come for free — biomes from Minecraft itself, tags from EMI and, on newer Minecraft versions, from
+Fabric API, NeoForge and the mods that add them:
+
+| What | Key | Example |
+|---|---|---|
+| An ID | `<kind>.<namespace>.<path>` | `biome.minecraft.plains`, `dimension.minecraft.the_nether`, `structure.minecraft.village.plains` |
+| A tag | `tag.<kind>.<namespace>.<path>` | `tag.item.c.ingots`, `tag.worldgen.biome.c.is_hot` |
+
+- `<kind>` of an ID is the last part of its registry name (`biome` for `worldgen/biome`); the whole name with `/`
+  written as `.` (`worldgen.biome`) works too. For a tag it is the whole name (`item`, `block`, `worldgen.biome`).
+  A kind added by a mod is preceded by that mod's namespace in a tag key, and may be in an ID key.
+- A `/` inside a path can be written as `.` or kept as `/` — `structure.minecraft.village.plains` and
+  `structure.minecraft.village/plains` both work.
+- A tag in the `forge` namespace also takes the translation of the same tag in `c`, and the older
+  `tag.<namespace>.<path>` form (without the kind) is accepted as well.
+
 ### "Auto-detected" rows
 
 If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI
@@ -129,23 +154,26 @@ for a zombie:
 ```
 Spawns:
   Dimension: minecraft:overworld
-    - minecraft:deep_dark
-    - minecraft:desert
-    - minecraft:mushroom_fields
-      Category: monster
+    - Deep Dark
+    - Desert
+    - Mushroom Fields
+      Category: Monster
       Weight: 95
       Group size: 4
-    + minecraft:desert
-      Category: monster
+    + Desert
+      Category: Monster
       Weight: 19
       Group size: 4
 ```
+
+Dimensions, biomes and structures are shown by name when a translation exists for them, otherwise by their ID — see
+[IDs and tags](#ids-and-tags).
 
 It reads: in every Overworld biome **except** the deep dark, the desert and the mushroom fields, zombies spawn with
 weight 95; in the desert they spawn too, but only with weight 19 (husks take most of their place there); in the
 deep dark and the mushroom fields they do not spawn at all.
 
-Each spawn states its **Category** (`monster`, `creature`, `water_creature`, …), its **Weight** against the other mobs of
+Each spawn states its **Category** (Monster, Creature, Water Creature, …), its **Weight** against the other mobs of
 that category, the **Group size** it spawns in, and — where the biome sets one — its **Spawn cost** (charge and
 budget), which limits how densely the mob can spawn.
 

@@ -35,7 +35,7 @@ the newly generated file.
 | `disabledEntities` | list of IDs | empty | Entities that are skipped while gathering loot tables. Use it for entities that crash or misbehave when ALI touches them. |
 | `tooltipColors` | object | see below | Colors of the tooltip text, values, errors, tree arrows, most likely values and enchantment levels. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
-| `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects; `false` shows raw IDs (`minecraft:diamond`). |
+| `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects, and of IDs and tags that have a translation (see [IDs and tags](Users-Interface#ids-and-tags)); `false` shows raw IDs (`minecraft:diamond`). |
 | `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. |
 | `defaultBlockLootConditions` | list of IDs | `minecraft:survives_explosion` | Loot **conditions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `defaultBlockLootFunctions` | list of IDs | `minecraft:explosion_decay` | Loot **functions** that still count as "default drop" for `hideDefaultBlockLoot`. |

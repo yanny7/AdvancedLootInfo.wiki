@@ -21,7 +21,7 @@ Below the biome's name, a row of **spawn eggs** shows the mobs that spawn natura
 that spawn only inside a structure generating there. Long lists continue on further rows. A mob with no spawn egg
 gets a placeholder slot instead, named after the mob.
 
-Hovering a slot lists each of the mob's spawns: its **Category** (`monster`, `creature`, `water_creature`, …), its
+Hovering a slot lists each of the mob's spawns: its **Category** (Monster, Creature, Water Creature, …), its
 **Weight** against the other mobs of that category, the **Group size** it spawns in and — where the biome sets one —
 its **Spawn cost** (charge and budget). A spawn under `Structure:` belongs to that structure rather than to the
 biome; structures in which the mob spawns the same way are listed one below another and share the spawn details
@@ -136,6 +136,16 @@ nothing ever goes missing.
 
 Values added by another mod use the same scheme, but the `<group>` part is derived from that mod's own class name
 unless the mod chose one itself.
+
+The spawn **Category** is translated through `aci.enum.mob_category.<category>`, shared with Advanced Loot Info.
+
+### IDs and tags
+
+With `showInGameNames` on, IDs such as biomes, dimensions and structures, and tags, are shown under their
+translated names when a translation exists. The translation keys are the same as in Advanced Loot Info, see
+[its Interface page](Users-Interface#ids-and-tags). The dimension and biome titles of the recipe pages use the same
+keys and are translated regardless of `showInGameNames`; without a translation a dimension shows a name derived from its
+ID and a biome its ID.
 
 ### "Auto-detected" rows
 

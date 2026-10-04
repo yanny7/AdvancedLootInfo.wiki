@@ -32,7 +32,7 @@ the newly generated file.
 | `configVersion` | int | current version | Format marker, see above. Do not hand-edit. |
 | `tooltipColors` | object | see below | Colors of the tooltip text, values, errors, tree arrows, most likely values and enchantment levels. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scan: time per dimension and biome, cache hits, how many distinct surface rules were involved, and which dimension cost the most. Debug aid. |
-| `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features; `false` shows raw IDs (`minecraft:coal_ore`). |
+| `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features, and of IDs and tags that have a translation (see [IDs and tags](Users-Interface#ids-and-tags)); `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value — attempts per chunk, height. See [Interface](Users-Worldgen-Info-Interface#numbers). |
 | `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
