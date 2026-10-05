@@ -29,6 +29,9 @@ under the last of them.
 
 Looking up the uses of a spawn egg lists every biome its mob spawns in.
 
+Mob spawns can be hidden in the [configuration](Users-Worldgen-Info-Configuration) with `spawnInfo` — for
+chosen mobs or for all of them.
+
 ## Base terrain
 
 The first node of every biome. It lists the blocks the dimension's surface rules place for that biome, plus the

@@ -178,7 +178,8 @@ that category, the **Group size** it spawns in, and — where the biome sets one
 budget), which limits how densely the mob can spawn.
 
 Mobs that spawn but drop nothing have no loot entry, so they are not listed unless `showEntitiesWithoutLoot` is on
-in the [configuration](Users-Loot-Info-Configuration).
+in the [configuration](Users-Loot-Info-Configuration). Spawn info can be hidden there too, with `spawnInfo` — for
+chosen mobs or for all of them.
 
 ## Trades
 

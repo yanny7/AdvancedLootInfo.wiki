@@ -54,10 +54,11 @@ The **Loaders** column names the loaders that support is built for; it says `all
 on only some of them.
 
 <details>
-<summary><b>Minecraft 1.20.1</b> — 44 mods</summary>
+<summary><b>Minecraft 1.20.1</b> — 47 mods</summary>
 
 | Mod | Loaders |
 |---|---|
+| Ad Astra | all |
 | Advanced Peripherals | Forge |
 | Apotheosis | Forge |
 | Applied Cooking | Forge |
@@ -86,6 +87,7 @@ on only some of them.
 | Occultism | Forge |
 | Placebo | Forge |
 | Porting Lib | Fabric |
+| Rats | Forge |
 | Refined Storage | Forge |
 | Relics | Forge |
 | Repurposed Structures | all |
@@ -100,6 +102,7 @@ on only some of them.
 | The Bumblezone | all |
 | The Farlanders | Forge |
 | The Twilight Forest | Forge |
+| The Undergarden | Forge |
 | VillagerTradingPlus | all |
 | XyCraft Machines | Forge |
 

@@ -35,11 +35,12 @@ the newly generated file.
 | `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features, and of IDs and tags that have a translation (see [IDs and tags](Users-Interface#ids-and-tags)); `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value — attempts per chunk, height. See [Interface](Users-Worldgen-Info-Interface#numbers). |
+| `spawnInfo` | object | see below | Which mobs the biomes list as spawning in them. See below and [Interface](Users-Worldgen-Info-Interface#mob-spawns). |
 | `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
 | `dimensionIcons` | map of ID → item ID | empty | The icon of each dimension's category in the recipe viewer. See below. |
 
 There is no equivalent of Advanced Loot Info's category system: worldgen registries are enumerated exhaustively,
-so there is nothing to declare. The only thing you can hide is a whole dimension, with `dimensions`.
+so there is nothing to declare. Besides mob spawns, the only thing you can hide is a whole dimension, with `dimensions`.
 
 ### Example
 
@@ -101,6 +102,25 @@ Setting the option to `true` shows them everywhere the code can reach them — e
 price of blocks that are wrong for some configurations. Hidden blocks are also **not searchable**: a block that is
 not shown does not make its feature turn up when you look that block up.
 
+### `spawnInfo` — which mobs biomes list
+
+| Key | Default | Meaning |
+|---|---|---|
+| `entities` | empty | Mobs left out of the biome spawn lists — or, with `whitelist`, the only mobs listed. |
+| `whitelist` | `false` | Turns `entities` from a blacklist into a whitelist. |
+
+To turn the spawn lists off for every biome, use a whitelist with no entries:
+
+```json
+{
+  "configVersion": 1,
+  "spawnInfo": {
+    "entities": [],
+    "whitelist": true
+  }
+}
+```
+
 ### `dimensions` — hiding dimensions
 
 Every dimension of the world is a category of its own. `dimensions` is a single list that decides which of them
@@ -158,7 +178,7 @@ setting: it changes only how the categories look on your own screen.
 ### Which side reads which option
 
 The worldgen scan runs on the server, so when you play on a dedicated server, that server's file decides what data
-exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks` and `dimensions`. Your own
+exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks`, `spawnInfo` and `dimensions`. Your own
 file still controls how the received data is presented — `tooltipColors`, `showCharts`, `dimensionIcons`, and `dimensions` once more: a dimension
 your own list hides is not shown, even though the server sent it. You can only narrow what the server sends, never
 bring back what the server hides. In single player both roles are served by the same file.

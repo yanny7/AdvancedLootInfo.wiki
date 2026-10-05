@@ -42,6 +42,7 @@ the newly generated file.
 | `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
 | `showUnboundedGlobalLootModifiers` | boolean | `false` | Shows global loot modifiers that no page selects — the ones deciding at runtime what they apply to. See [Global Loot Modifiers](Users-Loot-Info-Global-Loot-Modifiers). |
 | `showEntitiesWithoutLoot` | boolean | `false` | Also lists mobs that spawn naturally but drop nothing, so where they spawn can be looked up. See [Interface](Users-Interface#mob-spawns). |
+| `spawnInfo` | object | see below | Which mobs show where they spawn naturally. See below and [Interface](Users-Interface#mob-spawns). |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value. See [Interface](Users-Interface#numbers). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
@@ -81,10 +82,33 @@ table), it shows up again.
 Loot pools that contain no drops at all do not count against this. Some mods add such empty pools to every block
 table; since they can never produce an item, they are ignored when deciding whether a block only drops itself.
 
+### `spawnInfo` — which mobs show their spawns
+
+| Key | Default | Meaning |
+|---|---|---|
+| `entities` | empty | Mobs whose spawn info is hidden — or, with `whitelist`, the only mobs whose spawn info is shown. |
+| `whitelist` | `false` | Turns `entities` from a blacklist into a whitelist. |
+
+Useful when another mod changes or disables natural spawning, so the vanilla spawn rules ALI shows would be wrong.
+To turn spawn info off for every mob, use a whitelist with no entries:
+
+```json
+{
+  "configVersion": 2,
+  "spawnInfo": {
+    "entities": [],
+    "whitelist": true
+  }
+}
+```
+
+To show it only for a few mobs, list them in that whitelist instead. A mob that drops nothing is listed by
+`showEntitiesWithoutLoot` only for its spawn info, so when that spawn info is hidden, the mob is not listed either.
+
 ### Which side reads which option
 
 The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
-exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, and which
+exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, `spawnInfo`, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
 is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, `tooltipColors`
 and `showCharts`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
