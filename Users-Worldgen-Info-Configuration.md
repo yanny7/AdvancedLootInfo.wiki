@@ -54,6 +54,12 @@ so there is nothing to declare. Besides mob spawns, the only thing you can hide 
 
 Every field is optional — anything you leave out falls back to its default.
 
+A value that cannot be read — a wrong type, a malformed ID — is ignored, and the log says so: an option falls back to
+its default, and an invalid entry is left out of its list.
+
+> On Minecraft 1.20.1 a value of the wrong type makes the whole file fall back to its defaults, and the log names the
+> error.
+
 ### `tooltipColors` — tooltip colors
 
 Tooltip lines are drawn in these colors, all of which can be changed:

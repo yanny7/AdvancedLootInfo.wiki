@@ -65,6 +65,14 @@ the newly generated file.
 Every field is optional — anything you leave out falls back to its default, so a small file like the one above is
 valid. Note that omitting the category lists means "use the built-in defaults", **not** "no categories".
 
+A value that cannot be read — a wrong type, a malformed ID, a block, entity or item that no installed mod adds, an
+invalid regular expression — is ignored, and the log says so: an option falls back to its default, an invalid entry is
+left out of its list, and a category that cannot be read at all (for example one whose `icon` does not exist) is left
+out of its category list on its own.
+
+> On Minecraft 1.20.1 only unknown block and entity IDs in a category are left out like that; most other values that
+> cannot be read make the whole file fall back to its defaults, and the log names the error.
+
 ### Example: stop hiding self-dropping blocks
 
 ```json
