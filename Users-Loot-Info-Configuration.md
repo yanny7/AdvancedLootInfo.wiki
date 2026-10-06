@@ -36,7 +36,7 @@ the newly generated file.
 | `tooltipColors` | object | see below | Colors of the tooltip text, values, errors, tree arrows, most likely values and enchantment levels. |
 | `logMoreStatistics` | boolean | `false` | Logs extra statistics about the scanned loot tables. Debug aid. |
 | `showInGameNames` | boolean | `true` | `true` shows translated names of items/blocks/effects, and of IDs and tags that have a translation (see [IDs and tags](Users-Interface#ids-and-tags)); `false` shows raw IDs (`minecraft:diamond`). |
-| `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. |
+| `hideDefaultBlockLoot` | boolean | `true` | Hides blocks whose loot table only drops the block itself, unless a global loot modifier or a fake loot table adds something to it. Auto-detected global loot modifiers do not count. |
 | `defaultBlockLootConditions` | list of IDs | `minecraft:survives_explosion` | Loot **conditions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `defaultBlockLootFunctions` | list of IDs | `minecraft:explosion_decay` | Loot **functions** that still count as "default drop" for `hideDefaultBlockLoot`. |
 | `ignoredPredicateConditions` | list of IDs | `minecraft:random_chance`, `minecraft:random_chance_with_enchanted_bonus`, `minecraft:table_bonus`, `minecraft:survives_explosion` | Conditions that do **not** count as "this drop is conditional", so they leave the item's slot uncolored. |
@@ -85,7 +85,8 @@ out of its category list on its own.
 With `hideDefaultBlockLoot` enabled (the default), a block like Cobblestone — which simply drops itself, guarded by
 `survives_explosion` and `explosion_decay` — gets no loot entry in the viewer, because it carries no information.
 As soon as anything else touches its table (an extra drop, another condition, a global loot modifier, a fake loot
-table), it shows up again.
+table), it shows up again. An auto-detected global loot modifier (one ALI shows only as its raw data) does not
+count here, since it cannot tell whether that modifier really changes the block's drops.
 
 Loot pools that contain no drops at all do not count against this. Some mods add such empty pools to every block
 table; since they can never produce an item, they are ignored when deciding whether a block only drops itself.

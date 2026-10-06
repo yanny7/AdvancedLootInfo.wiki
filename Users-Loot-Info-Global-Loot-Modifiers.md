@@ -24,7 +24,8 @@ cannot be settled in advance, such as a random chance, the tool used or the weat
 
 A modifier is shown on the pages its conditions select, but only where it can actually do something — a modifier
 that replaces Iron Ore is not listed on a table that never produces Iron Ore. A page that produces no items at all
-keeps the modifier, since there is nothing to rule it out.
+keeps the modifier, since there is nothing to rule it out. An auto-detected modifier alone does not bring back a
+block that only drops itself (`hideDefaultBlockLoot`).
 
 Some modifiers are selected by no page at all: they apply everywhere and decide at runtime, by looking at the
 dropped item. Those are hidden by default, because a single one of them would otherwise appear on hundreds of
