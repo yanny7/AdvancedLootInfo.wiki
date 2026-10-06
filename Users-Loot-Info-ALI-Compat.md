@@ -109,10 +109,11 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.1</b> — 41 mods</summary>
+<summary><b>Minecraft 1.21.1</b> — 43 mods</summary>
 
 | Mod | Loaders |
 |---|---|
+| Ad Astra | Fabric, NeoForge |
 | Advanced Peripherals | NeoForge |
 | Apotheosis | NeoForge |
 | Applied Cooking | NeoForge |
@@ -152,6 +153,7 @@ on only some of them.
 | The Aether | Fabric, NeoForge |
 | The Bumblezone | Fabric, NeoForge |
 | The Twilight Forest | Fabric, NeoForge |
+| The Undergarden | NeoForge |
 | VillagerTradingPlus | Fabric, NeoForge |
 | XyCraft Machines | NeoForge |
 
@@ -174,7 +176,7 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 26.1.2</b> — 21 mods</summary>
+<summary><b>Minecraft 26.1.2</b> — 22 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -198,6 +200,7 @@ on only some of them.
 | Sophisticated Storage | NeoForge |
 | Spell Engine | all |
 | The Farlanders | NeoForge |
+| The Undergarden | NeoForge |
 | XyCraft Machines | NeoForge |
 
 </details>

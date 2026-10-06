@@ -436,7 +436,7 @@ its offers are never scanned. Each level is a `TradeLevel`:
 registry.registerTrades(
         Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
         MyEntities.MY_TRADER.get(),                              // the trader's entity type, or null
-        () -> {                                                  // Int2ObjectMap<TradeLevel>, per level
+        (utils) -> {                                             // Int2ObjectMap<TradeLevel>, per level
             Int2ObjectMap<TradeLevel> levels = new Int2ObjectOpenHashMap<>();
 
             levels.put(1, new TradeLevel.OfSet(ResourceKey.create(Registries.TRADE_SET,
@@ -468,8 +468,10 @@ registry.registerTrades(
   the trader's name, lists the trades under that spawn egg, and the name's tooltip shows the entity's ID. It is
   `null` for a trader that is no entity — the entry then has neither. Several traders may share one entity type;
   every villager profession is registered with `EntityType.VILLAGER`.
-- The **supplier** is called during the scan, not at registration time, so it may read data that is filled later
-  during startup.
+- The **levels** are built during the scan, not at registration time, so they may use data that is filled later
+  during startup. From 26.1.2 on that is a function taking `IServerUtils`: a trader whose trades live in a datapack
+  registry of your own reads it through `utils.lookupProvider()`, and `utils.convertIntNumber` turns its
+  `NumberProvider`s into the `NumberExpr` a `TradeLevelInfo` needs. Up to 1.21.11 it is a supplier taking nothing.
 - **How many offers a level contributes** is shown in the level badge's tooltip, and so is a chance below `1`, for
   a level the trader offers only sometimes. Where both come from depends on the kind of level, below.
 
