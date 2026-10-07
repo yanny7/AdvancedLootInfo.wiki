@@ -86,8 +86,8 @@ The config file is read while the mod starts. Restart the game or the server. Da
 
 ## My config file was reset
 
-That happens when the config format version changes with a mod update. The old file is kept next to it as
-`ali_common.json.bak`; re-apply your changes onto the newly generated file. See
+That happens when the config format version changes with a mod update. The old file is kept next to it as a timestamped
+backup such as `ali_common.json.2026-10-06_14-30-05.bak`; re-apply your changes onto the newly generated file. See
 [Configuration](Users-Loot-Info-Configuration).
 
 ## Reporting a bug

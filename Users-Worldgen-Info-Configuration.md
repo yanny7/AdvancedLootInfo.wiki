@@ -20,10 +20,13 @@ type: <https://github.com/yanny7/AdvancedLootInfo/blob/master/awi_config.schema.
 
 ## Config version and migration
 
-`configVersion` marks the format the file was written in (current: **1**). When AWI finds an older value, it
-renames the file to `awi_common.json.bak` and writes a fresh default file — so **your edits are not migrated**,
-they are preserved only in the backup. After a mod update that bumps the version, re-apply your changes on top of
-the newly generated file.
+`configVersion` marks the format the file was written in (current: **1**). When AWI finds an older value, it renames the
+file to a backup named after the time it was made, such as `awi_common.json.2026-10-06_14-30-05.bak`, and writes a fresh
+default file — so **your edits are not migrated**, they are preserved only in the backup. Earlier backups are never
+overwritten. After a mod update that bumps the version, re-apply your changes on top of the newly generated file.
+
+When the version is current, every option missing from the file is added to it with its default value on start, so
+options introduced by an update show up in your file. Your values, and keys AWI does not know, are left as they are.
 
 ## Options
 
@@ -52,7 +55,7 @@ so there is nothing to declare. Besides mob spawns, the only thing you can hide 
 }
 ```
 
-Every field is optional — anything you leave out falls back to its default.
+Every field is optional — anything you leave out falls back to its default, and AWI then writes it into the file.
 
 A value that cannot be read — a wrong type, a malformed ID — is ignored, and the log says so: an option falls back to
 its default, and an invalid entry is left out of its list.

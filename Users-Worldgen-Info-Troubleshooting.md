@@ -71,8 +71,8 @@ tags shown in the tree do follow `/reload`.
 
 ## My config file was reset
 
-That happens when the config format version changes with a mod update. The old file is kept next to it as
-`awi_common.json.bak`; re-apply your changes onto the newly generated file. See
+That happens when the config format version changes with a mod update. The old file is kept next to it as a timestamped
+backup such as `awi_common.json.2026-10-06_14-30-05.bak`; re-apply your changes onto the newly generated file. See
 [Configuration](Users-Worldgen-Info-Configuration).
 
 ## Reporting a bug

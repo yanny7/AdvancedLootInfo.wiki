@@ -18,10 +18,14 @@ type: <https://github.com/yanny7/AdvancedLootInfo/blob/master/ali_config.schema.
 
 ## Config version and migration
 
-`configVersion` marks the format the file was written in (current: **2**). When ALI finds an older value, it
-renames the file to `ali_common.json.bak` and writes a fresh default file — so **your edits are not migrated**,
-they are preserved only in the backup. After a mod update that bumps the version, re-apply your changes on top of
-the newly generated file.
+`configVersion` marks the format the file was written in (current: **2**). When ALI finds an older value, it renames the
+file to a backup named after the time it was made, such as `ali_common.json.2026-10-06_14-30-05.bak`, and writes a fresh
+default file — so **your edits are not migrated**, they are preserved only in the backup. Earlier backups are never
+overwritten. After a mod update that bumps the version, re-apply your changes on top of the newly generated file.
+
+When the version is current, every option missing from the file is added to it with its default value on start, so
+options introduced by an update show up in your file. Your values, and keys ALI does not know, are left as they are;
+entries are never added to lists, so a category you removed stays removed.
 
 ## Options
 
@@ -63,7 +67,8 @@ the newly generated file.
 ```
 
 Every field is optional — anything you leave out falls back to its default, so a small file like the one above is
-valid. Note that omitting the category lists means "use the built-in defaults", **not** "no categories".
+valid, and ALI then writes the omitted options into it with their defaults. Note that omitting the category lists
+means "use the built-in defaults", **not** "no categories".
 
 A value that cannot be read — a wrong type, a malformed ID, a block, entity or item that no installed mod adds, an
 invalid regular expression — is ignored, and the log says so: an option falls back to its default, an invalid entry is
