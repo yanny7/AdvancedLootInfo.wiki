@@ -54,7 +54,7 @@ The **Loaders** column names the loaders that support is built for; it says `all
 on only some of them.
 
 <details>
-<summary><b>Minecraft 1.20.1</b> — 47 mods</summary>
+<summary><b>Minecraft 1.20.1</b> — 48 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -103,13 +103,14 @@ on only some of them.
 | The Farlanders | Forge |
 | The Twilight Forest | Forge |
 | The Undergarden | Forge |
+| VillagerConfig | Fabric |
 | VillagerTradingPlus | all |
 | XyCraft Machines | Forge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.1</b> — 43 mods</summary>
+<summary><b>Minecraft 1.21.1</b> — 44 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -154,13 +155,14 @@ on only some of them.
 | The Bumblezone | Fabric, NeoForge |
 | The Twilight Forest | Fabric, NeoForge |
 | The Undergarden | NeoForge |
+| VillagerConfig | Fabric, NeoForge |
 | VillagerTradingPlus | Fabric, NeoForge |
 | XyCraft Machines | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 1.21.11</b> — 8 mods</summary>
+<summary><b>Minecraft 1.21.11</b> — 9 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -172,11 +174,12 @@ on only some of them.
 | Repurposed Structures | all |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
+| VillagerConfig | all |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.1.2</b> — 22 mods</summary>
+<summary><b>Minecraft 26.1.2</b> — 23 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -201,12 +204,13 @@ on only some of them.
 | Spell Engine | all |
 | The Farlanders | NeoForge |
 | The Undergarden | NeoForge |
+| VillagerConfig | all |
 | XyCraft Machines | NeoForge |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.2</b> — 8 mods</summary>
+<summary><b>Minecraft 26.2</b> — 9 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -218,11 +222,12 @@ on only some of them.
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
 | Spell Engine | all |
+| VillagerConfig | all |
 
 </details>
 
 <details>
-<summary><b>Minecraft 26.3</b> — 6 mods</summary>
+<summary><b>Minecraft 26.3</b> — 7 mods</summary>
 
 | Mod | Loaders |
 |---|---|
@@ -232,6 +237,7 @@ on only some of them.
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
 | Spell Engine | all |
+| VillagerConfig | all |
 
 </details>
 

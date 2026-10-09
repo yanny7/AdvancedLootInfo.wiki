@@ -9,6 +9,7 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 ## Reading the tree
 
 - **Item slot** — one concrete result. Hovering it shows the full tooltip for that entry.
+- **Empty slot** — a chance that the entry drops nothing, such as an empty entry or an item entry for air.
 - **Chance** — entries are ordered by descending chance, so the most likely drops come first.
 - **Count** — a single number or a range. A range appears when the loot table rolls a number provider (uniform,
   binomial, …), or when a conditional count modifier can widen it. How a count or chance is read in the tooltip is
@@ -199,6 +200,9 @@ The top of each trader's entry shows:
   `supplementaries:red_merchant`.
 - the **job site** blocks of a villager profession on the next row, and below them the items the villager
   **accepts** — the ones it picks up from the ground. Long lists continue on further rows.
+
+A trade slot whose item the trader picks at random cycles through every item it can be, showing the count and tooltip
+of the one currently displayed. Looking up any of those items finds the trade.
 
 Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group. From
 26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of

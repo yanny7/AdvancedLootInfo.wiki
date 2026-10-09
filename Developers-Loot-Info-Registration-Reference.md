@@ -427,6 +427,37 @@ That is all that is needed to make the trade findable from either side: `ItemsTo
 of your own has to implement `ITradeNode` for that to work — see
 [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets#nodes-that-stand-for-items).
 
+A slot may also be any node instead of one item — for a cost or result your mod describes as a loot pool entry,
+possibly several items with weights, conditions and functions:
+
+```java
+new ItemsToItemsNode(
+        TradeUtils.getSlotNode(utils, costEntry),      // a LootPoolEntryContainer, rolled like a pool of that one entry
+        TradeUtils.getEmptySlotNode(),                 // no second cost
+        TradeUtils.getSlotNode(utils, resultEntry),
+        tooltip);                                      // the trade's own tooltip: max uses, XP, conditions, …
+```
+
+Every item the slot's node can produce becomes one option of the slot: the recipe viewer cycles through them, showing
+the chance, count and functions of the one currently displayed, and the trade is found from any of them.
+
+A slot whose item your trade picks at random from a known set is built the same way, from the set itself:
+
+```java
+new ItemsToItemsNode(
+        utils,
+        TradeUtils.getItemSlotNode(List.of(new ItemStack(Items.EMERALD)), NumberExpr.uniformInt(2, 4), TooltipNode.empty()),
+        TradeUtils.getEmptySlotNode(),
+        TradeUtils.getItemSlotNode(saplings, NumberExpr.constant(1), TooltipNode.empty()),   // one option per stack
+        maxUses, villagerXp, priceMultiplier, condition);                                  // the usual trade tooltip
+```
+
+`TradeUtils.getSlotNode(List<IDataNode>)` joins options built separately, for alternatives that differ in count. All
+slots cycle on one clock, so two slots whose items vary together (a log and its stripped log) stay matched when both
+list their options in the same order and number.
+
+> From 26.1.2 on only the first form exists, the one taking the trade's own tooltip.
+
 ### `registerTrades`
 
 A trader of your own — a custom entity, or a second kind of wandering merchant — has to be registered, otherwise
@@ -490,13 +521,37 @@ A level is one of two kinds:
 Both kinds may be mixed in one trader, which is how a trader that adds some vanilla trade sets alongside its own
 offers is described.
 
-> Up to 1.21.11 there are no level kinds: the `TradeLevelInfo` the last argument returns supplies the offers picked
-> and the chance of every level — vanilla villagers use `2` for every level, the wandering trader `5` for its first
-> pool and `1` for its second.
+> Up to 1.21.11 `registerTrades` takes no level kinds: the `TradeLevelInfo` the last argument returns supplies the
+> offers picked and the chance of every level — vanilla villagers use `2` for every level, the wandering trader `5`
+> for its first pool and `1` for its second. On 1.20.1–1.21.11 levels returned by
+> [`registerTradeOverride`](#registertradeoverride) are `TradeLevel`s, of the kinds `TradeLevel.OfListings` (an
+> `ItemListing[]` and its `TradeLevelInfo`) and `TradeLevel.OfTrades` as above.
+
+A level may pick its offers from several groups independently, each its own number — a trade group is a
+`TradeGroupNode(NumberExpr offers, List<IDataNode> trades)` returned among the trades of a `TradeLevel.OfTrades`. The
+level badge then counts the trades inside the groups, so pass the sum of the groups' `selectionCount`s as the level's
+offers picked.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a
 villager profession does.
+
+### `registerTradeOverride`
+
+For a mod that replaces the trades of a trader that is already registered — its own data instead of the vanilla
+trades of a profession, for example:
+
+```java
+registry.registerTradeOverride((utils, traderId) -> {
+    MyTradeTable table = MyTradeTables.get(traderId);   // null when your mod leaves this trader alone
+
+    return table == null ? null : MyTrades.getLevels(utils, table);   // Int2ObjectMap<TradeLevel>, per level
+});
+```
+
+It is called for every registered trader during the scan, after your mod's data is loaded. Overrides are asked in
+the order they were registered and the first one that does not return `null` replaces the trader's levels; a trader
+no override answers for keeps the levels it was registered with. The trader keeps its ID and entity type.
 
 ## Loot modifiers
 

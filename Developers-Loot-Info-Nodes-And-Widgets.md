@@ -119,6 +119,11 @@ For a node that contains other nodes (alternatives, groups, sequences, …), ext
 the child part of the encoding; you add your own payload in `encodeNode`, and read it back in the client
 constructor after calling `super`.
 
+The client sorts the children by descending chance. A node whose children are positional — the first child means
+something different from the second, like the cost and result slots of a trade — overrides `isOrdered()` to return
+`true`, and its children arrive in the order they were added. It is called from the decoding constructor, before
+any field of your own is set, so it returns a constant.
+
 ## Nodes that stand for items
 
 A recipe viewer needs flat item lists next to the rendered tree: the recipe's outputs, the two sides of a trade,
@@ -168,6 +173,11 @@ public void registerClient(IClientRegistry registry) {
 A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipLines`); for
 a widget that lays out children, extend `com.yanny.ali.api.ListWidget`, which draws the connecting branch lines
 for you. Geometry uses `RelativeRect`, which is positioned relative to its parent.
+
+An item slot is not drawn by the widget: it asks the recipe viewer for one with
+`utils.addSlotWidget(item, node, rect)`, and the viewer draws the item, its count and the node's tooltip.
+`utils.addSlotWidget(options, rect)` takes a list of item nodes instead: the slot cycles through them and shows the
+count and tooltip of the one currently displayed — how a trade slot with several possible items is shown.
 
 The same widget is used in EMI, JEI and REI — each viewer integration adapts `IWidget` to its own API, so you do
 not write anything viewer-specific.
