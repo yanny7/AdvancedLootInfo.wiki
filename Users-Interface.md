@@ -9,7 +9,11 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 ## Reading the tree
 
 - **Item slot** — one concrete result. Hovering it shows the full tooltip for that entry.
-- **Empty slot** — a chance that the entry drops nothing, such as an empty entry or an item entry for air.
+- **Empty slot** — a chance that the entry drops nothing, such as an empty entry, an item entry for air or a
+  reference to the empty loot table.
+- **Missing slot** — a loot table reference that cannot be opened: the referenced table does not exist, or it is
+  already being expanded higher up the same branch. Loot tables that reference each other in a loop are expanded
+  once; the reference that closes the loop is shown as `Recursive Reference` with the table's ID.
 - **Chance** — entries are ordered by descending chance, so the most likely drops come first.
 - **Count** — a single number or a range. A range appears when the loot table rolls a number provider (uniform,
   binomial, …), or when a conditional count modifier can widen it. How a count or chance is read in the tooltip is
