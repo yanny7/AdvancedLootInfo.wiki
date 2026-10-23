@@ -109,6 +109,10 @@ The first matching pattern wins, so again: specific first, `.*` last.
 Every trader goes through `tradeCategories`, the wandering trader (`minecraft:wandering_trader`) included, so it
 can be given a category of its own or hidden like any other.
 
+> 1.20.1–1.21.1: a trading mob whose trades ALI works out from its mod's code, because no mod adds support for it,
+> has the trader ID `<namespace>:entity/<path>` of its entity ID — `goblintraders:entity/goblin_trader` — so it never
+> takes the place of a villager profession with the same name.
+
 ```json
 {
   "gameplayCategories": [

@@ -5,8 +5,11 @@
 > [Plugin Lifecycle](Developers-Plugin-Lifecycle) and [Tooltips](Developers-Tooltips) — apply to both mods.
 
 If your mod adds loot entry types, loot conditions, loot functions, custom ingredients, number providers, villager
-trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their
-JSON under an *Auto-detected* heading; with a plugin they render like vanilla ones.
+trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their JSON
+under an *Auto-detected* heading; with a plugin they render like vanilla ones. On Minecraft 1.20.1 and 1.21.1 a
+villager trade without a plugin is first worked out from its bytecode (see
+[Plugin Lifecycle](Developers-Plugin-Lifecycle)), which covers prices and amounts but nothing the trade does with the
+trader or the world.
 
 ALI itself ships no compatibility shims for individual mods; the separate, optional
 [ALI Compat](Users-Loot-Info-ALI-Compat) add-on covers a fixed list of mods that ship none of their own. The
