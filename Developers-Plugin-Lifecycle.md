@@ -106,15 +106,16 @@ the game — but check the log, because nothing else will tell you.
 
 The same holds during the scan. A registered loot entry, tooltip or trade listing that throws is shown as if it were
 not registered — auto-detected, and a trade listing first tries `getOffer(null, null)` — and the log names the class
-once per scan (`showing it as unsupported`). The rest of the loot table or trader is still shown. On Minecraft 1.20.1
-and 1.21.1 a trade listing is worked out from its bytecode before that: values drawn from the `RandomSource` become
+once per scan (`showing it as unsupported`). The rest of the loot table or trader is still shown. On Minecraft
+1.20.1–1.21.11 a trade listing is worked out from its bytecode before that: values drawn from the `RandomSource` become
 ranges, a branch on the trader, the world or a random value becomes one trade per case with its condition, and only a
 listing that cannot be worked out reaches `getOffer(null, null)`.
 
 The other hooks give up only the part they produce, logged once per class and scan (`Failed to run`): an ingredient
 unwrapper or a page resolver that throws has no opinion, a loot modifier getter adds no modifiers, a trade override
-or the listings supplier of `registerTrades` leaves its trader without trades, a level-info function gives that
-level an unknown offer count, and a level of prebuilt trades whose function throws is left out.
+or the levels of `registerTrades` (up to 1.21.11 its listings supplier) leave the trader without trades, on
+1.20.1–1.21.11 a level-info function gives that level an unknown offer count, and a level of prebuilt trades whose
+function throws is left out.
 
 ## Useful log output
 

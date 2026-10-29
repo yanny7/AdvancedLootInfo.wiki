@@ -466,7 +466,7 @@ its offers are never scanned. Each level is a `TradeLevel`:
 ```java
 registry.registerTrades(
         Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
-        MyEntities.MY_TRADER.get(),                              // the trader's entity type, or null
+        MyEntities.MY_TRADER.get(),                              // the trader's entity type
         (utils) -> {                                             // Int2ObjectMap<TradeLevel>, per level
             Int2ObjectMap<TradeLevel> levels = new Int2ObjectOpenHashMap<>();
 
@@ -484,7 +484,7 @@ registry.registerTrades(
 > ```java
 > registry.registerTrades(
 >         Identifier.fromNamespaceAndPath("mymod", "my_trader"),   // the trader's ID
->         MyEntities.MY_TRADER.get(),                              // the trader's entity type, or null
+>         MyEntities.MY_TRADER.get(),                              // the trader's entity type
 >         () -> MyTrades.TRADES,                                   // Int2ObjectMap<VillagerTrades.ItemListing[]>, per level
 >         (level) -> new TradeLevelInfo(NumberExpr.constant(2)));  // offers picked from that level, and its chance
 > ```
@@ -494,13 +494,12 @@ registry.registerTrades(
 
 - The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
   displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
-  `entity.<namespace>.<path>`. On 1.20.1 and 1.21.1 a trader that is no profession and has no such translation is
-  named after its entity type.
+  `entity.<namespace>.<path>`. A trader that is no profession and has no such translation is named after its entity
+  type.
 - The **entity type** links the trader to its entity: the recipe viewer shows the entity's spawn egg in front of the
-  trader's name, lists the trades under that spawn egg, and the name's tooltip shows the entity's ID. It is `null`
-  for a trader that is no entity — the entry then has neither. Several traders may share one entity type; every
-  villager profession is registered with `EntityType.VILLAGER`. On 1.20.1 and 1.21.1 the entity type is required and
-  registering a trader with `null` fails.
+  trader's name, lists the trades under that spawn egg, and the name's tooltip shows the entity's ID. It is required
+  and must not be `null`; the registration itself does not check it. Several traders may share one entity type;
+  every villager profession is registered with `EntityType.VILLAGER`.
 - The **levels** are built during the scan, not at registration time, so they may use data that is filled later
   during startup. From 26.1.2 on that is a function taking `IServerUtils`: a trader whose trades live in a datapack
   registry of your own reads it through `utils.lookupProvider()`, and `utils.convertIntNumber` turns its
@@ -534,8 +533,8 @@ A level may pick its offers from several groups independently, each its own numb
 level badge then counts the trades inside the groups, so pass the sum of the groups' `selectionCount`s as the level's
 offers picked.
 
-> 1.20.1–1.21.1: a trade the trader offers several times at once — the same random trade added in a loop — is
-> `TradeGroupNode.repeated(NumberExpr times, IDataNode trade)`; the level badge counts it `times` times.
+A trade the trader offers several times at once — the same random trade added in a loop — is
+`TradeGroupNode.repeated(NumberExpr times, IDataNode trade)`; the level badge counts it `times` times.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a

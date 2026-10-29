@@ -45,15 +45,15 @@ of the referencing table instead of being attributed to some entity.
 - If another mod injects it in a way ALI cannot see, that mod needs a
   [plugin](Developers-Getting-Started).
 
-## A trading mob has no trades page
+## A trading mob's trades are missing
 
 ALI shows the trades of villagers, the wandering trader and every trader that the mod itself or
-[ALI Compat](Users-Loot-Info-ALI-Compat) adds support for. Any other mob that trades has no page, except on Minecraft
-1.20.1 and 1.21.1, where every such mob gets one: ALI works its trades out from the mod's own code. What cannot be
-worked out is said on the page in red — *Unable to auto-detect some custom trades* in a level, or *Unable to
-auto-detect custom trades* for the whole mob — and the server log names those mobs at startup with
-`Computed only some trades of trading entity` or `Unregistered trading entity`. Check whether ALI Compat covers the
-mod for your Minecraft version; if it does not, the mod needs a [plugin](Developers-Getting-Started).
+[ALI Compat](Users-Loot-Info-ALI-Compat) adds support for. Any other mob that trades still gets a page: ALI works its
+trades out from the mod's own code. What cannot be worked out is said on the page in red — *Unable to auto-detect
+some custom trades* in a level, or *Unable to auto-detect custom trades* for the whole mob — and the server log names
+those mobs at startup with `Computed only some trades of trading entity` or `Unregistered trading entity`. Check
+whether ALI Compat covers the mod for your Minecraft version; if it does not, the mod needs a
+[plugin](Developers-Getting-Started).
 
 ## A tooltip shows unformatted data under "Auto-detected"
 
@@ -61,15 +61,15 @@ ALI does not recognise that condition or effect, so it shows its raw data instea
 broken — a readable description has to come from the mod that added it
 ([developer docs](Developers-Getting-Started)).
 
-On Minecraft 1.20.1 and 1.21.1 a trade from a mod nobody added support for is first worked out from the mod's own
-code, so its items and prices show — random ones as a range, and an item with random properties, such as a random
-enchantment or a map whose target depends on the world, marked *Random properties*. A trade that changes with the
-world or the trader — the dimension, the biome, the villager type, whether a structure was found — or by chance shows
-one trade per case, each with its condition in the tooltip; a case decided by chance shows as *Random chance*, and a
-condition ALI cannot name as *Unknown additional predicate* in red. When only some cases could be worked out, the
-trade shows those and says *Unable to auto-detect some variants of this trade* in red. When no case can be worked
-out, the trade shows one random offer it made, marked *Unable to auto-detect this trade, shows one random offer* in
-red, or its raw data when it makes none without a trader.
+A trade from a mod nobody added support for — from 26.1.2 on, one a trading mob builds in its own code — is first worked
+out from the mod's own code, so its items and prices show — random ones as a range, and an item with random properties,
+such as a random enchantment or a map whose target depends on the world, marked *Random properties*. A trade that
+changes with the world or the trader — the dimension, the biome, the villager type, whether a structure was found — or
+by chance shows one trade per case, each with its condition in the tooltip; a case decided by chance shows as *Random
+chance*, and a condition ALI cannot name as *Unknown additional predicate* in red. When only some cases could be worked
+out, the trade shows those and says *Unable to auto-detect some variants of this trade* in red. When no case can be
+worked out, on 1.20.1–1.21.11 the trade shows one random offer it made, marked *Unable to auto-detect this trade, shows
+one random offer* in red, or its raw data when it makes none without a trader.
 
 If the mod ships no such support, [ALI Compat](Users-Loot-Info-ALI-Compat) may already cover it — check whether
 the mod is on its list for your Minecraft version.
