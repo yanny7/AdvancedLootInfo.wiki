@@ -573,7 +573,8 @@ public class MyModAliPlugin implements IPlugin {
 
 - On Forge / NeoForge `@AliEntrypoint` is the whole discovery. On Fabric list the class under the `ali` entrypoint
   in `fabric.mod.json` — see [Making ALI find the plugin](Developers-Getting-Started#making-ali-find-the-plugin).
-- `registerCommon` runs on both sides: a key the client does not know is shown untranslated.
+- `registerCommon` runs on both sides, and both sides must register the same keys: a key registered on the server
+  but not on the client is shown as *Not implemented* instead of its text.
 - Every class is looked up **exactly**: a subclass of your condition or function needs a registration of its own.
 
 ## Step 4 — the tooltips and the numbers

@@ -134,7 +134,7 @@ A leaf holding one item (or one tag) implements `com.yanny.ali.api.IItemNode`:
 
 | Member | Purpose |
 |---|---|
-| `Either<ItemStack, TagKey<? extends ItemLike>> getItem()` | what the slot stands for: one stack, or the tag it picks from |
+| `Either<ItemStack, TagKey<? extends ItemLike>> getItem()` | what the slot stands for: one stack, or the tag it picks from — an item tag, or a block tag standing for its blocks' items |
 | `List<ItemStack> getItems()` | the stacks it resolves to — a tag's members, expanded against the client's registry |
 | `void retainItems(Predicate<ItemStack> isVisible)` (default: nothing) | drop the members the viewer hides |
 | `List<LootItemCondition> getConditions()` | the conditions of the entry |
