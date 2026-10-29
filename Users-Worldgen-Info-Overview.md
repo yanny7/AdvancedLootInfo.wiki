@@ -16,7 +16,7 @@ both are built on the same library, **Advanced Core Info (ACI)**, and one copy o
 | **Placed features** per generation step | ore veins, trees, vegetation, lakes, springs, geodes, … with the blocks they place |
 
 There is little to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
-config file is small; the only thing it can leave out is whole dimensions — see
+config file is small; the only things it can leave out are whole dimensions and mobs from the spawn lists — see
 [Configuration](Users-Worldgen-Info-Configuration).
 
 ## When the data is collected
