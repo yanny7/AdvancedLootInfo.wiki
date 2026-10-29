@@ -76,7 +76,8 @@ left out of its list, and a category that cannot be read at all (for example one
 out of its category list on its own.
 
 > On Minecraft 1.20.1 only unknown block and entity IDs in a category are left out like that; most other values that
-> cannot be read make the whole file fall back to its defaults, and the log names the error.
+> cannot be read make ALI rename the whole file to a backup and write a fresh default file, as for an older
+> `configVersion` (see [Config version and migration](#config-version-and-migration)), and the log names the error.
 
 ### Example: stop hiding self-dropping blocks
 
