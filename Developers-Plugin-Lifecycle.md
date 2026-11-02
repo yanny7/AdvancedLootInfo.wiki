@@ -22,8 +22,11 @@ client and server:
 - `registry.registerTranslationKey(String key)` — declares a tooltip translation key. Keys registered here are
   sent over the network as a compact index instead of the full string.
 - `registry.registerEntityVariants(EntityType<T>, Function<Level, List<Entity>>)` — supplies the entity instances
-  used to *render* a variant (as vanilla sheep are rendered per color). Attributing a variant's loot table to its
-  entity type does not need this; an unregistered variant simply falls back to any instance of its type.
+  used to *render* a variant, matched to a loot table by the table each instance reports. Attributing a variant's
+  loot table to its entity type does not need this, and rendering rarely does: ALI reads from the entity's code which
+  synced entity data its loot table depends on and builds those variants itself (that is how vanilla sheep are
+  rendered per color). Register instances only for a variant whose table depends on something else; a variant
+  nothing provides falls back to any instance of its type.
 - `NumberFunctions.register(NumberFunction)` — a static call, not a registry method, but it belongs here: the
   client evaluates number expressions too, so a [number function](Developers-Tooltips#number-functions) of your own
   has to be known on both sides.
@@ -124,6 +127,7 @@ At startup and after data collection, ALI logs:
 - **registration info** — how many types of each category are registered against the corresponding vanilla
   registry (`registered/total`), so you can see what is still uncovered;
 - **runtime info** — every class that was looked up and had no registration, i.e. everything that ended up as
-  *Auto-detected*.
+  *Auto-detected*. Only the classes that could not be shown in full are warned about; the ones shown completely
+  auto-detected are listed with `logMoreStatistics` on.
 
 That second list is the quickest way to find out what your own mod still needs to register.

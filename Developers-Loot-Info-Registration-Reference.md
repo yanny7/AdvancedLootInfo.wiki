@@ -397,6 +397,50 @@ registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::get
 > 1.21.1–26.1.2: `registerEntitySubPredicateTooltip` is keyed differently too, by the sub-predicate's `MapCodec`:
 > `registry.registerEntitySubPredicateTooltip(MySubPredicate.CODEC, MyTooltips::getMySubPredicateTooltip);`
 
+## Entities
+
+### `registerEntityLootTable`
+
+ALI finds the entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path below it. For any
+other ID it reads the bytecode of your entities: a table `getDefaultLootTable` returns, or one your entity's code passes
+to `getLootTable` as a constant or computes from the entity, needs no declaration. What that misses, such as a table
+whose ID comes from data, is only found by creating every entity of your mod and asking each one, which the server log
+reports as `Loot table <id> belongs to no entity by its id`. Declare those tables instead:
+
+> On 1.21.1 a table passed through the `Registries.LOOT_TABLE` registry, like
+> `LootContext.getResolver().get(Registries.LOOT_TABLE, ...)` or `lookupOrThrow(Registries.LOOT_TABLE).get(...)`, is
+> found too. From 1.21.11 on a mob has no `getDefaultLootTable`: the table your mob passes to `dropFromLootTable` in its
+> own `dropFromLootTable(ServerLevel, DamageSource, boolean)` takes its place, or the one `getLootTable` returns for an
+> entity that is not a `Mob`. Tables passed to `LootContext.getResolver().get(...)` and to vanilla's other drop helpers
+> (`dropFromShearingLootTable`, `dropFromGiftLootTable`, `dropFromEntityInteractLootTable`) are found the same way.
+
+```java
+registry.registerEntityLootTable(MyEntities.MY_BOSS.get(), Identifier.fromNamespaceAndPath("mymod", "entities/my_boss_phase_2"));
+```
+
+Call it once per table; an entity with several tables, or a table several entities drop, takes several calls. The
+table does not have to live under `entities/`. The mapping wins over what ALI would work out on its own, and a
+player's `entityLootTables` configuration wins over the mapping.
+
+### `registerLootTableReference`
+
+A table under `entities/` that no entity drops as its own — one a global loot modifier adds to another mob's drops,
+or one your code rolls on some event — sends ALI down the same slow path, finds nothing and shows the table as
+gameplay loot. Declare such a table as rolled by something else, and ALI treats it like a table another loot table
+references: it belongs to no entity and costs no lookup. A table that a global loot modifier instance rolls, or that
+code outside an entity passes to `getLootTable` as a constant (directly or through one helper method), is found
+without a declaration.
+
+> On 1.21.1 a table passed through the `Registries.LOOT_TABLE` registry the same way is found too; from 1.21.11 on
+> also one passed to `LootContext.getResolver().get(...)` or to vanilla's drop helpers.
+
+```java
+registry.registerLootTableReference(Identifier.fromNamespaceAndPath("mymod", "entities/extra_blaze_loot"));
+```
+
+Do not hand such a table to `registerEntityLootTable`: the entity's own global loot modifiers would apply to it, and
+the modifier that rolls it would add it to itself.
+
 ## Trades
 
 ### `registerItemListing`

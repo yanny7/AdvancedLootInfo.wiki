@@ -167,10 +167,13 @@ NumberFunctions.register(NumberFunction.builder(TRIANGLE).arity(2)
 ## The missing-entry fallback
 
 Anything not registered is not lost: it is serialized through its own codec and displayed as raw JSON under an
-*Auto-detected* heading. Two log outputs help you find those:
+*Auto-detected* heading, followed by an advanced-tooltip-only *Class* row with the full class name. Two log outputs
+help you find those:
 
 - registration counts per category (`registered/total`) at startup,
-- a list of every class that missed lookup, after the server-side data collection.
+- a list of every class that missed lookup, after the server-side data collection. It warns only about the classes
+  that could not be shown in full (`Missing … for <class>`); the ones shown completely auto-detected are listed only
+  with `logMoreStatistics` on (`No … for <class>, auto-detected`).
 
 ## Caching and the wire
 

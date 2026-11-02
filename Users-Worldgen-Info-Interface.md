@@ -160,6 +160,10 @@ recognise, AWI does not drop it: it shows the raw data of that thing under an **
 information is correct, just unformatted. A properly worded description has to come from the mod that added it
 ([developer docs](Developers-Worldgen-Info-Overview)).
 
+With advanced tooltips on (F3+H), a *Class* row under the heading gives the full class name of the thing, the name a
+bug report needs. A value AWI cannot show at all, marked *Not implemented*, is named by the short name of
+its class and carries the same row.
+
 Up to 26.2 a *feature configuration* AWI does not know shows as *Not implemented* instead of being
 auto-detected; its blocks are still collected and displayed either way. From 26.3 features are auto-detected like
 everything else.

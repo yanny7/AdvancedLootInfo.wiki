@@ -132,6 +132,10 @@ does not give up on it. It shows the raw data of that thing under an **Auto-dete
 correct, just unformatted. A properly worded description has to come from the mod that added it
 ([developer docs](Developers-Getting-Started)).
 
+The heading names the thing by its ID; something without an ID, such as a trade, is named by the short name of its
+class. With advanced tooltips on (F3+H) a *Class* row under the heading gives the full class name — the name a bug
+report needs. A value ALI cannot show at all, marked *Not implemented*, carries the same row.
+
 ## Item slot highlight
 
 Items that only drop under some condition get a **colored slot background**, so you can tell "always drops" from
@@ -139,10 +143,17 @@ Items that only drop under some condition get a **colored slot background**, so 
 surviving an explosion) do not color the slot, because nearly everything would be colored then. Which conditions
 are ignored can be changed — see `ignoredPredicateConditions` in the [configuration](Users-Loot-Info-Configuration).
 
+## Mob loot entries
+
+The top of a mob's loot entry shows its name, its spawn egg when it has one, and the mob itself. Hovering the name
+shows the mod the mob comes from and, with advanced tooltips on (F3+H), its entity ID, such as
+`twilightforest:death_tome` — the only way to tell for a mob without a spawn egg, like most bosses.
+
 ## Mob spawns
 
-A mob's loot entry carries a small icon in its top-right corner when the mob spawns naturally. Hovering it lists
-where, under `Spawns:`, one `Dimension:` per dimension it spawns in:
+A mob's loot entry carries a small icon in its top-right corner when the mob spawns naturally, or when the entry
+is one of [several loot entries of one mob](#several-loot-entries-of-one-mob). Hovering it lists where the mob
+spawns, under `Spawns:`, one `Dimension:` per dimension it spawns in:
 
 - a spawn that applies to **every** biome of the dimension is shown directly under the dimension, with no biome
   lines at all,
@@ -188,6 +199,21 @@ budget), which limits how densely the mob can spawn.
 Mobs that spawn but drop nothing have no loot entry, so they are not listed unless `showEntitiesWithoutLoot` is on
 in the [configuration](Users-Loot-Info-Configuration). Spawn info can be hidden there too, with `spawnInfo` — for
 chosen mobs or for all of them.
+
+## Several loot entries of one mob
+
+A mob can have more than one loot entry: each variant that drops its own loot (a sheep of every color), a table its
+code rolls on a special event (when it is hit, when a quest is done), or tables it drops at random instead of its own
+one. Hovering the icon in the top-right corner of such an entry starts with a line saying why it belongs to the mob,
+followed by `Loot Table:` and the table's ID, which often names the event (`twilightforest:entities/death_tome_hurt`):
+
+- *Dropped by this variant of the mob* — the entry shows the mob in that variant too,
+- *Rolled by the mob's own code on a special event*,
+- *Drops one of these loot tables at random*,
+- *Assigned to the mob by configuration* — `entityLootTables` in the [configuration](Users-Loot-Info-Configuration),
+- *Assigned to the mob by a mod* — a mod, ALI Compat included, declared it.
+
+The mob's ordinary loot, dropped when it is killed, has none of these lines. Where the mob spawns follows below them.
 
 ## Trades
 
