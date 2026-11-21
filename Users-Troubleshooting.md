@@ -31,14 +31,12 @@ Blocks that only drop themselves are hidden on purpose (`hideDefaultBlockLoot`).
 
 ## A mob's loot is missing or shown on the wrong mob
 
-ALI derives the owning entity from the loot table's ID and from the code of the mod's entities. A table that neither
-explains can end up unattributed or attributed to a different entity — declare it explicitly with `entityLootTables` in the
+ALI derives the owning entity from the loot table's ID. A table whose ID follows no convention can end up unattributed or attributed to a different entity — declare it explicitly with `entityLootTables` in the
 [configuration](Users-Loot-Info-Configuration). The server log points this out too, together with how much time the
 fallback resolution cost.
 
 A table that another loot table pulls in by reference is not treated as a mob's own table, so it is shown as part
-of the referencing table instead of being attributed to some entity. The same holds for a table that a global loot
-modifier, or mod code outside an entity, rolls.
+of the referencing table instead of being attributed to some entity. The same holds for a table that a mod, or ALI Compat on its behalf, declares as rolled by a global loot modifier or by its own code.
 
 ## A drop is missing entirely
 
@@ -46,17 +44,9 @@ modifier, or mod code outside an entity, rolls.
 - If another mod injects it in a way ALI cannot see, that mod needs a
   [plugin](Developers-Getting-Started).
 
-## A trading mob's trades are missing
+## A trading mob has no trades page
 
-ALI shows the trades of villagers, the wandering trader and every trader that the mod itself or
-[ALI Compat](Users-Loot-Info-ALI-Compat) adds support for. Any other mob that trades still gets a page: ALI works its
-trades out from the mod's own code. What cannot be worked out is said on the page in red — *Unable to auto-detect
-some custom trades* in a level, or *Unable to auto-detect custom trades* for the whole mob — and the server log names
-those mobs at startup with `Computed only some trades of trading entity` or `Unregistered trading entity`. A trade
-such a mob offers only sometimes shows how likely it is in its tooltip (*Chance: 25%*). Check
-whether ALI Compat covers the mod for your Minecraft version; if it does not, the mod needs a
-[plugin](Developers-Getting-Started). These mobs get no page at all while `codeAnalysis.traders` is `false`
-(see [Configuration](Users-Loot-Info-Configuration#codeanalysis--what-is-worked-out-from-mod-code)).
+ALI shows the trades of villagers, the wandering trader and every trader that the mod itself or [ALI Compat](Users-Loot-Info-ALI-Compat) adds support for. Any other mob that trades has no page; the server log names it at startup with `Unregistered trading entity`. Check whether ALI Compat covers the mod for your Minecraft version; if it does not, the mod needs a [plugin](Developers-Getting-Started).
 
 ## A tooltip shows unformatted data under "Auto-detected"
 
@@ -64,16 +54,7 @@ ALI does not recognise that condition or effect, so it shows its raw data instea
 broken — a readable description has to come from the mod that added it
 ([developer docs](Developers-Getting-Started)).
 
-A trade from a mod nobody added support for — from 26.1.2 on, one a trading mob builds in its own code — is first worked
-out from the mod's own code, so its items and prices show — random ones as a range, and an item with random properties,
-such as a random enchantment or a map whose target depends on the world, marked *Random properties*. A trade that
-changes with the world or the trader — the dimension, the biome, the villager type, whether a structure was found — or
-by chance shows one trade per case, each with its condition in the tooltip; a case decided by chance shows as *Random
-chance*, and a condition ALI cannot name as *Unknown additional predicate* in red. When only some cases could be worked
-out, the trade shows those and says *Unable to auto-detect some variants of this trade* in red. When no case can be
-worked out, on 1.20.1–1.21.11 the trade shows one random offer it made, marked *Unable to auto-detect this trade, shows
-one random offer* in red, or its raw data when it makes none without a trader. On 1.20.1–1.21.11 the server log names
-both cases with `Missing trade item listings for`.
+Up to 1.21.11 a trade from a mod nobody added support for shows the one offer it makes when asked without a trader — a random roll, so its items and prices may differ from what a real trader offers — or its raw data when it makes no offer without one. The server log names it with `Missing trade item listings for`.
 
 If the mod ships no such support, [ALI Compat](Users-Loot-Info-ALI-Compat) may already cover it — check whether
 the mod is on its list for your Minecraft version.

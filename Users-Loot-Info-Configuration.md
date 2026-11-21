@@ -48,7 +48,6 @@ entries are never added to lists, so a category you removed stays removed.
 | `showEntitiesWithoutLoot` | boolean | `false` | Also lists mobs that spawn naturally but drop nothing, so where they spawn can be looked up. See [Interface](Users-Interface#mob-spawns). |
 | `spawnInfo` | object | see below | Which mobs show where they spawn naturally. See below and [Interface](Users-Interface#mob-spawns). |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value. See [Interface](Users-Interface#numbers). |
-| `codeAnalysis` | object | everything on | What ALI works out from the code of other mods. See below. |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
 > On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
@@ -121,31 +120,10 @@ To turn spawn info off for every mob, use a whitelist with no entries:
 To show it only for a few mobs, list them in that whitelist instead. A mob that drops nothing is listed by
 `showEntitiesWithoutLoot` only for its spawn info, so when that spawn info is hidden, the mob is not listed either.
 
-### `codeAnalysis` — what is worked out from mod code
-
-What no mod and no configuration describes, ALI works out from the code of the mod that adds it. Each part can be
-turned off on its own — the server starts faster, but shows less:
-
-| Key | Default | When `false` |
-|---|---|---|
-| `entityLootTables` | `true` | Loot a mob drops on special events or at random, and loot tables that global loot modifiers or mod code roll, are no longer found. A loot table whose ID names no mob is attributed by creating every mob of its mod instead. |
-| `entityVariants` | `true` | Variants of a mob that drop their own loot are no longer found; their loot pages show the mob in its default look. |
-| `traders` | `true` | Trading mobs that no mod adds support for get no trade page. |
-| `tradeListings` | `true` | A trade that no mod adds support for shows one random offer instead of all its possible offers; from 26.1.2 on it shows its raw data instead. |
-
-```json
-{
-  "configVersion": 2,
-  "codeAnalysis": {
-    "traders": false
-  }
-}
-```
-
 ### Which side reads which option
 
 The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
-exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, `spawnInfo`, `codeAnalysis`, and which
+exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, `spawnInfo`, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
 is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, `tooltipColors`
 and `showCharts`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
@@ -189,12 +167,8 @@ drawn on your own screen, never what a server sends.
 ## `entityLootTables` — attributing a loot table to an entity
 
 ALI works out which entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path one
-segment below it (that is how the per-color sheep tables work). A table whose ID matches neither is looked up in the
-code of that mod's entities next, which finds most variant tables and tables a mob drops on special events, and a
-mob that drops one of several tables at random shows all of them with their chances.
-
-A table that neither the ID nor the code explains still gets resolved, but only through a much slower search, which
-the server log reports:
+segment below it (that is how the per-color sheep tables work). A table whose ID matches neither still gets
+resolved, but only through a much slower search, which the server log reports:
 
 ```
 Loot table <id> belongs to no entity by its id, had to create N entities of <namespace> to find out (Xms).

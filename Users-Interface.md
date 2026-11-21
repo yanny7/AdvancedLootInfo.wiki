@@ -202,14 +202,9 @@ chosen mobs or for all of them.
 
 ## Several loot entries of one mob
 
-A mob can have more than one loot entry: each variant that drops its own loot (a sheep of every color), a table its
-code rolls on a special event (when it is hit, when a quest is done), or tables it drops at random instead of its own
-one. Hovering the icon in the top-right corner of such an entry starts with a line saying why it belongs to the mob,
-followed by `Loot Table:` and the table's ID, which often names the event (`twilightforest:entities/death_tome_hurt`):
+A mob can have more than one loot entry: each variant that drops its own loot (a sheep of every color), or a table the configuration or a mod assigns to it, such as one its code rolls on a special event. Hovering the icon in the top-right corner of such an entry starts with a line saying why it belongs to the mob, followed by `Loot Table:` and the table's ID, which often names the event (`twilightforest:entities/death_tome_hurt`):
 
 - *Dropped by this variant of the mob* — the entry shows the mob in that variant too,
-- *Rolled by the mob's own code on a special event*,
-- *Drops one of these loot tables at random*,
 - *Assigned to the mob by configuration* — `entityLootTables` in the [configuration](Users-Loot-Info-Configuration),
 - *Assigned to the mob by a mod* — a mod, ALI Compat included, declared it.
 
@@ -233,6 +228,8 @@ The top of each trader's entry shows:
 
 A trade slot whose item the trader picks at random cycles through every item it can be, showing the count and tooltip
 of the one currently displayed. Looking up any of those items finds the trade.
+
+> 1.20.1–1.21.11: a trade a mod adds several times to the same level is listed once; the number of trades picked from that level still counts every copy, as the trader picks from all of them.
 
 Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group. From
 26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of

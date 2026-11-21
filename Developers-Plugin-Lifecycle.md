@@ -21,12 +21,7 @@ client and server:
 
 - `registry.registerTranslationKey(String key)` — declares a tooltip translation key. Keys registered here are
   sent over the network as a compact index instead of the full string.
-- `registry.registerEntityVariants(EntityType<T>, Function<Level, List<Entity>>)` — supplies the entity instances
-  used to *render* a variant, matched to a loot table by the table each instance reports. Attributing a variant's
-  loot table to its entity type does not need this, and rendering rarely does: ALI reads from the entity's code which
-  synced entity data its loot table depends on and builds those variants itself (that is how vanilla sheep are
-  rendered per color). Register instances only for a variant whose table depends on something else; a variant
-  nothing provides falls back to any instance of its type.
+- `registry.registerEntityVariants(EntityType<T>, Function<Level, List<Entity>>)` — supplies the entity instances used to *render* a variant (as vanilla sheep are rendered per color), matched to a loot table by the table each instance reports. Attributing a variant's loot table to its entity type does not need this; a variant nothing provides falls back to any instance of its type.
 - `NumberFunctions.register(NumberFunction)` — a static call, not a registry method, but it belongs here: the
   client evaluates number expressions too, so a [number function](Developers-Tooltips#number-functions) of your own
   has to be known on both sides.
@@ -109,10 +104,7 @@ the game — but check the log, because nothing else will tell you.
 
 The same holds during the scan. A registered loot entry, tooltip or trade listing that throws is shown as if it were
 not registered — auto-detected, and a trade listing first tries `getOffer(null, null)` — and the log names the class
-once per scan (`showing it as unsupported`). The rest of the loot table or trader is still shown. On Minecraft
-1.20.1–1.21.11 a trade listing is worked out from its bytecode before that: values drawn from the `RandomSource` become
-ranges, a branch on the trader, the world or a random value becomes one trade per case with its condition, and only a
-listing that cannot be worked out reaches `getOffer(null, null)`.
+once per scan (`showing it as unsupported`). The rest of the loot table or trader is still shown.
 
 The other hooks give up only the part they produce, logged once per class and scan (`Failed to run`): an ingredient
 unwrapper or a page resolver that throws has no opinion, a loot modifier getter adds no modifiers, a trade override

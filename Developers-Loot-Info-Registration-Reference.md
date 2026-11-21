@@ -401,25 +401,14 @@ registry.registerEntitySubPredicateTooltip(MySubPredicate.class, MyTooltips::get
 
 ### `registerEntityLootTable`
 
-ALI finds the entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path below it. For any
-other ID it reads the bytecode of your entities: a table `getDefaultLootTable` returns, or one your entity's code passes
-to `getLootTable` as a constant or computes from the entity, needs no declaration. What that misses, such as a table
-whose ID comes from data, is only found by creating every entity of your mod and asking each one, which the server log
-reports as `Loot table <id> belongs to no entity by its id`. Declare those tables instead:
-
-> On 1.21.1 a table passed through the `Registries.LOOT_TABLE` registry, like
-> `LootContext.getResolver().get(Registries.LOOT_TABLE, ...)` or `lookupOrThrow(Registries.LOOT_TABLE).get(...)`, is
-> found too. From 1.21.11 on a mob has no `getDefaultLootTable`: the table your mob passes to `dropFromLootTable` in its
-> own `dropFromLootTable(ServerLevel, DamageSource, boolean)` takes its place, or the one `getLootTable` returns for an
-> entity that is not a `Mob`. Tables passed to `LootContext.getResolver().get(...)` and to vanilla's other drop helpers
-> (`dropFromShearingLootTable`, `dropFromGiftLootTable`, `dropFromEntityInteractLootTable`) are found the same way.
+ALI finds the entity a loot table belongs to from the table's ID: `entities/<entity id>`, or a path below it. A table with any other ID is only found by creating every entity of your mod and asking each one, which the server log reports as `Loot table <id> belongs to no entity by its id`. Declare those tables instead:
 
 ```java
 registry.registerEntityLootTable(MyEntities.MY_BOSS.get(), Identifier.fromNamespaceAndPath("mymod", "entities/my_boss_phase_2"));
 ```
 
 Call it once per table; an entity with several tables, or a table several entities drop, takes several calls. The
-table does not have to live under `entities/`. The mapping wins over what ALI would work out on its own, and a
+table does not have to live under `entities/`. The mapping wins over what ALI would derive from the table's ID, and a
 player's `entityLootTables` configuration wins over the mapping.
 
 ### `registerLootTableReference`
@@ -427,12 +416,7 @@ player's `entityLootTables` configuration wins over the mapping.
 A table under `entities/` that no entity drops as its own — one a global loot modifier adds to another mob's drops,
 or one your code rolls on some event — sends ALI down the same slow path, finds nothing and shows the table as
 gameplay loot. Declare such a table as rolled by something else, and ALI treats it like a table another loot table
-references: it belongs to no entity and costs no lookup. A table that a global loot modifier instance rolls, or that
-code outside an entity passes to `getLootTable` as a constant (directly or through one helper method), is found
-without a declaration.
-
-> On 1.21.1 a table passed through the `Registries.LOOT_TABLE` registry the same way is found too; from 1.21.11 on
-> also one passed to `LootContext.getResolver().get(...)` or to vanilla's drop helpers.
+references: it belongs to no entity and costs no lookup.
 
 ```java
 registry.registerLootTableReference(Identifier.fromNamespaceAndPath("mymod", "entities/extra_blaze_loot"));
@@ -576,9 +560,6 @@ A level may pick its offers from several groups independently, each its own numb
 `TradeGroupNode(NumberExpr offers, List<IDataNode> trades)` returned among the trades of a `TradeLevel.OfTrades`. The
 level badge then counts the trades inside the groups, so pass the sum of the groups' `selectionCount`s as the level's
 offers picked.
-
-A trade the trader offers several times at once — the same random trade added in a loop — is
-`TradeGroupNode.repeated(NumberExpr times, IDataNode trade)`; the level badge counts it `times` times.
 
 Every vanilla villager profession and the wandering trader are registered this way by ALI itself, so a modded
 profession added to the vanilla `VillagerProfession` registry needs no registration — only a trader that is not a

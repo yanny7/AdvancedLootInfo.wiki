@@ -6,9 +6,7 @@
 
 If your mod adds loot entry types, loot conditions, loot functions, custom ingredients, number providers, villager
 trades or loot modifiers, ALI cannot know how to describe them. Without a plugin it falls back to dumping their JSON
-under an *Auto-detected* heading; with a plugin they render like vanilla ones. The trades of a trading mob without a
-plugin are first worked out from its bytecode, and up to 1.21.11 so is a villager trade without one (see
-[Plugin Lifecycle](Developers-Plugin-Lifecycle)).
+under an *Auto-detected* heading; with a plugin they render like vanilla ones.
 
 ALI itself ships no compatibility shims for individual mods; the separate, optional
 [ALI Compat](Users-Loot-Info-ALI-Compat) add-on covers a fixed list of mods that ship none of their own. The
