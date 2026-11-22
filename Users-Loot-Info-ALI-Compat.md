@@ -227,17 +227,19 @@ on only some of them.
 </details>
 
 <details>
-<summary><b>Minecraft 26.3</b> — 7 mods</summary>
+<summary><b>Minecraft 26.3</b> — 9 mods</summary>
 
 | Mod | Loaders |
 |---|---|
 | Farmer's Delight | Fabric |
 | Occultism | NeoForge |
 | Repurposed Structures | all |
+| Snow! Real Magic! | Fabric |
 | Sophisticated Backpacks | NeoForge |
 | Sophisticated Storage | NeoForge |
 | Spell Engine | all |
 | VillagerConfig | all |
+| VillagerTradingPlus | all |
 
 </details>
 
