@@ -66,7 +66,7 @@ public class MyNode implements IDataNode {
 
 > On 1.21.1: `ResourceLocation` instead of `Identifier`, created with `ResourceLocation.fromNamespaceAndPath("mymod", "my_node")`.
 
-> On 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
+> On 1.19.2 and 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
 > in `encode`, in the client constructor and in `registerDataNode`:
 >
 > ```java
@@ -167,7 +167,7 @@ public void registerClient(IClientRegistry registry) {
 ```
 
 - `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor
-  (`FriendlyByteBuf` on 1.20.1).
+  (`FriendlyByteBuf` on 1.19.2 and 1.20.1).
 - `registerWidget` takes `(IWidgetUtils utils, IDataNode entry, RelativeRect rect, int maxWidth) -> IWidget`.
 
 A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipLines`); for

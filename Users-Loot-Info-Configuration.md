@@ -50,7 +50,7 @@ entries are never added to lists, so a category you removed stays removed.
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value. See [Interface](Users-Interface#numbers). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
-> On Minecraft 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
+> On Minecraft 1.19.2 and 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
 > instead of `minecraft:random_chance_with_enchanted_bonus`, because that is the vanilla condition on that version.
 
 ### Example: only IDs, extra logging, one entity skipped
@@ -75,7 +75,7 @@ invalid regular expression — is ignored, and the log says so: an option falls 
 left out of its list, and a category that cannot be read at all (for example one whose `icon` does not exist) is left
 out of its category list on its own.
 
-> On Minecraft 1.20.1 only unknown block and entity IDs in a category are left out like that; most other values that
+> On Minecraft 1.19.2 and 1.20.1 only unknown block and entity IDs in a category are left out like that; most other values that
 > cannot be read make ALI rename the whole file to a backup and write a fresh default file, as for an older
 > `configVersion` (see [Config version and migration](#config-version-and-migration)), and the log names the error.
 

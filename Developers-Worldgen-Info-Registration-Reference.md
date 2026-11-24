@@ -266,9 +266,9 @@ registry.registerSurfaceRuleHandler(MyRules.MY_RULE, (context) -> new MyRuleHand
 - The key is the id the rule type is registered under — the `type` of the rule in its JSON. It is a
   `ResourceLocation` on 1.21.1 and older.
 - The factory runs once per dimension scan with an `ISurfaceRuleHandler.Context`: the dimension's `RandomState`
-  (for its noises, and on 26.3 its density samplers) and a `HolderLookup.Provider`, through which a definition that references
-  registry entries can be decoded (`context.lookup().createSerializationContext(JsonOps.INSTANCE)`; on 1.20.1
-  `RegistryOps.create(JsonOps.INSTANCE, context.lookup())`). Returning
+  (for its noises, and on 26.3 its density samplers) and a `HolderLookup.Provider` (a `RegistryAccess` on 1.19.2), through which a definition that references
+  registry entries can be decoded (`context.lookup().createSerializationContext(JsonOps.INSTANCE)`; on 1.19.2 and
+  1.20.1 `RegistryOps.create(JsonOps.INSTANCE, context.lookup())`). Returning
   `null`, or throwing, leaves the rule measured as if no handler were registered.
 
 ```java

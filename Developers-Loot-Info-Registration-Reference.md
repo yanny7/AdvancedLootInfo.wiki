@@ -518,7 +518,7 @@ registry.registerTrades(
 > ```
 >
 > On 1.21.1 and older the ID is a `ResourceLocation`: `ResourceLocation.fromNamespaceAndPath("mymod", "my_trader")`
-> on 1.21.1, `new ResourceLocation("mymod", "my_trader")` on 1.20.1.
+> on 1.21.1, `new ResourceLocation("mymod", "my_trader")` on 1.19.2 and 1.20.1.
 
 - The **ID** is what the trade category patterns (`tradeCategories`) are matched against, and it selects the
   displayed name: a villager profession is named by `entity.minecraft.villager.<path>`, anything else by
@@ -552,7 +552,7 @@ offers is described.
 
 > Up to 1.21.11 `registerTrades` takes no level kinds: the `TradeLevelInfo` the last argument returns supplies the
 > offers picked and the chance of every level — vanilla villagers use `2` for every level, the wandering trader `5`
-> for its first pool and `1` for its second. On 1.20.1–1.21.11 levels returned by
+> for its first pool and `1` for its second. On 1.19.2–1.21.11 levels returned by
 > [`registerTradeOverride`](#registertradeoverride) are `TradeLevel`s, of the kinds `TradeLevel.OfListings` (an
 > `ItemListing[]` and its `TradeLevelInfo`) and `TradeLevel.OfTrades` as above.
 

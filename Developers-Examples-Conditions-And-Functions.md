@@ -141,7 +141,7 @@ public class MyModLoot {
 }
 ```
 
-Forge (1.20.1 and 1.21.1 only) registers the same way with `net.minecraftforge.registries.DeferredRegister` and
+Forge (1.19.2–1.21.1 only) registers the same way with `net.minecraftforge.registries.DeferredRegister` and
 `net.minecraftforge.eventbus.api.IEventBus`; see the version notes below.
 
 > 26.1.2–26.2: `RainChanceCondition` and both `MyModLoot` variants are the same as above. A number provider is a
@@ -329,10 +329,12 @@ public class MyModLoot {
 
 </details>
 
-> On 1.20.1 loot types are read from JSON by a `Serializer` instead of a codec, and the function's own conditions
-> are the inherited array `LootItemCondition[] predicates`:
+> On 1.19.2 and 1.20.1 loot types are read from JSON by a `Serializer` instead of a codec, and the function's own
+> conditions are the inherited array `LootItemCondition[] predicates`. On 1.19.2 the vanilla registries are fields of
+> `net.minecraft.core.Registry`: register into `Registry.LOOT_CONDITION_TYPE` and `Registry.LOOT_FUNCTION_TYPE`, and
+> on Forge create the `DeferredRegister`s with `Registry.LOOT_ITEM_REGISTRY` and `Registry.LOOT_FUNCTION_REGISTRY`:
 
-<details><summary>RainChanceCondition, AddBonusFunction and MyModLoot on 1.20.1</summary>
+<details><summary>RainChanceCondition, AddBonusFunction and MyModLoot on 1.19.2 and 1.20.1</summary>
 
 ```java
 package com.example.mymod.loot;
@@ -634,7 +636,7 @@ public class MyModTooltips {
 > }
 > ```
 >
-> `getValueTooltip` takes the predicates as a `List` and, on 1.20.1, as an array alike.
+> `getValueTooltip` takes the predicates as a `List` and, on 1.19.2 and 1.20.1, as an array alike.
 
 What each part does:
 

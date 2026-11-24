@@ -23,26 +23,26 @@ Every category, regardless of kind, has:
 | Field | Required | Meaning |
 |---|---|---|
 | `key` | yes | Unique ID of the category, e.g. `ali:plant_loot`. Also the translation key of its title. |
-| `type` | 1.20.1 only | `BLOCK`, `ENTITY`, `GAMEPLAY` or `TRADE`; see below. |
+| `type` | 1.19.2 and 1.20.1 only | `BLOCK`, `ENTITY`, `GAMEPLAY` or `TRADE`; see below. |
 | `icon` | yes | Item ID used as the category icon, e.g. `minecraft:diamond_hoe`. |
-| `hide` | no (`false`); required on 1.20.1 | Hides the category from the UI. Set on a server, its data is not even sent to clients. |
+| `hide` | no (`false`); required on 1.19.2 and 1.20.1 | Hides the category from the UI. Set on a server, its data is not even sent to clients. |
 | `catalysts` | no (empty) | Items that "lead to" this category — looking up a catalyst item in the viewer shows the category. E.g. a Fishing Rod for fishing loot. |
 
-The syntax of `catalysts` is vanilla's ingredient format for your Minecraft version: on 1.20.1 and 1.21.1 the
+The syntax of `catalysts` is vanilla's ingredient format for your Minecraft version: from 1.19.2 to 1.21.1 the
 object form (`{"item": "minecraft:fishing_rod"}` / `{"tag": "minecraft:tools"}`), from 1.21.11 on the plain item ID
 or `#tag` string. The generated default file already contains catalysts for several categories — copy the form you
 see there.
 
 There is one more field, `type` (`BLOCK`, `ENTITY`, `GAMEPLAY`, `TRADE`):
 
-- **On Minecraft 1.20.1 it is required** — a category without it is not loaded.
+- **On Minecraft 1.19.2 and 1.20.1 it is required** — a category without it is not loaded.
 - **From 1.21.1 on it is not used at all.** The kind is decided by the list the category is written in, so the mod
   neither writes the field nor reads it. Leaving it in an old file does no harm.
 
 ## Block and entity categories
 
 Matched by IDs and tags. A tag is written with a leading `#`. The examples include `type`, which is required on
-1.20.1 and ignored on newer versions.
+1.19.2 and 1.20.1 and ignored on newer versions.
 
 ```json
 {
@@ -152,6 +152,8 @@ some of those loot tables:
   `ali:gameplay_loot` (catch-all)
 - **1.20.1** — `ali:chest_loot`, `ali:fishing_loot`, `ali:archaeology_loot`, `ali:hero_loot`, `ali:cat_morning_gift`,
   `ali:piglin_bartering`, `ali:sniffer_digging`, `ali:gameplay_loot` (catch-all)
+- **1.19.2** — `ali:chest_loot`, `ali:fishing_loot`, `ali:hero_loot`, `ali:cat_morning_gift`, `ali:piglin_bartering`,
+  `ali:gameplay_loot` (catch-all)
 
 The block, entity and trade categories are the same on every version. Your generated file is the authoritative
 list for your version.

@@ -39,7 +39,7 @@ The API you compile against spans two jars:
 At runtime you do not need to handle ACI separately: ACI is mandatory for AWI, so whenever AWI is present ACI is
 too, and when AWI is absent your plugin class is never touched.
 
-> 1.20.1–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
+> 1.19.2–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
 > substitute `ResourceLocation` there.
 
 ## Writing the plugin class

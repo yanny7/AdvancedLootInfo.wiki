@@ -21,7 +21,7 @@ The wiki describes the **current** version of each mod, across **all supported M
 Anything that differs between Minecraft versions — because vanilla itself differs there — is marked inline, for
 example:
 
-> On Minecraft 1.20.1 the condition is called `minecraft:random_chance_with_looting`; newer versions call it
+> On Minecraft 1.19.2 and 1.20.1 the condition is called `minecraft:random_chance_with_looting`; newer versions call it
 > `minecraft:random_chance_with_enchanted_bonus`.
 
 If you run an older build of the mod and something described here is missing, update it and check the
@@ -31,6 +31,7 @@ If you run an older build of the mod and something described here is missing, up
 
 | Minecraft | Loaders | Recipe viewers | LootJS |
 |---|---|---|---|
+| 1.19.2 | Fabric, Forge | JEI, REI, EMI | yes |
 | 1.20.1 | Fabric, Forge | JEI, REI, EMI | yes |
 | 1.21.1 | Fabric, Forge, NeoForge | JEI, REI, EMI | yes |
 | 1.21.11 | Fabric, NeoForge | JEI, REI | no |
@@ -41,7 +42,7 @@ If you run an older build of the mod and something described here is missing, up
 The same table applies to Advanced Worldgen Info: it is built for exactly the same versions, loaders and viewers.
 
 Every loader/viewer combination listed in a row is built for that Minecraft version, with two exceptions: on
-1.21.1 Forge is built with JEI only, and LootJS support is built for Forge and Fabric on 1.20.1 but for NeoForge only
+1.21.1 Forge is built with JEI only, and LootJS support is built for Forge and Fabric on 1.19.2 and 1.20.1 but for NeoForge only
 on 1.21.1 and 26.1.2. If one you need is missing —
 including a viewer or loader not listed at all — [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues)
 or ask on [Discord](https://discord.gg/HauMDpbkNN), and it can be added. Versions not listed here are no longer

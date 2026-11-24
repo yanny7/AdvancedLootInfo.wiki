@@ -55,7 +55,7 @@ public class MyNode implements IDataNode {
 
 > On 1.21.1: `ResourceLocation` instead of `Identifier`, created with `ResourceLocation.fromNamespaceAndPath("mymod", "my_node")`.
 
-> On 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
+> On 1.19.2 and 1.20.1: the ID is a `ResourceLocation` built with its constructor, and the buffer is a plain `FriendlyByteBuf` —
 > in `encode`, in the client constructor and in `registerDataNode`:
 >
 > ```java
@@ -136,7 +136,7 @@ public void registerClient(IClientRegistry registry) {
 ```
 
 - `registerDataNode` takes `(IClientUtils, RegistryFriendlyByteBuf) -> IDataNode` — your client constructor
-  (`FriendlyByteBuf` on 1.20.1).
+  (`FriendlyByteBuf` on 1.19.2 and 1.20.1).
 - `registerWidget` takes `(IWidgetUtils utils, IDataNode entry, RelativeRect rect, int maxWidth) -> IWidget`.
 
 A widget implements `com.yanny.aci.api.IWidget` (`getRect`, `getDirection`, `render`, `getTooltipLines`); for
@@ -144,7 +144,8 @@ a widget that lays out children, extend `com.yanny.awi.api.ListWidget`, which dr
 for you. Geometry uses `RelativeRect`, which is positioned relative to its parent. `render` receives a
 `GuiGraphicsExtractor`.
 
-> 1.20.1–1.21.11: `render` receives a `GuiGraphics` instead.
+> 1.20.1–1.21.11: `render` receives a `GuiGraphics` instead. On 1.19.2, which has no `GuiGraphics`, it receives ACI's
+> `com.yanny.aci.compatibility.GuiGraphics`, a wrapper of the `PoseStack` (`pose()`) with the same drawing methods.
 
 The same widget is used in EMI, JEI and REI — each viewer integration adapts `IWidget` to its own API, so you do
 not write anything viewer-specific.

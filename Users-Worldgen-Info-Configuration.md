@@ -60,7 +60,7 @@ Every field is optional — anything you leave out falls back to its default, an
 A value that cannot be read — a wrong type, a malformed ID — is ignored, and the log says so: an option falls back to
 its default, and an invalid entry is left out of its list.
 
-> On Minecraft 1.20.1 a value of the wrong type makes AWI rename the whole file to a backup and write a fresh default
+> On Minecraft 1.19.2 and 1.20.1 a value of the wrong type makes AWI rename the whole file to a backup and write a fresh default
 > file, as for an older `configVersion` (see [Config version and migration](#config-version-and-migration)), and the
 > log names the error.
 
@@ -105,8 +105,8 @@ Part of a feature's blocks is recovered by analysing the feature's placement cod
 feature *class*, not per configuration. A block that the code only places after testing the configuration it was
 given therefore cannot be attributed to one configuration or the other.
 
-The clearest case is lakes: `minecraft:lake` places ice, but only when its fluid is water. Minecraft 1.20.1 ships a
-single lake feature, `lake_lava`, so listing ice there is simply wrong. Blocks of that kind are hidden by default.
+The clearest case is lakes: `minecraft:lake` places ice, but only when its fluid is water. Minecraft 1.19.2 and 1.20.1
+ship a single lake feature, `lake_lava`, so listing ice there is simply wrong. Blocks of that kind are hidden by default.
 
 Setting the option to `true` shows them everywhere the code can reach them — everything the analysis found, at the
 price of blocks that are wrong for some configurations. Hidden blocks are also **not searchable**: a block that is

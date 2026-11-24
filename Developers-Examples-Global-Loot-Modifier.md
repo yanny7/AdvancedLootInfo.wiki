@@ -274,10 +274,11 @@ public class MyModLoot {
 
 </details>
 
-> On 1.20.1 (Forge) the modifier is serialized by a full `Codec` instead of a `MapCodec`; the rest is as on Forge
-> 1.21.1.
+> On 1.19.2 and 1.20.1 (Forge) the modifier is serialized by a full `Codec` instead of a `MapCodec`; the rest is as on
+> Forge 1.21.1. On 1.19.2 the vanilla registries are fields of `net.minecraft.core.Registry`, so the item codec is
+> `Registry.ITEM.byNameCodec()`.
 
-<details><summary>AddItemModifier, MyModLoot and the data files on 1.20.1</summary>
+<details><summary>AddItemModifier, MyModLoot and the data files on 1.19.2 and 1.20.1</summary>
 
 ```java
 package com.example.mymod.loot;

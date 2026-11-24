@@ -48,7 +48,8 @@ works.
 ## Supported mods
 
 Support is added mod by mod and Minecraft version by Minecraft version, so the lists differ — a mod supported on
-one Minecraft version is not automatically supported on another. Open the version you play.
+one Minecraft version is not automatically supported on another. Open the version you play. ALI Compat is not released for
+Minecraft 1.19.2.
 
 The **Loaders** column names the loaders that support is built for; it says `all` unless the mod itself exists
 on only some of them.

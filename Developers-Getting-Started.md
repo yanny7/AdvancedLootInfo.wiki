@@ -32,7 +32,7 @@ The API you compile against spans two jars:
 At runtime you do not need to handle ACI separately: ACI is mandatory for ALI, so whenever ALI is present ACI is
 too, and when ALI is absent your plugin class is never touched.
 
-> 1.20.1–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
+> 1.19.2–1.21.1: Mojang's `Identifier` is called `ResourceLocation`. API signatures on this wiki use `Identifier`;
 > substitute `ResourceLocation` there.
 
 ## Writing the plugin class
@@ -104,7 +104,7 @@ Annotating the class on Fabric too is harmless, so a multi-loader plugin can car
 ## Configuration file format
 
 Worth knowing if you ship a config file with your pack or mod, or generate one: the file is parsed differently
-depending on the Minecraft version. On **1.20.1** it is read with Gson through a hand-written adapter, and the
+depending on the Minecraft version. On **1.19.2** and **1.20.1** it is read with Gson through a hand-written adapter, and the
 category's `type` field is what selects the category class — it is mandatory there. From **1.21.1** on the config
 is read through codecs, the category kind follows from the list it sits in, and `type` is neither written nor
 read (unknown fields are ignored). The user-facing description of the format is in

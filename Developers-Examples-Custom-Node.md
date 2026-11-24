@@ -112,7 +112,7 @@ public class MyModLoot {
 }
 ```
 
-Forge (1.20.1 and 1.21.1 only) registers the same way with `net.minecraftforge.registries.DeferredRegister` and
+Forge (1.19.2–1.21.1 only) registers the same way with `net.minecraftforge.registries.DeferredRegister` and
 `net.minecraftforge.eventbus.api.IEventBus`; see the version notes below.
 
 > 26.1.2–26.2: an entry has no `modifier`, and its conditions are the inherited `List<LootItemCondition> conditions`.
@@ -273,10 +273,12 @@ public class MyModLoot {
 
 </details>
 
-> On 1.20.1 the entry is read from JSON by a `Serializer` instead of a codec, and its children and conditions are
-> arrays — the getters below return them as lists, which is what the later steps expect.
+> On 1.19.2 and 1.20.1 the entry is read from JSON by a `Serializer` instead of a codec, and its children and
+> conditions are arrays — the getters below return them as lists, which is what the later steps expect. On 1.19.2
+> the vanilla registries are fields of `net.minecraft.core.Registry`: register into `Registry.LOOT_POOL_ENTRY_TYPE`,
+> and on Forge create the `DeferredRegister` with `Registry.LOOT_ENTRY_REGISTRY`.
 
-<details><summary>RepeatEntry and MyModLoot on 1.20.1</summary>
+<details><summary>RepeatEntry and MyModLoot on 1.19.2 and 1.20.1</summary>
 
 ```java
 package com.example.mymod.loot;
@@ -486,7 +488,7 @@ public class RepeatNode extends ListNode {
 - `ID` pairs the node with its widget; keep it under your own namespace.
 
 > Up to 1.21.1 `Identifier` is `ResourceLocation`, created with `ResourceLocation.fromNamespaceAndPath` on 1.21.1
-> and `new ResourceLocation` on 1.20.1, where the buffer is also a plain `FriendlyByteBuf`.
+> and `new ResourceLocation` on 1.19.2 and 1.20.1, where the buffer is also a plain `FriendlyByteBuf`.
 
 <details><summary>RepeatNode on 1.21.1</summary>
 
@@ -541,7 +543,7 @@ public class RepeatNode extends ListNode {
 
 </details>
 
-<details><summary>RepeatNode on 1.20.1</summary>
+<details><summary>RepeatNode on 1.19.2 and 1.20.1</summary>
 
 ```java
 package com.example.mymod.ali;
@@ -638,7 +640,7 @@ public class MyModNodes {
 ```
 
 > Up to 26.2 the entry has no function of its own, so `functions` are passed on unchanged, and its conditions are
-> already a list (the 1.20.1 getter turns the array into one):
+> already a list (the 1.19.2 and 1.20.1 getter turns the array into one):
 >
 > ```java
 > package com.example.mymod.ali;
@@ -795,7 +797,7 @@ public class RepeatWidget extends ListWidget {
 
 </details>
 
-<details><summary>RepeatWidget on 1.20.1</summary>
+<details><summary>RepeatWidget on 1.19.2 and 1.20.1</summary>
 
 ```java
 package com.example.mymod.ali;

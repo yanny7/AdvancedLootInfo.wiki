@@ -90,7 +90,7 @@ public void registerServer(IServerRegistry registry) {
 }
 ```
 
-> 1.20.1–1.21.1: the map key is a `ResourceLocation`.
+> 1.19.2–1.21.1: the map key is a `ResourceLocation`.
 
 Every registered cleaner runs once data collection has finished, also when it failed. Cleaners are dropped with the
 rest of the registrations, so register them again in each `registerServer` call, like everything else. The method is
@@ -109,7 +109,7 @@ once per scan (`showing it as unsupported`). The rest of the loot table or trade
 The other hooks give up only the part they produce, logged once per class and scan (`Failed to run`): an ingredient
 unwrapper or a page resolver that throws has no opinion, a loot modifier getter adds no modifiers, a trade override
 or the levels of `registerTrades` (up to 1.21.11 its listings supplier) leave the trader without trades, on
-1.20.1–1.21.11 a level-info function gives that level an unknown offer count, and a level of prebuilt trades whose
+1.19.2–1.21.11 a level-info function gives that level an unknown offer count, and a level of prebuilt trades whose
 function throws is left out.
 
 ## Useful log output

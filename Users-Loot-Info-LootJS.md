@@ -10,6 +10,7 @@ The LootJS module is built for these Minecraft versions and loaders (see also th
 
 | Minecraft | Loaders |
 |---|---|
+| 1.19.2 | Fabric, Forge |
 | 1.20.1 | Fabric, Forge |
 | 1.21.1 | NeoForge |
 | 26.1.2 | NeoForge |

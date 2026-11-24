@@ -93,7 +93,7 @@ as readable English (`Main Hand`, `Add Value`) rather than as the internal const
 
 They go through ordinary translation keys, so a resource pack can translate them. The key is
 `ali.enum.<group>.<value>`, all lowercase — `ali.enum.equipment_slot.mainhand`,
-`ali.enum.attribute_operation.add_value` (on 1.20.1, where the attribute operations have other names,
+`ali.enum.attribute_operation.add_value` (on 1.19.2 and 1.20.1, where the attribute operations have other names,
 `ali.enum.attribute_operation.addition`). A value with no translation falls back to the internal constant, so
 nothing ever goes missing.
 
@@ -229,7 +229,7 @@ The top of each trader's entry shows:
 A trade slot whose item the trader picks at random cycles through every item it can be, showing the count and tooltip
 of the one currently displayed. Looking up any of those items finds the trade.
 
-> 1.20.1–1.21.11: a trade a mod adds several times to the same level is listed once; the number of trades picked from that level still counts every copy, as the trader picks from all of them.
+> 1.19.2–1.21.11: a trade a mod adds several times to the same level is listed once; the number of trades picked from that level still counts every copy, as the trader picks from all of them.
 
 Level and pool badges carry a tooltip note telling you how many trades are randomly picked from that group. From
 26.1.2 on that number comes from the trade set itself and can be a range; it is never higher than the number of

@@ -107,7 +107,7 @@ To build the same tooltip yourself, `utils.getEnumTranslation(utils, value)` ret
 > translating has to be registered, not translated through its derived key.
 
 **2. Category tooltips** — `registerFunctionTooltip`, `registerConditionTooltip`, `registerIngredientTooltip`,
-`registerEntitySubPredicateTooltip` (not on 1.20.1), and the rest (see the
+`registerEntitySubPredicateTooltip` (not on 1.19.2 and 1.20.1), and the rest (see the
 [Registration Reference](Developers-Loot-Info-Registration-Reference)); in AWI, `registerFeatureTooltip`,
 `registerPlacementModifierTooltip`, `registerBlockPredicateTooltip` and the rest (see its
 [Registration Reference](Developers-Worldgen-Info-Registration-Reference)).
@@ -150,8 +150,8 @@ NumberFunctions.register(NumberFunction.builder(TRIANGLE).arity(2)
         .build());
 ```
 
-> On 1.21.1 the id is `ResourceLocation.fromNamespaceAndPath("mymod", "triangle")`, on 1.20.1
-> `new ResourceLocation("mymod", "triangle")`.
+> On 1.21.1 the id is `ResourceLocation.fromNamespaceAndPath("mymod", "triangle")`, on 1.19.2 and
+> 1.20.1 `new ResourceLocation("mymod", "triangle")`.
 
 - An **`expand`** function is defined by what it stands for, in terms of other functions — the range, most likely
   value and chart are derived from that, while the formula keeps the function's own name (`triangle(3; 3)`). This is
