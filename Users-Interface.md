@@ -125,6 +125,8 @@ Fabric API, NeoForge and the mods that add them:
 - A tag in the `forge` namespace also takes the translation of the same tag in `c`, and the older
   `tag.<namespace>.<path>` form (without the kind) is accepted as well.
 
+The title of a gameplay loot table's page is a translation key too, used whatever `showInGameNames` says: `ali/loot_table/<namespace>/<path>`, with `/` throughout — `ali/loot_table/minecraft/chests/ancient_city`. ALI names the vanilla tables itself; a table with no translation is titled after its path, last part first (`Ancient City Chests`).
+
 ### "Auto-detected" rows
 
 If a mod adds something ALI does not recognise — its own drop condition, its own way of modifying an item — ALI
