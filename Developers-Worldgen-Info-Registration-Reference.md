@@ -181,6 +181,8 @@ tooltips. They are computed by walking the feature's placement modifiers and mer
 modded placement modifier that changes the count, the chance or the height should say so, or the feature is
 summarized as if the modifier were not there.
 
+The same summary drives the chart on the [Block Generation](Users-Worldgen-Info-Interface#block-generation) pages: a feature whose count or height the summary cannot work out is listed there but left out of the chart.
+
 ### `registerPlacementPropagator`
 
 The main extensibility point. Returns a `PlacementContribution`, which fills at most one of the three axes. Each

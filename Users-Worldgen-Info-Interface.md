@@ -177,7 +177,41 @@ everything else.
 - If your viewer hides a block (EMI/JEI/REI item hiding), AWI reacts to it: the block disappears from the feature,
   a tag slot loses just that member, and a feature that has nothing visible left is removed.
 
+## Block generation
+
+Besides the dimension categories there is one more, **Block Generation** (with a grass block icon). It turns the biome trees inside out: one page per block, showing everything that generates it in every dimension. Blocks placed by the same ore feature share one page, so stone and deepslate variants of an ore are shown together, all of them as slots at the top of the page. Other features that place several blocks (trees, flower patches) do not join blocks this way.
+
+The page has a section per dimension the block generates in, titled with the dimension's name. Each section holds a chart and, below it, one row per set of biomes:
+
+- The row starts with the biomes: *All biomes*, a single biome's name, or *N biomes*. Hovering it lists them.
+- An icon follows for each source that generates the block in exactly those biomes. A source is either a placed feature, which uses the icon of its generation step, or the base terrain. Hovering an icon names the generation step and the feature ID, and then shows the same tooltip the feature and its blocks have in the biome tree. A source that is missing from the chart says why.
+- A colored bar under an icon is the color of that source in the chart.
+
+A dimension with many different biome sets keeps rows only for the sets with several sources. The single sources go into one row, *Various biomes*, where each icon lists its own biomes in its tooltip.
+
+### The chart
+
+The chart shows **attempts per chunk by height**. The vertical axis is the dimension's full height, from its bottom to its top, labelled in Y. The horizontal axis is how many attempts of the feature are expected to land in each band of height per chunk: the average attempts per chunk × the average chance × how likely an attempt's height falls into that band. As in the biome tree, these are attempts, not blocks. Each source is a colored bar, and the bars of all sources are stacked.
+
+The chart is split into columns by biome. Biomes in which the same sources generate share a column, headed with those biomes; hovering the header lists them. Each column has its own scale, with `0` and its maximum below it, so a feature limited to a few biomes does not flatten the chart of the others. Up to three columns fit side by side, more continue on the next line.
+
+Base terrain cannot be measured in attempts, so it has a column of its own, **Base terrain**, shown first. Each base terrain source gets a lane of its own there, filled at every height where that block is present.
+
+Hovering the chart outside its columns shows its title, *Attempts per chunk by height*, or *Base terrain by height* when only base terrain is charted, and what the chart leaves out. Hovering a band of height shows its Y range and every source in it, with its color and its attempts per chunk. An ore feature also shows its **Vein size** and, if it has one, the chance that a block of the vein touching air is not placed, **Discarded on air exposure**. The last line is the **Total** of the column. In the base terrain column, the band lists the base terrain sources present there with their biomes.
+
+Not every source can be charted. Its icon then says why:
+
+| Not in chart | Reason |
+|---|---|
+| base terrain without a fixed height | a block placed at a depth below the surface, wherever the surface is |
+| placed relative to the surface | a feature placed on a heightmap rather than at a Y range |
+| unknown count | the attempts per chunk depend on noise or the surrounding terrain (the `?` in the tree) |
+| unknown height | the height cannot be worked out |
+| unknown placement | AWI could not work out the feature's placement at all |
+| height outside the world | the whole height range lies above or below the dimension |
+
+Blocks hidden in your recipe viewer and dimensions hidden with `dimensions` in the [configuration](Users-Worldgen-Info-Configuration) are left out of these pages too.
+
 ## Searching
 
-Looking up a block in the viewer finds every biome that can generate it. A tag slot's members count individually,
-so looking up `tube_coral_block` finds warm ocean even though the slot is named after the tag.
+Looking up a block in the viewer finds every biome that can generate it, and its page in Block Generation. A tag slot's members count individually, so looking up `tube_coral_block` finds warm ocean even though the slot is named after the tag.

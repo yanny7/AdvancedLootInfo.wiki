@@ -14,6 +14,7 @@ both are built on the same library, **Advanced Core Info (ACI)**, and one copy o
 | **Biomes** of that dimension | one entry inside the category |
 | **Base terrain** of a biome | the blocks the dimension's surface rules place, plus the generator's default block and fluid (from 26.3 the rules also place ore veins, so those blocks appear here too) |
 | **Placed features** per generation step | ore veins, trees, vegetation, lakes, springs, geodes, … with the blocks they place |
+| **Blocks** that any of the above generates | one page each in a separate *Block Generation* category: where the block generates in every dimension, with a chart of attempts per chunk by height |
 
 There is little to configure about *what* is scanned: worldgen registries are enumerated exhaustively. AWI's
 config file is small; the only things it can leave out are whole dimensions and mobs from the spawn lists — see

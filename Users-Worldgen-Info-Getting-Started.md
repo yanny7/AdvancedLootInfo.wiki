@@ -31,7 +31,8 @@ The information is per world, so it only exists once a world is loaded.
 - Every **dimension** of the loaded world becomes a category of its own in the recipe viewer — *Overworld*, *The
   Nether*, *The End*, plus whatever your modpack adds. Browse them from the viewer's category list.
 - Inside a category there is one entry per **biome** of that dimension.
-- Looking up a **block** shows every biome that generates it, whether as part of the terrain or through a feature.
+- The **Block Generation** category has one page per block, listing everything that generates it in every dimension, with a chart by height.
+- Looking up a **block** shows every biome that generates it, whether as part of the terrain or through a feature, and its Block Generation page.
 - Looking up the uses of a **spawn egg** shows every biome its mob spawns in naturally.
 
 How to read the entry — the tree, the counts, the heights — is described in [Interface](Users-Worldgen-Info-Interface).
