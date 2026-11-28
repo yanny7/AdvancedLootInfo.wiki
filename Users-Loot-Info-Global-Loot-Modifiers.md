@@ -12,8 +12,7 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 - The modifier's own conditions (what state the block is in, which tool was used, …) are shown like ordinary
   conditions, so you can tell when the extra drop actually happens. The condition that merely picks the block, mob
   or loot table is not repeated — the page you are looking at already says it.
-- If ALI does not recognise the modifier, it is still shown — as its raw data under an **Auto-detected** heading
-  (see [Interface](Users-Interface)).
+- If ALI does not recognise the modifier, it is still shown — as its raw data under an **Auto-detected** heading (see [Interface](Users-Interface)), with its conditions shown as above.
 
 ## Which pages a modifier lands on
 
