@@ -222,9 +222,7 @@ same list on with the result; a number without conditions takes `List.of()`.
 - `HeightSpan.relativeTo(heightmap)` is the answer for a height that is relative to terrain and has no absolute Y.
 - Use `PlacementContribution.EMPTY` for a modifier that affects none of the three (a filter, a scan, a spread).
 
-Merging follows vanilla semantics: the **first** count and the **first** height win, while chances **compound**
-(`p1 × p2`). The `ColumnContext` third argument carries the dimension's `minY` and height, and resolves a
-`VerticalAnchor` without a world (`ctx.resolveY(anchor)`).
+Merging follows the order vanilla applies the modifiers in: counts **multiply**, chances **compound** (`p1 × p2`), and the **last** height wins, since a height modifier replaces the Y of every position it receives. A filter that only checks the height, such as a surface distance threshold, is not a height. The `ColumnContext` third argument carries the dimension's `minY` and height, and resolves a `VerticalAnchor` without a world (`ctx.resolveY(anchor)`).
 
 ### `registerIntProvider` / `registerFloatProvider` / `registerHeightProvider`
 
