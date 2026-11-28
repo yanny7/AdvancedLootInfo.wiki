@@ -72,8 +72,7 @@ Matched by IDs and tags. A tag is written with a leading `#`. The examples inclu
 }
 ```
 
-An **empty list matches everything** — that is how the catch-all `ali:block_loot` works, and why it has to be the
-last block category.
+An **empty list matches everything** — that is how the catch-all `ali:block_loot` works, and why it has to be the last block category. Only a list written empty counts: an ID that no installed mod adds matches nothing, so a list whose IDs are all unknown matches nothing either.
 
 Entity categories are identical, with `entityTypes` instead of `blocks`:
 
