@@ -28,6 +28,7 @@ LootJS is the only third-party mod integration kept in ALI itself — every othe
 - Loot **removed** or made conditional by a script is reflected as well, so an entry that a script deletes does not
   keep showing as a guaranteed drop.
 - LootJS's own conditions and actions get proper tooltips, the same way vanilla conditions and functions do.
+- Loot functions of a modification, such as `limitCount`, appear on every drop LootJS applies them to — the table's own drops as well as the ones the modification added, replaced or modified — and the shown count includes them.
 - Side effects of a modification — experience drops, explosions and lightning strikes — appear as modifiers on the
   loot the modification adds after them, with their values (the amount of experience; the explosion's radius, what
   it does to blocks and whether it starts fires; whether the lightning hurts the entity).
