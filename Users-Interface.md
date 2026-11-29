@@ -19,7 +19,8 @@ individual entries. Branch lines connect a parent to its children, so a nested s
   binomial, …), or when a conditional count modifier can widen it. How a count or chance is read in the tooltip is
   described in [Numbers](#numbers).
 - **Composite entries** — alternatives (first match wins), groups and sequences keep their own sub-branch, because
-  which of their children actually drops depends on the conditions inside them.
+  which of their children actually drops depends on the conditions inside them. The chance of an alternative includes
+  the odds that every alternative before it misses its random chance, such as gravel dropping only when flint does not.
 
 ## Tooltips
 
