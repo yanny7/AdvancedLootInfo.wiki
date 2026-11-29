@@ -101,7 +101,7 @@ on:
 
 - `AddOperation(predicate, node)` — adds a node to the matched loot,
 - `RemoveOperation(predicate, factory)` — replaces a matched node with a "removed" rendering,
-- `ReplaceOperation(predicate, factory)` — replaces a matched node with one or more other nodes.
+- `ReplaceOperation(predicate, factory)` — replaces a matched node with one or more other nodes; an empty list removes it.
 
 These are the same operations ALI's own GLM support and the LootJS module build, so a modifier registered this way
 is displayed exactly like a built-in one.
