@@ -49,7 +49,11 @@ Counts, chances, rolls and trade prices show more than their range:
   per case, each with its condition below it. The first case that applies wins; the following ones start with
   *otherwise*. From 26.3 a loot table can also pick a value by a condition itself, shown the same way, and a
   scoreboard or stored value lists the fallback used when the score or the stored value does not exist as its
-  *otherwise* row.
+  *otherwise* row. A chance that depends on whether another entry of the same pool can drop — an entry with a
+  condition of its own, such as fishing treasure only in open water — is shown the same way, one row per such entry;
+  when that condition is a random chance, the chance is worked into the value instead. An entry with a condition of its
+  own, such as a froglight dropped only when a frog of one variant kills the magma cube, counts as the only one of
+  those entries that can drop.
 - **Random choice** — a value picked from a few alternatives with fixed odds lists each alternative with its share,
   `2 (10%)`.
 - **Chart** — under a value that has a most likely value, a small chart of how often each value comes up: the

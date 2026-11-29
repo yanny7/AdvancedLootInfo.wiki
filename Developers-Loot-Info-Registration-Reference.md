@@ -29,8 +29,9 @@ public static IDataNode getMyEntryNode(IServerUtils utils, MyEntry entry, Number
 }
 ```
 
-The factory receives the raw chance and the pool's total weight as `NumberExpr`s (the entry's own weight has to be
-applied against it), the condition tooltips the `NumberExpr.Branch`es in those expressions point at
+The factory receives the raw chance and the weight its entry is weighed against in the pool as `NumberExpr`s (the
+entry's own weight has to be applied against it; entries with conditions of their own count in it only when those
+pass, so it can hold `Cond` branches and random terms that `NodeUtils.getChance` resolves), the condition tooltips the `NumberExpr.Branch`es in those expressions point at
 (`chanceConditions`), plus the functions and conditions inherited from the pool. If your entry produces plain items,
 build an `ItemNode` (`float` chance, `NumberExpr` count, item or tag, tooltip, functions, conditions); if it is a
 composite entry with children, extend `ListNode` — see [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).

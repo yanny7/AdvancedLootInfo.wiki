@@ -679,7 +679,7 @@ public class MyModNodes {
 > }
 > ```
 
-- The factory gets what the pool knows about this spot: the chance and the total weight of the pool, the
+- The factory gets what the pool knows about this spot: the chance and the weight this entry is weighed against, the
   conditions behind the chance, and the functions and conditions inherited from above. A composite passes them on
   to its children, adding its own condition and function — exactly what ALI's own group entry does.
   `utils.unwrapCondition` / `unwrapFunction` split a combined `all_of` / `sequence` into the list ALI works with.
