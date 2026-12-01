@@ -400,8 +400,9 @@ public class MyModLoot {
 > public net.minecraft.world.level.storage.loot.entries.ComposableEntryContainer
 > ```
 
-Without a plugin ALI knows nothing about the entry: it weighs nothing in its pool, references inside it are not
-followed, and it is shown as an unsupported entry, with nothing more than its JSON. One registration fixes all of it.
+Because it extends vanilla's `CompositeEntryBase`, ALI already rolls its children as a group and follows references
+inside it, so the rest of the loot table is right. Only the entry itself is missing: without a plugin it is shown as
+an unsupported entry, with nothing more than its JSON, and its children are not shown at all.
 
 ## Step 1 — the dependency and the translation keys
 

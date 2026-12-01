@@ -56,8 +56,10 @@ the inherited conditions are already accounted for by the entries and the pool a
 be listed as its predicates. A condition is turned into a probability by
 [`registerConditionProbability`](#registerconditionprobability).
 
-An entry type with no expander weighs nothing in its pool and is shown as an unsupported entry, with nothing more
-than its JSON; references inside it are not followed. Lookup is by exact class.
+An entry type with no expander is shown as an unsupported entry, with nothing more than its JSON. It still takes part
+in the roll the way its vanilla base class does: a subclass of the singleton entry with its own weight, a subclass of
+the composite entry base as a group of its children, whose references ALI follows; any other entry weighs nothing.
+Lookup is by exact class.
 
 ### `registerEntryTooltip`
 
