@@ -3,7 +3,7 @@
 A complete, minimal plugin that gives a loot entry of your own mod its own node in the loot tree — the server half
 that is built and sent, and the client half that draws it. Works on every loader. The reference behind every step
 is [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets) and
-[Registration Reference → registerEntry](Developers-Loot-Info-Registration-Reference#registerentry); this page only
+[Registration Reference → registerEntryExpander](Developers-Loot-Info-Registration-Reference#registerentryexpander); this page only
 puts the pieces together.
 
 A node of your own is rarely needed for a single item — an entry that drops one item or tag builds ALI's `ItemNode`
@@ -400,12 +400,8 @@ public class MyModLoot {
 > public net.minecraft.world.level.storage.loot.entries.ComposableEntryContainer
 > ```
 
-Because it extends vanilla's `CompositeEntryBase`, ALI already knows its weight and its children —
-that is enough for the loot table to be scanned and for references inside it to be followed. Only the node is
-missing: without one, the entry is shown as an unsupported entry, with nothing more than its JSON.
-
-An entry that does **not** extend `CompositeEntryBase` registers the two itself, with
-[`registerEntryWeight` and `registerEntryChildren`](Developers-Loot-Info-Registration-Reference).
+Without a plugin ALI knows nothing about the entry: it weighs nothing in its pool, references inside it are not
+followed, and it is shown as an unsupported entry, with nothing more than its JSON. One registration fixes all of it.
 
 ## Step 1 — the dependency and the translation keys
 
@@ -602,13 +598,12 @@ public class RepeatNode extends ListNode {
 package com.example.mymod.ali;
 
 import com.example.mymod.loot.RepeatEntry;
-import com.yanny.aci.api.NumberExpr;
 import com.yanny.aci.tooltip.TooltipBuilder;
 import com.yanny.aci.tooltip.TooltipNode;
-import com.yanny.ali.api.IDataNode;
 import com.yanny.ali.api.IServerUtils;
+import com.yanny.ali.api.LootModel;
+import com.yanny.ali.plugin.common.NodeUtils;
 import net.minecraft.core.Holder;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -616,25 +611,26 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class MyModNodes {
-    public static IDataNode getRepeatNode(IServerUtils utils, RepeatEntry entry, NumberExpr chance, NumberExpr sumWeight,
-                                          List<TooltipNode> chanceConditions, List<LootItemFunction> functions,
-                                          List<LootItemCondition> conditions) {
-        List<LootItemCondition> allConditions = Stream.concat(conditions.stream(), entry.getCondition().stream()
-                .filter(Holder::isBound).flatMap((c) -> utils.unwrapCondition(utils, c.value()).stream())).toList();
-        List<LootItemFunction> allFunctions = Stream.concat(functions.stream(), entry.getModifier().stream()
-                .filter(Holder::isBound).flatMap((f) -> utils.unwrapFunction(utils, f.value()).stream())).toList();
-        List<TooltipNode> sharedChanceConditions = List.copyOf(chanceConditions);
+    public static LootModel expandRepeat(IServerUtils utils, RepeatEntry entry, List<LootItemFunction> functions,
+                                         List<LootItemCondition> conditions) {
+        List<LootItemCondition> own = entry.getCondition().stream().filter(Holder::isBound).map(Holder::value).toList();
+        List<LootItemCondition> allConditions = Stream.concat(conditions.stream(),
+                own.stream().flatMap((c) -> utils.unwrapCondition(utils, c).stream())).toList();
+        List<LootItemFunction> allFunctions = Stream.concat(entry.getModifier().stream().filter(Holder::isBound)
+                .flatMap((f) -> utils.unwrapFunction(utils, f.value()).stream()), functions.stream()).toList();
+        List<LootModel> children = entry.getChildren().stream()
+                .map((child) -> utils.expandEntry(utils, child, allFunctions, allConditions))
+                .toList();
         TooltipNode tooltip = TooltipBuilder.array((b) -> {
             b.add(utils.getValueTooltip(utils, entry.getTimes()).build(MyLang.TIMES));
         }, MyLang.REPEAT).build();
-        RepeatNode node = new RepeatNode(entry.getTimes(), tooltip);
 
-        for (LootPoolEntryContainer child : entry.getChildren()) {
-            node.addChildren(utils.getEntryFactory(utils, child)
-                    .create(utils, child, chance, sumWeight, sharedChanceConditions, allFunctions, allConditions));
-        }
+        return new LootModel.Composite(LootModel.Mode.ALL, NodeUtils.getProbability(utils, own), children, (nodes) -> {
+            RepeatNode node = new RepeatNode(entry.getTimes(), tooltip);
 
-        return node;
+            nodes.forEach(node::addChildren);
+            return node;
+        });
     }
 }
 ```
@@ -646,12 +642,11 @@ public class MyModNodes {
 > package com.example.mymod.ali;
 >
 > import com.example.mymod.loot.RepeatEntry;
-> import com.yanny.aci.api.NumberExpr;
 > import com.yanny.aci.tooltip.TooltipBuilder;
 > import com.yanny.aci.tooltip.TooltipNode;
-> import com.yanny.ali.api.IDataNode;
 > import com.yanny.ali.api.IServerUtils;
-> import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+> import com.yanny.ali.api.LootModel;
+> import com.yanny.ali.plugin.common.NodeUtils;
 > import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 > import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 >
@@ -659,32 +654,36 @@ public class MyModNodes {
 > import java.util.stream.Stream;
 >
 > public class MyModNodes {
->     public static IDataNode getRepeatNode(IServerUtils utils, RepeatEntry entry, NumberExpr chance, NumberExpr sumWeight,
->                                           List<TooltipNode> chanceConditions, List<LootItemFunction> functions,
->                                           List<LootItemCondition> conditions) {
+>     public static LootModel expandRepeat(IServerUtils utils, RepeatEntry entry, List<LootItemFunction> functions,
+>                                          List<LootItemCondition> conditions) {
 >         List<LootItemCondition> allConditions = Stream.concat(conditions.stream(), entry.getConditions().stream()).toList();
->         List<TooltipNode> sharedChanceConditions = List.copyOf(chanceConditions);
+>         List<LootModel> children = entry.getChildren().stream()
+>                 .map((child) -> utils.expandEntry(utils, child, functions, allConditions))
+>                 .toList();
 >         TooltipNode tooltip = TooltipBuilder.array((b) -> {
 >             b.add(utils.getValueTooltip(utils, entry.getTimes()).build(MyLang.TIMES));
 >         }, MyLang.REPEAT).build();
->         RepeatNode node = new RepeatNode(entry.getTimes(), tooltip);
 >
->         for (LootPoolEntryContainer child : entry.getChildren()) {
->             node.addChildren(utils.getEntryFactory(utils, child)
->                     .create(utils, child, chance, sumWeight, sharedChanceConditions, functions, allConditions));
->         }
+>         return new LootModel.Composite(LootModel.Mode.ALL, NodeUtils.getProbability(utils, entry.getConditions()), children, (nodes) -> {
+>             RepeatNode node = new RepeatNode(entry.getTimes(), tooltip);
 >
->         return node;
+>             nodes.forEach(node::addChildren);
+>             return node;
+>         });
 >     }
 > }
 > ```
 
-- The factory gets what the pool knows about this spot: the chance and the weight this entry is weighed against, the
-  conditions behind the chance, and the functions and conditions inherited from above. A composite passes them on
-  to its children, adding its own condition and function — exactly what ALI's own group entry does.
-  `utils.unwrapCondition` / `unwrapFunction` split a combined `all_of` / `sequence` into the list ALI works with.
-- **`utils.getEntryFactory(utils, child)`** builds each child with whatever is registered for it — vanilla items,
+- The expander says what the entry is, not how likely it drops: ALI works out every chance from the whole loot
+  table. It gets the functions and conditions inherited from above and passes them on to its children, adding its
+  own — exactly what ALI's own group entry does. Its own condition becomes the composite's guard,
+  `NodeUtils.getProbability`, random chances included; the inherited ones only reach the children's nodes, as
+  their predicates. `utils.unwrapCondition` / `unwrapFunction` split a combined `all_of` / `sequence` into the list
+  ALI works with.
+- **`utils.expandEntry(utils, child, …)`** expands each child with whatever is registered for it — vanilla items,
   tags, nested composites, other mods' entries — so your node never needs to know what its children are.
+- **`LootModel.Mode.ALL`** offers every child that passes its own conditions, as the entry does; the factory gets
+  the built children, already carrying their chances, and wraps them in the node.
 - The children keep their own counts; the node only states the rule (*Repeat: Times: 3*). Anything that has to be
   computed on the client, such as the multiplied count, would go into the node's own data instead.
 
@@ -722,7 +721,7 @@ public class MyModAliPlugin implements IPlugin {
 
     @Override
     public void registerServer(IServerRegistry registry) {
-        registry.registerEntry(RepeatEntry.class, MyModNodes::getRepeatNode);
+        registry.registerEntryExpander(RepeatEntry.class, MyModNodes::expandRepeat);
     }
 }
 ```

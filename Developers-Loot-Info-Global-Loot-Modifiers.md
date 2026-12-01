@@ -29,13 +29,13 @@ The getter has the shape `BiFunction<IServerUtils, T, Optional<IPageLootModifier
 `Optional.empty()` means "this instance adds nothing displayable" and is a valid answer.
 
 Building the `IPageLootModifier` by hand is rarely necessary. Hand the modifier itself and its own conditions to
-`GlobalLootModifierUtils.getLootModifier(utils, modifier, conditions, operationSupplier)` instead and ALI judges it
+`GlobalLootModifierUtils.getLootModifier(utils, modifier, conditions, modificationSupplier)` instead and ALI judges it
 against every page for you, reading the conditions to decide where it can and cannot apply:
 
 ```java
 public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
     return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, NodeUtils.unwrapConditions(utils, modifier.getCondition()),
-            (page, conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
+            (page, conditions) -> List.of(new Modification.Add(NodeUtils.getProbability(utils, conditions), myTable(utils, conditions, modifier)))));
 }
 ```
 
@@ -49,11 +49,11 @@ list ALI works with.
 > ```java
 > public static Optional<IPageLootModifier> getAddItemModifier(IServerUtils utils, MyAddItemModifier modifier) {
 >     return Optional.of(GlobalLootModifierUtils.getLootModifier(utils, modifier, Arrays.asList(modifier.getConditions()),
->             (page, conditions) -> List.of(new IOperation.AddOperation((stack) -> true, myNode(utils, conditions, modifier)))));
+>             (page, conditions) -> List.of(new Modification.Add(NodeUtils.getProbability(utils, conditions), myTable(utils, conditions, modifier)))));
 > }
 > ```
 
-The operation supplier is called per page, with that page (`LootPage` — its table id, its loot parameters, and the
+The modification supplier is called per page, with that page (`LootPage` — its table id, its loot parameters, and the
 blocks or entity types it stands for) and the conditions still worth showing there: a condition the page fully
 accounts for is left out, because the page already says it.
 
@@ -90,21 +90,32 @@ An `IPageLootModifier` answers two questions, both about one page:
 | Member | Meaning |
 |---|---|
 | `PageMatch test(LootPage page)` | whether it applies here — `Match.YES`, `Match.NO`, or `Match.UNKNOWN` when nothing settles it — together with the conditions this page does not already account for |
-| `List<IOperation> getOperations(LootPage page, PageMatch match)` | what it does there, given the result of `test` for the same page |
+| `List<Modification> getModifications(LootPage page, PageMatch match)` | what it does there, given the result of `test` for the same page |
 
 `PageMatch.NO` is the ready-made answer for a page the modifier never applies to. A hand-built modifier that has no
-conditions to hide passes all of its conditions as the unexplained ones, and the operations then show them in the
+conditions to hide passes all of its conditions as the unexplained ones, and the modifications then show them in the
 tooltip.
 
-`IOperation` is a sealed set of three records, each carrying a `Predicate<ItemStack>` selecting the stacks it acts
-on:
+## Modifications
 
-- `AddOperation(predicate, node)` — adds a node to the matched loot,
-- `RemoveOperation(predicate, factory)` — replaces a matched node with a "removed" rendering,
-- `ReplaceOperation(predicate, factory)` — replaces a matched node with one or more other nodes; an empty list removes it.
+A `Modification` (`com.yanny.ali.api`) says what a modifier does to the loot, not how it is drawn: ALI puts the
+modifications into the loot table's [model](Developers-Loot-Info-Registration-Reference#registerentryexpander) before
+it works out any chance, so the items a modifier touches get exact chances, with a row per condition like any other
+drop. Each one carries an `event`, the `Prob` that the modifier fires — usually
+`NodeUtils.getProbability(utils, conditions)` over the conditions the page leaves unexplained:
 
-These are the same operations ALI's own GLM support and the LootJS module build, so a modifier registered this way
-is displayed exactly like a built-in one.
+- `Add(event, table)` — adds the loot of a `LootModel.Table`, rolled when the event happens, so each added item's
+  chance is the event's times its own.
+- `Remove(event, target)` — removes every item the `Predicate<ItemStack>` accepts; a tag is matched only when the
+  predicate accepts every member. The item keeps the rest of its chance — with a non-random event, a row of its own
+  where it is gone.
+- `Replace(event, target, factory)` — replaces those items with the node the factory builds from the original node
+  and the chance of the replacement. Both are shown under a modified node, unless the event always happens.
+
+Modifications apply in order, each to what the previous ones left; an item a modification adds or puts in place is
+never matched by a later one. A factory or target that throws leaves the item as it was, logged once. These are the
+same modifications ALI's own GLM support and the LootJS module build, so a modifier registered this way is displayed
+exactly like a built-in one.
 
 A modifier is **bound** on a page when nothing answers `Match.NO` there and at least one condition — or the
 modifier itself — answers `Match.YES`. A modifier that comes out `Match.UNKNOWN` everywhere, pointing at nothing in
@@ -112,14 +123,14 @@ particular and deciding at runtime, is shown only with `showUnboundedGlobalLootM
 since one such modifier can otherwise appear on hundreds of pages; it then lands wherever nothing rules it out.
 
 A bound modifier is also checked against the items of the page before it is attached: it is kept when one of its
-operations matches an item that page can produce, or when the page produces no items at all. A modifier that
+modifications targets an item that page can produce, or when the page produces no items at all. A modifier that
 matches nothing anywhere is dropped, and the count of those is logged at startup.
 
 ## Non-GLM loot injection
 
 If your mod injects loot without the datapack GLM system (including anything on Fabric), do not use this
 interface. Use `registerLootModifiers` on `IServerRegistry` instead. Those are `ILootModifier`s — the same
-`IOperation`s, but bound to a block, an entity type or one loot table by hand instead of being judged per page —
+`Modification`s, but bound to a block, an entity type or one loot table by hand instead of being judged per page —
 and they are registered directly:
 
 ```java

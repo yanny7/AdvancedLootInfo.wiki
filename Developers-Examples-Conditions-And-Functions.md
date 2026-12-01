@@ -565,7 +565,7 @@ public class MyModAliPlugin implements IPlugin {
     @Override
     public void registerServer(IServerRegistry registry) {
         registry.registerConditionTooltip(RainChanceCondition.class, MyModTooltips::getRainChanceTooltip);
-        registry.registerChanceModifier(RainChanceCondition.class, MyModTooltips::applyRainChance);
+        registry.registerConditionProbability(RainChanceCondition.class, MyModTooltips::getRainChanceProbability);
 
         registry.registerFunctionTooltip(AddBonusFunction.class, MyModTooltips::getAddBonusTooltip);
         registry.registerCountModifier(AddBonusFunction.class, MyModTooltips::applyAddBonus);
@@ -590,6 +590,7 @@ import com.yanny.aci.api.NumberExpr;
 import com.yanny.aci.tooltip.TooltipBuilder;
 import com.yanny.aci.tooltip.TooltipNode;
 import com.yanny.ali.api.IServerUtils;
+import com.yanny.ali.api.Prob;
 
 import java.util.List;
 
@@ -600,9 +601,10 @@ public class MyModTooltips {
         }, MyLang.RAIN_CHANCE);
     }
 
-    public static NumberExpr applyRainChance(IServerUtils utils, RainChanceCondition condition, NumberExpr chance,
-                                             List<TooltipNode> conditions) {
-        return NumberExpr.mul(chance, NumberExpr.constant(condition.getProbability()));
+    public static Prob getRainChanceProbability(IServerUtils utils, RainChanceCondition condition) {
+        Prob raining = Prob.atom(utils.getConditionTooltip(utils, condition).build());
+
+        return Prob.and(List.of(raining, Prob.chance(NumberExpr.constant(condition.getProbability()))));
     }
 
     public static TooltipBuilder getAddBonusTooltip(IServerUtils utils, AddBonusFunction function) {
@@ -646,9 +648,11 @@ What each part does:
   a condition or a list of them — into a line, using the same rendering ALI uses for vanilla. An empty value (an
   absent condition or an empty list of predicates, say) leaves no line behind. More on building tooltips in
   [Tooltips](Developers-Tooltips).
-- **`registerChanceModifier`** tells ALI what the condition does to the chance of the drop: it gets the chance so
-  far, as a fraction, and returns the new one. Without it the chance shown ignores your condition. The rain part
-  cannot be known in advance; the tooltip states it, the chance covers the part that can be computed.
+- **`registerConditionProbability`** tells ALI how likely the condition is to pass, as a `Prob`. The random part is
+  `Prob.chance`, a fraction. The rain part cannot be known in advance: it is an event the world decides,
+  `Prob.atom`, labelled by the condition's own tooltip, and the drop chance shows a row for it, with the rain and
+  otherwise. Without a probability the whole condition is such an event, and the random part is missing from the
+  chance.
 - **`registerCountModifier`** does the same for the count: it gets the count so far and returns the new one. Read a
   number provider through `utils.convertContextInt` (or `convertContextFloat` for a `ContextFloatProvider`; up to
   26.2 `convertIntNumber` or `convertNumber`, whichever one your function calls on it) and hand it the
@@ -668,7 +672,8 @@ item; a condition or function that only wraps others registers an unwrapper. Bot
 
 Start the game with ALI and a recipe viewer and open a loot table that uses your condition or function. Hovering the
 item shows *Rain Chance:* and *Add Bonus:* with their values instead of an *Auto-detected* dump, and the chance and
-count lines already include them. A count or chance modifier that throws is logged and turns only that value into
-`? (<type>)` — the rest of the loot table is still shown.
+count lines already include them. A count modifier that throws is logged and turns only that value into
+`? (<type>)`, and a probability that throws turns the condition into an event — the rest of the loot table is still
+shown.
 
 Questions: [Discord](https://discord.gg/HauMDpbkNN).

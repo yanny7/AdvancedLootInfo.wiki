@@ -10,56 +10,58 @@ lookup and superclass-walking value lookup.
 
 ## Loot entries
 
-### `registerEntry`
+### `registerEntryExpander`
 
-Turns your `LootPoolEntryContainer` into a node of the displayed tree.
+Describes what your `LootPoolEntryContainer` can drop, as a piece of ALI's loot model. ALI builds the model of a
+whole loot table — its pools, the tables it references and the global loot modifiers acting on it — and works out
+every chance from it at once, weights, conditions, alternatives and luck included. An expander therefore never
+computes a chance: it says what the entry is, and builds its node from the chance it is handed.
 
 ```java
-registry.registerEntry(MyEntry.class, MyNodes::getMyEntryNode);
+registry.registerEntryExpander(MyEntry.class, MyNodes::expandMyEntry);
 ```
 
+An entry dropping one item that extends vanilla's singleton entry reuses ALI's item model, which also reads the
+entry's weight, quality, conditions and functions:
+
 ```java
-public static IDataNode getMyEntryNode(IServerUtils utils, MyEntry entry, NumberExpr chance, NumberExpr sumWeight,
-                                       List<TooltipNode> chanceConditions,
-                                       List<LootItemFunction> functions, List<LootItemCondition> conditions) {
-    // combine the entry's own functions/conditions with the inherited ones,
-    // compute the final chance from chance, sumWeight and utils.getEntryWeight(utils, entry, ...),
-    // then build a node - reusing ALI's ItemNode is usually enough
-    return new ItemNode(finalChance, count, itemStack, tooltip, allFunctions, allConditions);
+public static LootModel expandMyEntry(IServerUtils utils, MyEntry entry, List<LootItemFunction> functions,
+                                      List<LootItemCondition> conditions) {
+    return NodeUtils.getItemModel(utils, entry, 1,
+            (allFunctions) -> Either.left(TooltipUtils.getItemStack(utils, entry.stack().copy(), allFunctions)),
+            functions, conditions);
 }
 ```
 
-The factory receives the raw chance and the weight its entry is weighed against in the pool as `NumberExpr`s (the
-entry's own weight has to be applied against it; entries with conditions of their own count in it only when those
-pass, so it can hold `Cond` branches and random terms that `NodeUtils.getChance` resolves), the condition tooltips the `NumberExpr.Branch`es in those expressions point at
-(`chanceConditions`), plus the functions and conditions inherited from the pool. If your entry produces plain items,
-build an `ItemNode` (`float` chance, `NumberExpr` count, item or tag, tooltip, functions, conditions); if it is a
-composite entry with children, extend `ListNode` — see [Nodes and Widgets](Developers-Loot-Info-Nodes-And-Widgets).
+The expander receives the functions and conditions inherited from the pool and from the entries around it, and
+returns one of three kinds of `LootModel` (`com.yanny.ali.api`):
 
-### `registerEntryWeight`
+- **`LootModel.Leaf(guard, weight, multiplicity, item, factory)`** — one candidate of the pool roll. `weight` is a
+  `NumberExpr`, so it may depend on luck (`NodeUtils.getWeight` does vanilla's `weight + quality × luck`);
+  `multiplicity` is how many candidates of that weight it offers, `1` unless it is something like a tag that drops one
+  of its items. `item` is the stack or tag the leaf stands for, which global loot modifiers match against, or `null`
+  for anything else. The `factory` receives the final chance of the whole leaf and of one of its candidates, as
+  `LootCount`s, and builds the node — an `ItemNode` for plain items; it multiplies nothing in.
+- **`LootModel.Composite(mode, guard, children, factory)`** — an entry holding others: `Mode.ALL` offers every child
+  that passes (vanilla's group), `Mode.SEQUENCE` stops at the first child that fails, `Mode.FIRST` takes the first
+  child that passes (vanilla's alternatives). The factory receives the built children, in order, without those that
+  cannot drop. Expand each child with `utils.expandEntry(utils, child, functions, conditions)`, so a child of any type
+  is handled by whatever is registered for it.
+- **`LootModel.SubTable(guard, weight, table, id, factory)`** — a whole loot table rolled as one candidate.
+  `NodeUtils.getReferenceModel(utils, tableId, guard, weight, functions, conditions, factory)` builds one for a table
+  id, with a missing or recursive table shown as such, and ALI follows the references it finds there.
 
-Says how much weight your entry type takes in its pool, as a `NumberExpr`. An entry type with no weight registered
-weighs `0`. Lookup walks superclasses; ALI already covers vanilla's singleton, composite and alternatives entry
-bases, so only an entry type outside those needs it:
+The `guard` is the `Prob` that the entry's **own** conditions pass, `NodeUtils.getProbability(utils, ownConditions)`;
+the inherited conditions are already accounted for by the entries and the pool around it and only reach the node, to
+be listed as its predicates. A condition is turned into a probability by
+[`registerConditionProbability`](#registerconditionprobability).
 
-```java
-registry.registerEntryWeight(MyEntry.class, (utils, entry, conditions) -> NumberExpr.constant(entry.weight()));
-```
-
-A factory reads it back with `utils.getEntryWeight(utils, entry, conditions)`.
-
-### `registerEntryChildren`
-
-Lists the entries your composite entry contains, so ALI finds the loot tables referenced from inside it. Vanilla's
-composite entries are already covered. Lookup walks superclasses:
-
-```java
-registry.registerEntryChildren(MyCompositeEntry.class, (utils, entry) -> entry.children());
-```
+An entry type with no expander weighs nothing in its pool and is shown as an unsupported entry, with nothing more
+than its JSON; references inside it are not followed. Lookup is by exact class.
 
 ### `registerEntryTooltip`
 
-Describes the entry itself as tooltip text. `registerEntry` decides how an entry becomes a node of the tree;
+Describes the entry itself as tooltip text. `registerEntryExpander` decides how an entry becomes a node of the tree;
 `registerEntryTooltip` decides how it reads when it is written *into* a tooltip instead — an entry nested in
 another entry's `Entries:` list, or one carried by a function that fills a container.
 
@@ -288,15 +290,26 @@ A function carrying its own conditions is handled by ALI: the count splits into 
 plain random chance, into a weighted choice between the modified and the original count). A modifier that throws
 turns only that value into `? (<function type>)`, logged — the loot table is still shown.
 
-### `registerChanceModifier`
+### `registerConditionProbability`
 
-A condition that changes the drop chance (a random chance, a bonus per enchantment level, …), so the tree can show
-the resulting probability. The chance is a fraction (`0.25`), rendered as a percent.
+A condition whose outcome is random (a random chance, a bonus per enchantment level, …) says how likely it is to
+pass, so the tree can show the resulting drop chance:
 
 ```java
-registry.registerChanceModifier(MyChanceCondition.class, (utils, condition, chance, conditions) ->
-        NumberExpr.mul(chance, NumberExpr.constant(condition.probability())));
+registry.registerConditionProbability(MyChanceCondition.class, (utils, condition) ->
+        Prob.chance(NumberExpr.constant(condition.probability())));
 ```
+
+A `Prob` (`com.yanny.ali.api`) is the chance that one test passes. `Prob.chance(value)` passes with the value, a
+fraction clamped to `0`–`1`, which may depend on an enchantment level (`NumberExpr.level`) like any other number;
+`Prob.not`, `Prob.and` and `Prob.or` combine others, so a condition wrapping conditions combines theirs, read with
+`utils.getConditionProbability(utils, term)`. Every random test draws its own number, which is what lets ALI work
+the chances out exactly.
+
+A condition with no probability registered is a non-random **event**: something the world decides, such as the
+weather or who killed the mob. The chance of a drop that depends on one shows a row for each case — the condition
+holding, and otherwise. Register a probability only for a condition with randomness of its own; one that throws
+counts as an event, logged.
 
 ### `registerItemStackModifier`
 
@@ -309,7 +322,8 @@ registry.registerItemStackModifier(MyEnchantFunction.class, (utils, fun, stack) 
 
 ### `registerFunctionUnwrapper` / `registerConditionUnwrapper`
 
-For a function or condition that only wraps others. ALI applies count, chance and item modifiers per class, so a
+For a function or condition that only wraps others. ALI applies count modifiers, condition probabilities and item
+modifiers per class, so a
 `set_count` inside your wrapper would otherwise be ignored. An unwrapper returns the functions or conditions the
 wrapper applies, and ALI treats them as if they stood in the wrapper's place. It unwraps recursively, so a returned
 wrapper is unwrapped again. A wrapper nested inside another condition or function is still shown as itself in the
@@ -587,8 +601,9 @@ no override answers for keeps the levels it was registered with. The trader keep
 
 ### `registerLootModifiers`
 
-For loot your mod injects outside of loot tables and outside the Forge/NeoForge GLM system. The returned
-`ILootModifier`s are applied to the matching block/entity/table nodes.
+For loot your mod injects outside of loot tables and outside the Forge/NeoForge GLM system. Each returned
+`ILootModifier` names the block, entity type or loot table it applies to and what it does there, as
+[`Modification`s](Developers-Loot-Info-Global-Loot-Modifiers#modifications).
 
 ```java
 registry.registerLootModifiers((utils) -> MyLootRegistry.all().stream()

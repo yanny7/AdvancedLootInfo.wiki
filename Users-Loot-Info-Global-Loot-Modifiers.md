@@ -10,7 +10,9 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 
 - The extra entries appear in the loot tree of every table the modifier matches.
 - The modifier's own conditions (what state the block is in, which tool was used, …) are shown like ordinary
-  conditions, so you can tell when the extra drop actually happens. The condition that merely picks the block, mob
+  conditions, so you can tell when the extra drop actually happens, and its random chances are part of the chances
+  shown. A drop the modifier replaces or removes only sometimes keeps the rest of its chance, see
+  [Interface](Users-Interface#reading-the-tree). The condition that merely picks the block, mob
   or loot table is not repeated — the page you are looking at already says it.
 - If ALI does not recognise the modifier, it is still shown — as its raw data under an **Auto-detected** heading (see [Interface](Users-Interface)), with its conditions shown as above.
 
@@ -29,7 +31,7 @@ block that only drops itself (`hideDefaultBlockLoot`).
 Some modifiers are selected by no page at all: they apply everywhere and decide at runtime, by looking at the
 dropped item. Those are hidden by default, because a single one of them would otherwise appear on hundreds of
 pages. Set `showUnboundedGlobalLootModifiers` to `true` in the [config](Users-Loot-Info-Configuration) to see them;
-they then appear wherever nothing rules them out and one of their operations matches an item of the page.
+they then appear wherever nothing rules them out and they change an item of the page.
 
 ## Limits
 

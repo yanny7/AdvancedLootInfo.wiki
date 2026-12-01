@@ -20,7 +20,16 @@ individual entries. Branch lines connect a parent to its children, so a nested s
   described in [Numbers](#numbers).
 - **Composite entries** — alternatives (first match wins), groups and sequences keep their own sub-branch, because
   which of their children actually drops depends on the conditions inside them. The chance of an alternative includes
-  the odds that every alternative before it misses its random chance, such as gravel dropping only when flint does not.
+  the odds that every alternative before it misses its random chance, such as gravel dropping only when flint does not;
+  an entry of a sequence drops only when every entry before it does.
+- **Reference** — a reference to another loot table shows its own chance, and the chances of the drops inside it
+  already include it. A drop whose conditions cannot hold together with the reference's shows `0%`.
+- **Tag** — a tag entry that drops one of its items shows the chance of the tag and, as `Chance per item`, the chance
+  of each item.
+- **Modified drop** — a drop that a [global loot modifier](Users-Loot-Info-Global-Loot-Modifiers) or a
+  [LootJS](Users-Loot-Info-LootJS) script replaces only sometimes is shown twice: as what it turns into, with the
+  chance that happens, and as itself, with the rest of its chance. One that is removed only sometimes keeps the rest
+  of its chance, with a `0%` row where the removal's condition holds.
 
 ## Tooltips
 
@@ -50,11 +59,13 @@ Counts, chances, rolls and trade prices show more than their range:
   per case, each with its condition below it. The first case that applies wins; the following ones start with
   *otherwise*. From 26.3 a loot table can also pick a value by a condition itself, shown the same way, and a
   scoreboard or stored value lists the fallback used when the score or the stored value does not exist as its
-  *otherwise* row. A chance that depends on whether another entry of the same pool can drop — an entry with a
-  condition of its own, such as fishing treasure only in open water — is shown the same way, one row per such entry;
-  when that condition is a random chance, the chance is worked into the value instead. An entry with a condition of its
-  own, such as a froglight dropped only when a frog of one variant kills the magma cube, counts as the only one of
-  those entries that can drop.
+  *otherwise* row. A chance that depends on a condition the world decides — who killed the mob, the tool, the
+  biome, or whether another entry of the same pool can drop, such as fishing treasure only in open water — is shown
+  the same way, one row per condition; where two of them together give another value than each alone, the
+  combination gets a row of its own (`All Of`), such as fishing junk in a jungle in open water. Random chances are
+  always worked into the value, also when an entry's condition mixes them with other conditions. An entry with a
+  condition of its own, such as a froglight dropped only when a frog of one variant kills the magma cube, counts as
+  the only one of the conditioned entries of its pool that can drop.
 - **Random choice** — a value picked from a few alternatives with fixed odds lists each alternative with its share,
   `2 (10%)`.
 - **Chart** — under a value that has a most likely value, a small chart of how often each value comes up: the
