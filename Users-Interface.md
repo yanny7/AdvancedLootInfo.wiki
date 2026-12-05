@@ -25,7 +25,8 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 - **Reference** — a reference to another loot table shows its own chance, and the chances of the drops inside it
   already include it. A drop whose conditions cannot hold together with the reference's shows `0%`.
 - **Tag** — a tag entry that drops one of its items shows the chance of the tag and, as `Chance per item`, the chance
-  of each item.
+  of each item. From 26.3 such an entry can list its items instead of naming a tag, and a reference can list several
+  loot tables; each item or table is then shown on its own, with its own chance.
 - **Modified drop** — a drop that a [global loot modifier](Users-Loot-Info-Global-Loot-Modifiers) or a
   [LootJS](Users-Loot-Info-LootJS) script replaces only sometimes is shown twice: as what it turns into, with the
   chance that happens, and as itself, with the rest of its chance. One that is removed only sometimes keeps the rest
@@ -57,7 +58,8 @@ Counts, chances, rolls and trade prices show more than their range:
   value on its own line and one row per level below it, each in its own color: `Looting II: 0 to 4  ~2 (33%)`.
 - **Conditions** — a count that depends on a condition (only when killed by a player, only on fire, …) gets one row
   per case, each with its condition below it. The first case that applies wins; the following ones start with
-  *otherwise*. From 26.3 a loot table can also pick a value by a condition itself, shown the same way, and a
+  *otherwise*. From 26.3 a loot table can also pick a value by a condition itself, shown the same way — or as a
+  random choice (see below) when every condition it tests is a random chance with fixed odds — and a
   scoreboard or stored value lists the fallback used when the score or the stored value does not exist as its
   *otherwise* row. A chance that depends on a condition the world decides — who killed the mob, the tool, the
   biome, or whether another entry of the same pool can drop, such as fishing treasure only in open water — is shown

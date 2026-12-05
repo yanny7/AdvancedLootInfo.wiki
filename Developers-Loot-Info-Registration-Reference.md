@@ -56,6 +56,10 @@ the inherited conditions are already accounted for by the entries and the pool a
 be listed as its predicates. A condition is turned into a probability by
 [`registerConditionProbability`](#registerconditionprobability).
 
+> **From 26.3** an entry holds one optional condition `Holder` instead of a list; `NodeUtils.getProbability(utils,
+> entry.condition)` takes it directly, and `NodeUtils.getAllConditions(utils, entry, conditions)` /
+> `getAllFunctions(utils, entry, functions)` take `utils`, since they unwrap the entry's condition and modifier.
+
 An entry type with no expander is shown as an unsupported entry, with nothing more than its JSON. It still takes part
 in the roll the way its vanilla base class does: a subclass of the singleton entry with its own weight, a subclass of
 the composite entry base as a group of its children, whose references ALI follows; any other entry weighs nothing.
