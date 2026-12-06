@@ -36,20 +36,15 @@ public static LootModel expandMyEntry(IServerUtils utils, MyEntry entry, List<Lo
 The expander receives the functions and conditions inherited from the pool and from the entries around it, and
 returns one of three kinds of `LootModel` (`com.yanny.ali.api`):
 
-- **`LootModel.Leaf(guard, weight, multiplicity, item, factory)`** — one candidate of the pool roll. `weight` is a
-  `NumberExpr`, so it may depend on luck (`NodeUtils.getWeight` does vanilla's `weight + quality × luck`);
-  `multiplicity` is how many candidates of that weight it offers, `1` unless it is something like a tag that drops one
-  of its items. `item` is the stack or tag the leaf stands for, which global loot modifiers match against, or `null`
-  for anything else. The `factory` receives the final chance of the whole leaf and of one of its candidates, as
-  `LootCount`s, and builds the node — an `ItemNode` for plain items; it multiplies nothing in.
+- **`LootModel.Leaf(guard, weight, multiplicity, item, count, factory)`** — one candidate of the pool roll. `weight` is a `NumberExpr`, so it may depend on luck (`NodeUtils.getWeight` does vanilla's `weight + quality × luck`); `multiplicity` is how many candidates of that weight it offers, `1` unless it is something like a tag that drops one of its items. `item` is the stack or tag the leaf stands for, which global loot modifiers match against, or `null` for anything else. `count` is the stack count it drops as a `LootCount` (`NodeUtils.getCount(utils, functions)`), from which ALI works out the `Average`, or `null` when the leaf stands for no stack. The `factory` receives a `LootChance` and builds the node — an `ItemNode` for plain items; it multiplies nothing in. `LootChance` holds the final `chance` of the whole leaf (at least once per loot, every roll included), `perRoll` (the chance of one roll of the top pool), `average` and `each` (the chance of one of its candidates), the last three `null` when there is nothing to show beyond `chance`; `TooltipUtils.getTooltip` renders all of them.
 - **`LootModel.Composite(mode, guard, children, factory)`** — an entry holding others: `Mode.ALL` offers every child
   that passes (vanilla's group), `Mode.SEQUENCE` stops at the first child that fails, `Mode.FIRST` takes the first
   child that passes (vanilla's alternatives). The factory receives the built children, in order, without those that
   cannot drop. Expand each child with `utils.expandEntry(utils, child, functions, conditions)`, so a child of any type
   is handled by whatever is registered for it.
-- **`LootModel.SubTable(guard, weight, table, id, factory)`** — a whole loot table rolled as one candidate.
-  `NodeUtils.getReferenceModel(utils, tableId, guard, weight, functions, conditions, factory)` builds one for a table
-  id, with a missing or recursive table shown as such, and ALI follows the references it finds there.
+- **`LootModel.SubTable(guard, weight, table, id, factory)`** — a whole loot table rolled as one candidate. `NodeUtils.getReferenceModel(utils, tableId, guard, weight, functions, conditions, factory)` builds one for a table id, with a missing or recursive table shown as such, and ALI follows the references it finds there. Its factory receives the `LootChance` of the reference and the built table.
+
+A table you build yourself, such as loot a modifier adds, holds `LootModel.Pool`s: `new LootModel.Pool(guard, entries, factory)` rolls once, `new LootModel.Pool(guard, rolls, entries, factory)` takes its rolls as a `LootCount`.
 
 The `guard` is the `Prob` that the entry's **own** conditions pass, `NodeUtils.getProbability(utils, ownConditions)`;
 the inherited conditions are already accounted for by the entries and the pool around it and only reach the node, to

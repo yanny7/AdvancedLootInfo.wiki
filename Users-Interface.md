@@ -14,7 +14,8 @@ individual entries. Branch lines connect a parent to its children, so a nested s
 - **Missing slot** — a loot table reference that cannot be opened: the referenced table does not exist, or it is
   already being expanded higher up the same branch. Loot tables that reference each other in a loop are expanded
   once; the reference that closes the loop is shown as `Recursive Reference` with the table's ID.
-- **Chance** — entries are ordered by descending chance, so the most likely drops come first.
+- **Chance** — the chance that one loot (a kill, a chest, a broken block) gives the entry at least once, over every roll of its pool and of each loot table on the way to it. Entries are ordered by descending chance, so the most likely drops come first. With [advanced tooltips](#advanced-tooltip), an entry of a pool that rolls more than once also shows `Chance per roll`, the chance of one roll of that pool.
+- **Average** — how many of the item one loot gives on average, every roll and the count included. It is shown whenever it differs from both the chance and the count: when the pool rolls more than once, or when the count is not always 1 and either the item is not always dropped or its count is random.
 - **Count** — a single number or a range. A range appears when the loot table rolls a number provider (uniform,
   binomial, …), or when a conditional count modifier can widen it. How a count or chance is read in the tooltip is
   described in [Numbers](#numbers).
@@ -84,7 +85,7 @@ tooltips** option is enabled (`F3 + H`).
 
 The same switch turns numbers into their **formula**: `1 + binom(3 + LVL; 57.14%)` instead of `1 to 7`, with `U(a;
 b)` for a uniform roll, `binom(n; p)` for a binomial one and `LVL` for the enchantment level. A value with
-enchantment levels gets an extra `LVL` row holding the formula of its level rows.
+enchantment levels gets an extra `LVL` row holding the formula of its level rows, unless the value was computed level by level and has no formula, such as the chance over several rolls.
 
 In EMI and REI the change takes effect immediately, without reopening or reloading anything.
 

@@ -124,7 +124,8 @@ A number that is more than a constant — a count, a chance, a radius rolled fro
 (`com.yanny.aci.api`), put into the tree with `TooltipBuilder.number(expr)` or, for a fraction shown as a percent,
 `TooltipBuilder.percent(expr)`. It travels to the client as the expression itself, and the client formats it in the
 player's locale: the range, the most likely value (`~`), one row per level of an enchantment variable, a chart, and
-with `F3 + H` the formula.
+with `F3 + H` the formula. A number whose levels hold values computed one by one rather than a formula calls
+`.tabulated()` on its builder, which leaves out the `LVL` formula row.
 
 ```java
 b.add(TooltipBuilder.number(NumberExpr.add(NumberExpr.constant(1), NumberExpr.uniformInt(0, 2))).build(MyLang.Value.COUNT));

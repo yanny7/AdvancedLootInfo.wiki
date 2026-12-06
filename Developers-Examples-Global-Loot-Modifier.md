@@ -444,12 +444,12 @@ public class MyModGlm {
     }
 
     private static LootModel.Table addedItem(IServerUtils utils, List<LootItemCondition> conditions, ItemStack item, int count) {
-        NumberExpr countExpr = NumberExpr.constant(count);
-        LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), (chance, each) -> {
+        LootCount itemCount = LootCount.of(NumberExpr.constant(count));
+        LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), itemCount, (chance) -> {
             var tooltip = TooltipUtils.getTooltip(utils, UniformContainerBase.DEFAULT_QUALITY, chance,
-                    LootCount.of(countExpr), NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
+                    itemCount, NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
 
-            return new ItemNode(NodeUtils.toFloat(chance.value()), countExpr, item, tooltip.build(), Collections.emptyList(), conditions);
+            return new ItemNode(NodeUtils.toFloat(chance.chance().value()), itemCount.value(), item, tooltip.build(), Collections.emptyList(), conditions);
         });
         LootModel.Pool pool = new LootModel.Pool(Prob.ALWAYS, List.of(leaf), (children) -> children.get(0));
 
@@ -496,12 +496,12 @@ public class MyModGlm {
     }
 
     private static LootModel.Table addedItem(IServerUtils utils, List<LootItemCondition> conditions, ItemStack item, int count) {
-        NumberExpr countExpr = NumberExpr.constant(count);
-        LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), (chance, each) -> {
+        LootCount itemCount = LootCount.of(NumberExpr.constant(count));
+        LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), itemCount, (chance) -> {
             var tooltip = TooltipUtils.getTooltip(utils, LootPoolSingletonContainer.DEFAULT_QUALITY, chance,
-                    LootCount.of(countExpr), NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
+                    itemCount, NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
 
-            return new ItemNode(NodeUtils.toFloat(chance.value()), countExpr, item, tooltip.build(), Collections.emptyList(), conditions);
+            return new ItemNode(NodeUtils.toFloat(chance.chance().value()), itemCount.value(), item, tooltip.build(), Collections.emptyList(), conditions);
         });
         LootModel.Pool pool = new LootModel.Pool(Prob.ALWAYS, List.of(leaf), (children) -> children.get(0));
 
