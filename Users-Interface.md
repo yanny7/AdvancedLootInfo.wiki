@@ -48,9 +48,7 @@ The tooltip of an entry lists, in this order:
 
 Counts, chances, rolls and trade prices show more than their range:
 
-- **Range** — `Count: 1 to 3`. Ranges in the tooltip are written `1 to 3`; the small number in the corner of an
-  item slot keeps the short `1-3`. A count never goes above what fits into one stack of the item, so the range is
-  cut off there.
+- **Range** — `Count: 1 to 3`. Ranges in the tooltip are written `1 to 3`; the small number in the corner of an item slot keeps the short `1-3`. A count shows the whole amount the game gives, even above what fits into one stack, which then drops as several stacks; only a set count and the first price of a trade stop at one stack, as they do in the game.
 - **Most likely value** — after the range, in gray: `~2 (42%)` is the value you get most often and how often you
   get it. Several equally likely values next to each other read as a band, `~1 to 2 (33%)`, where the percentage
   is the chance of *each* of them. No `~` means every value is equally likely (a plain uniform range, a fixed

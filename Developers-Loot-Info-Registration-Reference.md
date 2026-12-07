@@ -36,7 +36,7 @@ public static LootModel expandMyEntry(IServerUtils utils, MyEntry entry, List<Lo
 The expander receives the functions and conditions inherited from the pool and from the entries around it, and
 returns one of three kinds of `LootModel` (`com.yanny.ali.api`):
 
-- **`LootModel.Leaf(guard, weight, multiplicity, item, count, factory)`** — one candidate of the pool roll. `weight` is a `NumberExpr`, so it may depend on luck (`NodeUtils.getWeight` does vanilla's `weight + quality × luck`); `multiplicity` is how many candidates of that weight it offers, `1` unless it is something like a tag that drops one of its items. `item` is the stack or tag the leaf stands for, which global loot modifiers match against, or `null` for anything else. `count` is the stack count it drops as a `LootCount` (`NodeUtils.getCount(utils, functions)`), from which ALI works out the `Average`, or `null` when the leaf stands for no stack. The `factory` receives a `LootChance` and builds the node — an `ItemNode` for plain items; it multiplies nothing in. `LootChance` holds the final `chance` of the whole leaf (at least once per loot, every roll included), `perRoll` (the chance of one roll of the top pool), `average` and `each` (the chance of one of its candidates), the last three `null` when there is nothing to show beyond `chance`; `TooltipUtils.getTooltip` renders all of them.
+- **`LootModel.Leaf(guard, weight, multiplicity, item, count, factory)`** — one candidate of the pool roll. `weight` is a `NumberExpr`, so it may depend on luck (`NodeUtils.getWeight` does vanilla's `weight + quality × luck`); `multiplicity` is how many candidates of that weight it offers, `1` unless it is something like a tag that drops one of its items. `item` is the stack or tag the leaf stands for, which global loot modifiers match against, or `null` for anything else. `count` is the stack count it drops as a `LootCount` (`NodeUtils.getCount(utils, item, functions)`, which stops a set count at the item's max stack), from which ALI works out the `Average`, or `null` when the leaf stands for no stack. The `factory` receives a `LootChance` and builds the node — an `ItemNode` for plain items; it multiplies nothing in. `LootChance` holds the final `chance` of the whole leaf (at least once per loot, every roll included), `perRoll` (the chance of one roll of the top pool), `average` and `each` (the chance of one of its candidates), the last three `null` when there is nothing to show beyond `chance`; `TooltipUtils.getTooltip` renders all of them.
 - **`LootModel.Composite(mode, guard, children, factory)`** — an entry holding others: `Mode.ALL` offers every child
   that passes (vanilla's group), `Mode.SEQUENCE` stops at the first child that fails, `Mode.FIRST` takes the first
   child that passes (vanilla's alternatives). The factory receives the built children, in order, without those that
@@ -287,6 +287,8 @@ registry.registerCountModifier(MyHarvestFunction.class, (utils, fun, count, cond
         NumberExpr.add(count, NumberExpr.uniformInt(NumberExpr.constant(0), NumberExpr.level("mymod:harvesting", 3))));
 ```
 
+A function that stops at the item's max stack, as vanilla's `set_count` does, wraps its result in `NumberExpr.min(…, TooltipUtils.maxStack())`; `NodeUtils.getCount` replaces that variable with the max stack of the item it is given, so build the count through it.
+
 A function carrying its own conditions is handled by ALI: the count splits into a row per condition (or, for a
 plain random chance, into a weighted choice between the modified and the original count). A modifier that throws
 turns only that value into `? (<function type>)`, logged — the loot table is still shown.
@@ -460,7 +462,7 @@ registry.registerItemListing(MyItemListing.class, (utils, listing, condition) ->
 ```
 
 The node takes the two cost slots and the result, each as an item (or tag) plus its count as a `NumberExpr` — a
-price rolled from a range is `NumberExpr.uniformInt(min, max)`, and shows its most likely value like any count. The exact
+price rolled from a range is `NumberExpr.uniformInt(min, max)`, and shows its most likely value like any count. The first cost stops at its item's max stack, as the game's offer does. The exact
 constructor overloads differ slightly per Minecraft version — `TradeUtils` in ALI's own source is the reference. From
 26.1.2 on there is no overload without per-slot tooltips: each slot is followed by a `TooltipNode` (a condition on a
 cost, a modifier on the result, `TooltipNode.empty()` for none), and max uses and villager XP are `NumberExpr`s,

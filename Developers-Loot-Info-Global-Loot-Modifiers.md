@@ -109,8 +109,7 @@ drop. Each one carries an `event`, the `Prob` that the modifier fires — usuall
 - `Remove(event, target)` — removes every item the `Predicate<ItemStack>` accepts; a tag is matched only when the
   predicate accepts every member. The item keeps the rest of its chance — with a non-random event, a row of its own
   where it is gone.
-- `Replace(event, target, factory)` — replaces those items with the node the factory builds from the original node
-  and the chance of the replacement. Both are shown under a modified node, unless the event always happens.
+- `Replace(event, target, factory)` — replaces those items with the node the factory builds from the original node and the replacement's `LootChance`: its chance, its chance per roll and, for a tag, the chance of one of its items, but no average, since the replacement's count is the factory's own. Both are shown under a modified node, unless the event always happens.
 
 Modifications apply in order, each to what the previous ones left; an item a modification adds or puts in place is
 never matched by a later one. A factory or target that throws leaves the item as it was, logged once. These are the

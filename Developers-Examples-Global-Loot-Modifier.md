@@ -447,7 +447,7 @@ public class MyModGlm {
         LootCount itemCount = LootCount.of(NumberExpr.constant(count));
         LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), itemCount, (chance) -> {
             var tooltip = TooltipUtils.getTooltip(utils, UniformContainerBase.DEFAULT_QUALITY, chance,
-                    itemCount, NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
+                    itemCount, Collections.emptyList(), conditions);
 
             return new ItemNode(NodeUtils.toFloat(chance.chance().value()), itemCount.value(), item, tooltip.build(), Collections.emptyList(), conditions);
         });
@@ -499,7 +499,7 @@ public class MyModGlm {
         LootCount itemCount = LootCount.of(NumberExpr.constant(count));
         LootModel.Leaf leaf = new LootModel.Leaf(Prob.ALWAYS, NumberExpr.constant(1), 1, Either.left(item), itemCount, (chance) -> {
             var tooltip = TooltipUtils.getTooltip(utils, LootPoolSingletonContainer.DEFAULT_QUALITY, chance,
-                    itemCount, NodeUtils.getCountLimit(item), Collections.emptyList(), conditions);
+                    itemCount, Collections.emptyList(), conditions);
 
             return new ItemNode(NodeUtils.toFloat(chance.chance().value()), itemCount.value(), item, tooltip.build(), Collections.emptyList(), conditions);
         });
