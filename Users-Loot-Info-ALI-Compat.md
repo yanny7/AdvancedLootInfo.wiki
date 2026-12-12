@@ -244,6 +244,16 @@ on only some of them.
 
 </details>
 
+<details>
+<summary><b>Minecraft 26.4</b> — 2 mods</summary>
+
+| Mod | Loaders |
+|---|---|
+| Snow! Real Magic! | Fabric |
+| VillagerConfig | all |
+
+</details>
+
 ## My mod is not in the list
 
 Ask for it — [open an issue](https://github.com/yanny7/AdvancedLootInfo/issues) or say so on
