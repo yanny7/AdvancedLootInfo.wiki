@@ -116,10 +116,7 @@ never matched by a later one. A factory or target that throws leaves the item as
 same modifications ALI's own GLM support and the LootJS module build, so a modifier registered this way is displayed
 exactly like a built-in one.
 
-A modifier is **bound** on a page when nothing answers `Match.NO` there and at least one condition — or the
-modifier itself — answers `Match.YES`. A modifier that comes out `Match.UNKNOWN` everywhere, pointing at nothing in
-particular and deciding at runtime, is shown only with `showUnboundedGlobalLootModifiers` enabled in the config,
-since one such modifier can otherwise appear on hundreds of pages; it then lands wherever nothing rules it out.
+A modifier is **bound** on a page when nothing answers `Match.NO` there and at least one condition — or the modifier itself — answers `Match.YES`. A `NO` given only because the page never has what the condition asks for — no killer on a chest, no tool on a mob — is *weak* (`Verdict.WEAK_NO`): it rules the page out like any other, but an `inverted` condition around it answers `Match.UNKNOWN`. A `YES` that only says an `inverted` condition cannot rule the page out is *weak* too (`Verdict.WEAK_YES`; `PageMatch.weak()` when every `YES` of the modifier is): a modifier bound by a non-weak `YES` on some page is attached only to such pages, and one bound only weakly keeps every page it is bound on. A modifier that comes out `Match.UNKNOWN` everywhere, pointing at nothing in particular and deciding at runtime, is shown only with `showUnboundedGlobalLootModifiers` enabled in the config, since one such modifier can otherwise appear on hundreds of pages; it then lands wherever nothing rules it out.
 
 A bound modifier is also checked against the items of the page before it is attached: it is kept when one of its
 modifications targets an item that page can produce, or when the page produces no items at all. A modifier that

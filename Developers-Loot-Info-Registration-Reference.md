@@ -145,7 +145,7 @@ A `LootPage` carries what the page is made of: `tableId()`, the `paramSet()` van
 `entityTypes()` and the lazily built `samples()`. `GlobalLootModifierUtils.testBlocks` / `testEntityTypes` /
 `testTable` cover the usual answers — matching by predicate, so `block::equals` / `id::equals` covers a single
 target, a collection's `::contains` a fixed group, and a predicate over a tag, a path fragment or a regex an
-open-ended family — so a hand-built `Verdict` is rarely needed.
+open-ended family — so a hand-built `Verdict` is rarely needed. When you do build one, answer `Verdict.WEAK_NO` instead of `Verdict.NO` on a page that lacks the loot parameter your condition reads, so that an `inverted` condition around it does not select that page.
 
 The boolean those helpers take is *explained*. Pass `true` when the condition means nothing beyond selecting the
 page and it is left out of the tooltip, because the page already tells the whole story; pass `false` when it also

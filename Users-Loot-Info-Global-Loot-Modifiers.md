@@ -18,10 +18,7 @@ a GLM still shows up on the block or mob it applies to, marked as coming from a 
 
 ## Which pages a modifier lands on
 
-ALI takes each page — a block, a mob or a loot table — and asks the modifier's conditions what they say there.
-A condition that can never hold on that page rules the modifier out entirely: a drop that needs a player kill never
-appears on a chest, and a condition naming one block keeps the modifier off every other block. A condition that
-cannot be settled in advance, such as a random chance, the tool used or the weather, leaves the page open instead.
+ALI takes each page — a block, a mob or a loot table — and asks the modifier's conditions what they say there. A condition that can never hold on that page rules the modifier out entirely: a drop that needs a player kill never appears on a chest, and a condition naming one block keeps the modifier off every other block. A condition that cannot be settled in advance, such as a random chance, the tool used or the weather, leaves the page open instead. A condition that only excludes something — a drop for a mob killed *without* a knife, every table but one — selects nothing when another condition names the pages: a bat's knifeless drop shows on the bat only, while a modifier that nothing but such an exclusion selects shows wherever the exclusion lets it through.
 
 A modifier is shown on the pages its conditions select, but only where it can actually do something — a modifier
 that replaces Iron Ore is not listed on a table that never produces Iron Ore. A page that produces no items at all
