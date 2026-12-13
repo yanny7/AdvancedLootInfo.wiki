@@ -112,6 +112,8 @@ A tooltip taller than the screen is cut to fit and gets a thin scrollbar on its 
 **mouse wheel** while it is shown; the more lines fit on the screen, the more lines one step moves. It starts from
 the top again once you hover something else.
 
+If another mod scrolls tooltips, turn this off with `disableTooltipScrolling` in the [configuration](Users-Worldgen-Info-Configuration).
+
 A tooltip wider than the game window wraps its lines to fit it; a wrapped line keeps the indentation of the line it
 continues.
 

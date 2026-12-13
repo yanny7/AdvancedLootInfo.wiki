@@ -48,6 +48,7 @@ entries are never added to lists, so a category you removed stays removed.
 | `showEntitiesWithoutLoot` | boolean | `false` | Also lists mobs that spawn naturally but drop nothing, so where they spawn can be looked up. See [Interface](Users-Interface#mob-spawns). |
 | `spawnInfo` | object | see below | Which mobs show where they spawn naturally. See below and [Interface](Users-Interface#mob-spawns). |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value. See [Interface](Users-Interface#numbers). |
+| `disableTooltipScrolling` | boolean | `false` | Turns off the cutting and scrolling of tooltips taller than the screen, for when another mod scrolls tooltips. See [Interface](Users-Interface#long-tooltips). |
 | `entityLootTables` | map: entity ID → list of loot table IDs | empty | Declares which loot tables an entity drops, for the rare entity whose table cannot be derived from its ID. See below. |
 
 > On Minecraft 1.19.2 and 1.20.1 the default of `ignoredPredicateConditions` uses `minecraft:random_chance_with_looting`
@@ -123,8 +124,8 @@ To show it only for a few mobs, list them in that whitelist instead. A mob that 
 The loot scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `disabledEntities`, `entityLootTables`, `hideDefaultBlockLoot` with its two lists, `spawnInfo`, and which
 categories are scanned. Your own file still controls how the received data is presented — which category an entry
-is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, `tooltipColors`
-and `showCharts`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
+is filed under, whether a category is hidden, `showInGameNames`, `ignoredPredicateConditions`, `tooltipColors`,
+`showCharts` and `disableTooltipScrolling`. `showEntitiesWithoutLoot` needs both: the server's file decides whether mobs without loot are sent,
 your own whether they stay listed. In single player both roles are served by the same file.
 
 ## `tooltipColors` — tooltip colors

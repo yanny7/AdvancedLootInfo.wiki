@@ -8,7 +8,7 @@ config/awi/awi_common.json
 
 It is created with defaults on first start. It is a **common** config, and nearly everything in it is read while
 the data is built — so on a dedicated server it is the server's copy that decides what the clients get. The
-exceptions are `tooltipColors`, `showCharts` and `dimensionIcons`, which are read on the client and only affect your own screen,
+exceptions are `tooltipColors`, `showCharts`, `disableTooltipScrolling` and `dimensionIcons`, which are read on the client and only affect your own screen,
 and `dimensions`, which both sides apply — see [Which side reads which option](#which-side-reads-which-option).
 
 > Changes take effect on **restart** — the file is read once while the mod starts.
@@ -38,6 +38,7 @@ options introduced by an update show up in your file. Your values, and keys AWI 
 | `showInGameNames` | boolean | `true` | `true` shows translated names of blocks/fluids/features, and of IDs and tags that have a translation (see [IDs and tags](Users-Interface#ids-and-tags)); `false` shows raw IDs (`minecraft:coal_ore`). |
 | `showConfigConditionalBlocks` | boolean | `false` | Shows blocks that a feature's code only places depending on the configuration it was given. See below. |
 | `showCharts` | boolean | `true` | Draws a small chart under numbers that have a most likely value — attempts per chunk, height. See [Interface](Users-Worldgen-Info-Interface#numbers). |
+| `disableTooltipScrolling` | boolean | `false` | Turns off the cutting and scrolling of tooltips taller than the screen, for when another mod scrolls tooltips. See [Interface](Users-Worldgen-Info-Interface#long-tooltips). |
 | `spawnInfo` | object | see below | Which mobs the biomes list as spawning in them. See below and [Interface](Users-Worldgen-Info-Interface#mob-spawns). |
 | `dimensions` | list of IDs / tags | empty | Hides dimensions, or shows only the listed ones. See below. |
 | `dimensionIcons` | map of ID → item ID | empty | The icon of each dimension's category in the recipe viewer. See below. |
@@ -189,7 +190,7 @@ setting: it changes only how the categories look on your own screen.
 
 The worldgen scan runs on the server, so when you play on a dedicated server, that server's file decides what data
 exists at all: `logMoreStatistics`, `showInGameNames`, `showConfigConditionalBlocks`, `spawnInfo` and `dimensions`. Your own
-file still controls how the received data is presented — `tooltipColors`, `showCharts`, `dimensionIcons`, and `dimensions` once more: a dimension
+file still controls how the received data is presented — `tooltipColors`, `showCharts`, `disableTooltipScrolling`, `dimensionIcons`, and `dimensions` once more: a dimension
 your own list hides is not shown, even though the server sent it. You can only narrow what the server sends, never
 bring back what the server hides. In single player both roles are served by the same file.
 
