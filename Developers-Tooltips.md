@@ -132,7 +132,7 @@ b.add(TooltipBuilder.number(NumberExpr.add(NumberExpr.constant(1), NumberExpr.un
 ```
 
 Build expressions through the static factories on `NumberExpr` (`constant`, `range`, `atLeast`, `atMost`,
-`uniformInt`, `uniformFloat`, `binomial`, `add`, `sub`, `mul`, `div`, `min`, `max`, `clamp`, `level`, `score`,
+`uniformInt`, `uniformFloat`, `binomial`, `add`, `sub`, `mul`, `div`, `ratio`, `min`, `max`, `clamp`, `level`, `score`,
 `lookup`, `cond`, `weighted`, `opaque`, `fn`), not the record constructors — the factories fold constants and
 simplify. Say only what is known: `range(min, max)` bounds a value without claiming a distribution, and `opaque(typeId)` renders
 as `? (typeId)` for one that cannot be computed.

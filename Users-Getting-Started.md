@@ -6,7 +6,7 @@
 ## Installation
 
 1. Install a loader (Fabric, Forge or NeoForge) and, on Fabric, the Fabric API.
-2. Install one recipe viewer: **JEI**, **REI** or **EMI**.
+2. Install one recipe viewer: **JEI**, **REI** or **EMI**. Keep it up to date: with a version that is too old the loader refuses to start the game and names the version it needs.
 3. Download Advanced Loot Info for *your* Minecraft version, loader and viewer from
    [Modrinth](https://modrinth.com/mod/advanced-loot-info) or
    [CurseForge](https://www.curseforge.com/minecraft/mc-mods/advanced-loot-info), and drop the jar into `mods/`.

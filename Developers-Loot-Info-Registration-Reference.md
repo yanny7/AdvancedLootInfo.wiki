@@ -227,7 +227,7 @@ or `utils.convertContextFloat(utils, provider, conditions)`, which take the `Hol
 
 ### `registerNumberProvider`
 
-> **Up to 26.2.** A number provider is a single `NumberProvider` with both `getFloat` and `getInt`; on 26.3 use
+> **Up to 26.2.** A number provider is a single `NumberProvider` with both `getFloat` and `getInt`; from 26.3 use
 > [`registerContextIntProvider` / `registerContextFloatProvider`](#registercontextintprovider--registercontextfloatprovider)
 > instead.
 
